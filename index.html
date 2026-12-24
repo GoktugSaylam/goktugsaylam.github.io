@@ -28,7 +28,10 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       padding: 0;
@@ -36,7 +39,7 @@
       color: var(--ink-dark);
       font-family: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     ::selection {
@@ -71,14 +74,14 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--hairline-subtle);
-      padding: 0 24px;
+      padding: 0 20px;
     }
     .header-inner {
-      height: 60px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
     .header-left {
       display: flex;
@@ -94,10 +97,10 @@
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .logo-btn:hover { opacity: 1; transform: scale(1.04); }
-    .logo-img { width: 28px; height: 28px; object-fit: contain; display: block; }
+    .logo-img { width: 26px; height: 26px; object-fit: contain; display: block; }
 
     .main-nav {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 24px;
       font-size: 14px;
@@ -127,22 +130,23 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-shrink: 0;
     }
     .lang-btn {
       font-size: 12px;
       letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 6px 4px;
       transition: color 0.18s ease;
     }
     .lang-btn:hover { color: #ffffff; }
     .header-social-btn {
-      display: none;
+      display: inline-block;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 6px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 5px 11px;
+      font-size: 12.5px;
       color: rgba(255, 255, 255, 0.9);
       white-space: nowrap;
       transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -151,6 +155,60 @@
       background-color: #ffffff;
       border-color: #ffffff;
       color: #08090b;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.88);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .menu-toggle:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+    .menu-toggle svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline-subtle);
+      padding: 10px 0 14px;
+    }
+    .site-header.menu-open .mobile-nav {
+      display: flex;
+    }
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 2px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.65);
+      text-align: left;
+      transition: color 0.18s ease;
+    }
+    .mobile-nav-link:hover { color: #ffffff; }
+    .mobile-nav-link.active {
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .mobile-nav-link.active::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--accent-dark);
+      flex-shrink: 0;
     }
 
     /* PAGE ENTER */
@@ -163,23 +221,23 @@
     /* HOME FULL-VIEWPORT WHITE HERO + OVERVIEW */
     .home-first-fold {
       background-color: var(--bg-white);
-      min-height: calc(100vh - 60px);
+      min-height: calc(100vh - 56px);
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
     .home-hero {
-      padding: 56px 24px 44px;
+      padding: 36px 20px 28px;
       color: var(--ink-dark);
     }
     .hero-greeting {
-      font-size: clamp(52px, 7vw, 72px);
+      font-size: clamp(44px, 12vw, 72px);
       line-height: 1;
       color: var(--ink-black);
     }
     .hero-intro {
-      margin-top: 28px;
-      font-size: clamp(22px, 2.6vw, 28px);
+      margin-top: 20px;
+      font-size: clamp(19px, 5vw, 28px);
       line-height: 1.45;
       color: var(--ink-dark);
       max-width: 768px;
@@ -187,15 +245,15 @@
     }
 
     .home-overview {
-      padding: 0 24px 64px;
+      padding: 0 20px 56px;
       color: var(--ink-dark);
     }
     .overview-grid {
-      padding-top: 48px;
+      padding-top: 32px;
       border-top: 1px solid var(--hairline-light);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 48px;
+      gap: 36px;
     }
     .note-col {
       display: flex;
@@ -374,13 +432,13 @@
       border-bottom: 1px solid var(--hairline-dark);
     }
     .index-row {
-      width: calc(100% + 24px);
-      margin: 0 -12px;
-      padding: 24px 12px;
+      width: 100%;
+      margin: 0;
+      padding: 20px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
       text-align: left;
       border-bottom: 1px solid var(--hairline-dark);
       transition: background-color 0.2s ease;
@@ -476,8 +534,8 @@
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr;
+      gap: 16px;
       align-items: start;
     }
     .entry-meta-cell {
@@ -657,16 +715,26 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* RESPONSIVE */
+    @media (min-width: 480px) {
+      .entry-meta-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    }
+
     @media (min-width: 640px) {
       .site-header { padding: 0 40px; }
+      .header-inner { height: 60px; gap: 20px; }
+      .logo-img { width: 28px; height: 28px; }
       .header-left { gap: 40px; }
-      .main-nav { gap: 32px; }
-      .header-social-btn { display: inline-block; }
+      .header-right { gap: 16px; }
+      .header-social-btn { padding: 6px 14px; font-size: 13px; }
+      .home-first-fold { min-height: calc(100vh - 60px); justify-content: center; }
       .home-hero { padding: 72px 40px 52px; }
+      .hero-intro { margin-top: 28px; }
       .home-overview { padding: 0 40px 80px; }
+      .overview-grid { padding-top: 48px; gap: 48px; }
       .meta-pair { grid-template-columns: repeat(2, 1fr); }
       .slate-band { padding: 96px 40px; }
       .studio-band { padding: 96px 40px; }
+      .index-row { width: calc(100% + 24px); margin: 0 -12px; padding: 24px 12px; gap: 24px; }
       .subpage-hero { padding: 68px 40px 56px; }
       .site-footer { padding: 40px 40px 32px; }
       .footer-top { flex-direction: row; align-items: center; justify-content: space-between; }
@@ -674,6 +742,9 @@
     }
 
     @media (min-width: 768px) {
+      .main-nav { display: flex; gap: 32px; }
+      .menu-toggle { display: none; }
+      .site-header.menu-open .mobile-nav { display: none; }
       .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
       .role-row { grid-template-columns: 4fr 8fr; gap: 32px; }
     }
@@ -684,17 +755,12 @@
       .entry-meta-bar { grid-template-columns: 4fr 3fr 2fr 3fr; }
       .entry-actions { grid-column: auto; justify-content: flex-end; }
     }
-
-    @media (max-width: 560px) {
-      .main-nav { gap: 16px; font-size: 13px; }
-      .header-left { gap: 18px; }
-    }
   </style>
 </head>
 <body>
 
   <!-- WIDE ARCHITECTURAL HEADER -->
-  <header class="site-header">
+  <header id="site-header" class="site-header">
     <div class="wrap-wide header-inner">
       <div class="header-left">
         <button onclick="navigate('home')" class="logo-btn" aria-label="Home">
@@ -713,8 +779,18 @@
         <a id="header-social-btn" href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="header-social-btn">
           Socials ↗
         </a>
+        <button id="menu-toggle" onclick="toggleMenu()" class="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none;"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     </div>
+
+    <nav id="mobile-nav" class="wrap-wide mobile-nav" aria-label="Mobile navigation">
+      <button id="mnav-home" onclick="navigate('home')" class="mobile-nav-link">Home</button>
+      <button id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community & Organizations</button>
+      <button id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Awards & Projects</button>
+    </nav>
   </header>
 
   <!-- ACTIVE PAGE ROOT -->
@@ -1469,7 +1545,31 @@
       `;
     }
 
+    function closeMenu() {
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("menu-toggle");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      if (!header) return;
+      header.classList.remove("menu-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      if (openIcon) openIcon.style.display = "block";
+      if (closeIcon) closeIcon.style.display = "none";
+    }
+
+    function toggleMenu() {
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("menu-toggle");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      const isOpen = header.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      openIcon.style.display = isOpen ? "none" : "block";
+      closeIcon.style.display = isOpen ? "block" : "none";
+    }
+
     function navigate(page, pushHash = true) {
+      closeMenu();
       state.page = page;
       if (pushHash) {
         const targetHash = page === "home" ? "" : `#${page}`;
@@ -1504,18 +1604,27 @@
       const navHome = document.getElementById("nav-home");
       const navOrgs = document.getElementById("nav-orgs");
       const navProjects = document.getElementById("nav-projects");
+      const mnavHome = document.getElementById("mnav-home");
+      const mnavOrgs = document.getElementById("mnav-orgs");
+      const mnavProjects = document.getElementById("mnav-projects");
       const langBtn = document.getElementById("lang-btn");
       const headerSocialBtn = document.getElementById("header-social-btn");
 
       navHome.textContent = c.nav.home;
       navOrgs.textContent = c.nav.orgs;
       navProjects.textContent = c.nav.projects;
+      mnavHome.textContent = c.nav.home;
+      mnavOrgs.textContent = c.nav.orgs;
+      mnavProjects.textContent = c.nav.projects;
       langBtn.textContent = c.nav.langSwitch;
       headerSocialBtn.textContent = `${c.nav.socials} ↗`;
 
       navHome.classList.toggle("active", state.page === "home");
       navOrgs.classList.toggle("active", state.page === "orgs");
       navProjects.classList.toggle("active", state.page === "projects");
+      mnavHome.classList.toggle("active", state.page === "home");
+      mnavOrgs.classList.toggle("active", state.page === "orgs");
+      mnavProjects.classList.toggle("active", state.page === "projects");
 
       const root = document.getElementById("page-root");
       if (state.page === "home") root.innerHTML = renderHome(c);
