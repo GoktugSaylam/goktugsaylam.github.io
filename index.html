@@ -1,418 +1,1539 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Göktuğ Saylam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=51">
-    <link rel="preload" href="content/theme.json" as="fetch" crossorigin>
-    <style>
-        html.theme-pending body {
-            opacity: 0;
-            transition: opacity 0.15s ease;
-        }
-    </style>
-    <script>
-        // Pre-paint hydration cache: zero flicker for custom title & theme
-        (function() {
-            function applyThemeVars(t) {
-                if (!t) return;
-                const r = document.documentElement.style;
-                if (t.base) {
-                    if (t.base.bg) r.setProperty('--color-bg', t.base.bg);
-                    if (t.base.heroAccent) r.setProperty('--color-hero-accent', t.base.heroAccent);
-                    if (t.base.accent) r.setProperty('--color-accent', t.base.accent);
-                    if (t.base.role) r.setProperty('--color-role', t.base.role);
-                    if (t.base.folder) r.setProperty('--color-folder', t.base.folder);
-                    if (t.base.textMain) r.setProperty('--color-text-main', t.base.textMain);
-                    if (t.base.gridEnabled !== undefined) r.setProperty('--grid-display', t.base.gridEnabled ? 'block' : 'none');
-                    if (t.base.gridLine) r.setProperty('--color-grid-line', t.base.gridLine);
-                }
-                if (t.tabs) {
-                    if (t.tabs.tab00) r.setProperty('--color-tab-00', t.tabs.tab00);
-                    if (t.tabs.tab01) r.setProperty('--color-tab-01', t.tabs.tab01);
-                    if (t.tabs.tab02) r.setProperty('--color-tab-02', t.tabs.tab02);
-                    if (t.tabs.tab03) r.setProperty('--color-tab-03', t.tabs.tab03);
-                    if (t.tabs.tab04) r.setProperty('--color-tab-04', t.tabs.tab04);
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Göktuğ Saylam — OSTİM Teknik Üniversitesi Endüstri Mühendisliği öğrencisi. Topluluk organizasyonları, ödüller ve kişisel projeler." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://goktugsaylam.com/" />
+  <meta property="og:title" content="Göktuğ Saylam" />
+  <meta property="og:description" content="Endüstri Mühendisliği öğrencisi — Topluluk organizasyonları, ödüller ve kişisel projeler." />
+  <title>Göktuğ Saylam</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root {
+      --bg-bar: rgba(8, 9, 11, 0.86);
+      --bg-footer: #08090b;
+      --bg-studio: #111215;
+      --bg-white: #ffffff;
+      --bg-slate: #dadee3;
+      --ink-dark: #141518;
+      --ink-black: #0a0000;
+      --ink-muted: #495867;
+      --accent-dark: #d96846;
+      --accent-light: #b84a27;
+      --hairline-light: rgba(0, 0, 0, 0.1);
+      --hairline-dark: rgba(255, 255, 255, 0.1);
+      --hairline-subtle: rgba(255, 255, 255, 0.06);
+    }
 
-            // 1. Anında (0ms) senkron pre-paint: LocalStorage'dan uygula
-            let hasCache = false;
-            try {
-                const cached = JSON.parse(localStorage.getItem('site_theme') || 'null');
-                if (cached && (cached.base || cached.tabs)) {
-                    applyThemeVars(cached);
-                    hasCache = true;
-                }
-            } catch(e){}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-footer);
+      color: var(--ink-dark);
+      font-family: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-            // 2. Önbellek yoksa eski CSS renklerinin parlamasını engellemek için kısa bekleme
-            if (!hasCache) {
-                document.documentElement.classList.add('theme-pending');
-                setTimeout(() => document.documentElement.classList.remove('theme-pending'), 250);
-            }
+    ::selection {
+      background: rgba(217, 104, 70, 0.3);
+      color: #ffffff;
+    }
 
-            // 3. Head içinde hızlı paralel fetch: theme.json güncel ise yenile
-            fetch('content/theme.json?t=' + Date.now())
-                .then(r => r.ok ? r.json() : null)
-                .then(t => {
-                    if (!t) return;
-                    try { localStorage.setItem('site_theme', JSON.stringify(t)); } catch(e){}
-                    applyThemeVars(t);
-                    document.documentElement.classList.remove('theme-pending');
-                })
-                .catch(() => {
-                    document.documentElement.classList.remove('theme-pending');
-                });
-        })();
-    </script>
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; padding: 0; cursor: pointer; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { list-style: none; padding: 0; }
+
+    .font-editorial {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono {
+      font-family: "SF Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .wrap-wide { max-width: 1280px; margin: 0 auto; }
+    .wrap-reading { max-width: 1024px; margin: 0 auto; }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-bar);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--hairline-subtle);
+      padding: 0 24px;
+    }
+    .header-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-width: 0;
+    }
+    .logo-btn {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      opacity: 0.95;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .logo-btn:hover { opacity: 1; transform: scale(1.04); }
+    .logo-img { width: 28px; height: 28px; object-fit: contain; display: block; }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      letter-spacing: 0.005em;
+    }
+    .nav-link {
+      position: relative;
+      padding: 6px 0;
+      color: rgba(255, 255, 255, 0.6);
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+    .nav-link:hover { color: rgba(255, 255, 255, 0.96); }
+    .nav-link.active { color: #ffffff; }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background-color: var(--accent-dark);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.55);
+      transition: color 0.18s ease;
+    }
+    .lang-btn:hover { color: #ffffff; }
+    .header-social-btn {
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .header-social-btn:hover {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: #08090b;
+    }
+
+    /* PAGE ENTER */
+    @keyframes gentleFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: gentleFade 0.28s ease-out forwards; }
+
+    /* HOME FULL-VIEWPORT WHITE HERO + OVERVIEW */
+    .home-first-fold {
+      background-color: var(--bg-white);
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .home-hero {
+      padding: 56px 24px 44px;
+      color: var(--ink-dark);
+    }
+    .hero-greeting {
+      font-size: clamp(52px, 7vw, 72px);
+      line-height: 1;
+      color: var(--ink-black);
+    }
+    .hero-intro {
+      margin-top: 28px;
+      font-size: clamp(22px, 2.6vw, 28px);
+      line-height: 1.45;
+      color: var(--ink-dark);
+      max-width: 768px;
+      font-weight: 400;
+    }
+
+    .home-overview {
+      padding: 0 24px 64px;
+      color: var(--ink-dark);
+    }
+    .overview-grid {
+      padding-top: 48px;
+      border-top: 1px solid var(--hairline-light);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .note-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .note-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+    .note-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+    .cv-download-wrap { padding-top: 8px; }
+    .cv-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .cv-download-btn:hover {
+      background-color: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    .meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .meta-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .micro-heading {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .contact-block {
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact-email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+    .btn-light-accent {
+      background-color: var(--ink-dark);
+      color: #ffffff;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color 0.18s ease;
+    }
+    .btn-light-accent:hover { background-color: var(--accent-light); }
+    .contact-links {
+      padding-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .contact-links a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.18s ease;
+    }
+    .contact-links a:hover { color: var(--accent-light); }
+
+    /* SLATE TOOLS BAND */
+    .slate-band {
+      background-color: var(--bg-slate);
+      color: var(--ink-dark);
+      padding: 80px 24px;
+    }
+    .section-title-light {
+      font-size: clamp(28px, 3.6vw, 36px);
+      color: var(--ink-dark);
+      margin-bottom: 36px;
+    }
+    .skills-grid {
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline-light);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .skill-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skill-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+    .skill-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    /* DARK STUDIO ARCHIVE INDEX */
+    .studio-band {
+      background-color: var(--bg-studio);
+      color: #ffffff;
+      padding: 80px 24px;
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .archive-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .eyebrow-dark {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+    .section-title-dark {
+      font-size: clamp(30px, 3.6vw, 38px);
+      line-height: 1.15;
+      color: #ffffff;
+    }
+    .muted-copy-dark {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .index-list {
+      border-top: 1px solid var(--hairline-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+    .index-row {
+      width: calc(100% + 24px);
+      margin: 0 -12px;
+      padding: 24px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline-dark);
+      transition: background-color 0.2s ease;
+    }
+    .index-row:last-child { border-bottom: none; }
+    .index-row:hover { background-color: rgba(255, 255, 255, 0.028); }
+    .index-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+    .index-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .index-arrow {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.48);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .index-row:hover .index-arrow {
+      transform: translateX(4px);
+      color: var(--accent-dark);
+    }
+
+    /* SUB-PAGE HEADER */
+    .subpage-hero {
+      background-color: var(--bg-footer);
+      color: #ffffff;
+      padding: 56px 24px 48px;
+      border-bottom: 1px solid var(--hairline-subtle);
+    }
+    .subpage-title {
+      font-size: clamp(36px, 4.8vw, 48px);
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .subpage-intro {
+      margin-top: 14px;
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 680px;
+    }
+    .subpage-intro em {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* UNIFIED ENTRIES ON SUB-PAGES */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .entries-list {
+      border-top: 1px solid var(--hairline-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+    .entry-item {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .entry-item:last-child { border-bottom: none; }
+    .entry-head {
+      max-width: 768px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .entry-title {
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .entry-desc {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #b8b8b8;
+    }
+    .entry-meta-bar {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .entry-meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .entry-meta-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .entry-meta-val {
+      font-size: 14px;
+      color: #b8b8b8;
+      line-height: 1.45;
+    }
+    .entry-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-ghost-dark {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-ghost-dark:hover {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: #08090b;
+    }
+    .btn-dark-accent {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-dark-accent:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #08090b;
+    }
+
+    /* ROLE & AMBASSADORSHIP ROWS */
+    .role-row {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .role-row:last-child { border-bottom: none; }
+    .role-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .role-org {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .role-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .role-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #b8b8b8;
+    }
+
+    /* WIDE COHESIVE FOOTER */
+    .site-footer {
+      background-color: var(--bg-footer);
+      color: #ffffff;
+      padding: 40px 24px 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 26px;
+    }
+    .footer-id {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo { width: 18px; height: 18px; object-fit: contain; opacity: 0.9; }
+    .footer-name { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.95); }
+    .footer-sep { color: rgba(255, 255, 255, 0.2); display: none; }
+    .footer-email {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      transition: color 0.18s ease;
+    }
+    .footer-email:hover { color: var(--accent-dark); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .footer-links a { transition: color 0.18s ease; }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* BACK TO TOP & TOAST */
+    .btt-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 40;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: rgba(8, 9, 11, 0.9);
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btt-btn.visible { opacity: 1; pointer-events: auto; }
+    .btt-btn:hover { background-color: var(--accent-dark); border-color: var(--accent-dark); color: #08090b; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 8px);
+      z-index: 50;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: #08090b;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* RESPONSIVE */
+    @media (min-width: 640px) {
+      .site-header { padding: 0 40px; }
+      .header-left { gap: 40px; }
+      .main-nav { gap: 32px; }
+      .header-social-btn { display: inline-block; }
+      .home-hero { padding: 72px 40px 52px; }
+      .home-overview { padding: 0 40px 80px; }
+      .meta-pair { grid-template-columns: repeat(2, 1fr); }
+      .slate-band { padding: 96px 40px; }
+      .studio-band { padding: 96px 40px; }
+      .subpage-hero { padding: 68px 40px 56px; }
+      .site-footer { padding: 40px 40px 32px; }
+      .footer-top { flex-direction: row; align-items: center; justify-content: space-between; }
+      .footer-sep { display: inline; }
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+      .role-row { grid-template-columns: 4fr 8fr; gap: 32px; }
+    }
+
+    @media (min-width: 1024px) {
+      .overview-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+      .archive-grid { grid-template-columns: 5fr 7fr; gap: 64px; }
+      .entry-meta-bar { grid-template-columns: 4fr 3fr 2fr 3fr; }
+      .entry-actions { grid-column: auto; justify-content: flex-end; }
+    }
+
+    @media (max-width: 560px) {
+      .main-nav { gap: 16px; font-size: 13px; }
+      .header-left { gap: 18px; }
+    }
+  </style>
 </head>
 <body>
-    <main class="page-layout">
-        <!-- Hero Header -->
-        <header class="hero">
-            <h1 class="text-container"><span class="white-text">H</span><span class="white-text">e</span><span class="white-text">l</span><span class="white-text">l</span><span class="white-text">o</span><span class="white-text">,</span><span>&nbsp;</span><span class="white-text">I</span><span class="white-text">'</span><span class="white-text">m</span><span>&nbsp;</span><span class="accent-text">G</span><span class="accent-text">ö</span><span class="accent-text">k</span><span class="accent-text">t</span><span class="accent-text">u</span><span class="accent-text">ğ</span></h1>
-            <script>
-                // Instant hero text hydration from local cache
-                (function() {
-                    try {
-                        const g = localStorage.getItem('site_hero_greeting');
-                        const n = localStorage.getItem('site_hero_name');
-                        if (g !== null && n !== null) {
-                            const tc = document.querySelector('.text-container');
-                            if (tc) {
-                                let h = '';
-                                for (let i = 0; i < g.length; i++) {
-                                    h += g[i] === ' ' ? '<span>&nbsp;</span>' : '<span class="white-text">' + g[i] + '</span>';
-                                }
-                                if (g && n) h += '<span>&nbsp;</span>';
-                                for (let i = 0; i < n.length; i++) {
-                                    h += n[i] === ' ' ? '<span>&nbsp;</span>' : '<span class="accent-text">' + n[i] + '</span>';
-                                }
-                                tc.innerHTML = h;
-                            }
-                        }
-                    } catch(e){}
-                })();
-            </script>
-            <div class="sub-bar"><span class="sub-label">mostly online as</span><span class="handle" id="handle">@goktugsaylam</span></div>
-        </header>
 
-        <!-- Dossier Binder -->
-        <section class="binder-wrapper" aria-label="Dossier Binder">
-            <!-- Left Edge Tab Dividers (00 to 04) -->
-            <nav class="binder-tabs" role="tablist">
-                <button class="binder-tab tab-00 active" data-tab="about" role="tab" aria-selected="true" title="00 // About">
-                    <span class="tab-code">00</span>
+  <!-- WIDE ARCHITECTURAL HEADER -->
+  <header class="site-header">
+    <div class="wrap-wide header-inner">
+      <div class="header-left">
+        <button onclick="navigate('home')" class="logo-btn" aria-label="Ana Sayfa">
+          <img src="./logo.png" alt="Göktuğ Saylam" class="logo-img" />
+        </button>
+
+        <nav class="main-nav">
+          <button id="nav-home" onclick="navigate('home')" class="nav-link">Ana Sayfa</button>
+          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Topluluk & Organizasyon</button>
+          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Ödüller & Projeler</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono">EN</button>
+        <a id="header-social-btn" href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="header-social-btn">
+          Sosyal ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACTIVE PAGE ROOT -->
+  <main id="page-root"></main>
+
+  <!-- BACK TO TOP -->
+  <button id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Yukarı çık">↑</button>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast font-mono">Kopyalandı: contact@goktugsaylam.com</div>
+
+  <script>
+    const SOCIALS_URL = "https://links.goktugsaylam.com/";
+
+    const CONTENT = {
+      tr: {
+        nav: { home: "Ana Sayfa", orgs: "Topluluk & Organizasyon", projects: "Ödüller & Projeler", socials: "Sosyal", langSwitch: "EN" },
+        copied: "Kopyalandı: contact@goktugsaylam.com",
+        footer: {
+          copyHint: "Kopyalamak için tıkla",
+          socials: "Sosyal"
+        },
+        home: {
+          greeting: "Merhaba,",
+          intro: "Ben Göktuğ Saylam. OSTİM Teknik Üniversitesi Endüstri Mühendisliği 3. sınıf öğrencisiyim.",
+          noteTitle: "Neler yapıyorum?",
+          noteP1: "Üniversite kulüpleri ve topluluklarla etkinlikler organize ediyor; game jam'lerde ve hackathon'larda küçük ekiplerle oyun ve yazılım projeleri geliştiriyorum. Kişisel olarak Hooks & Books adlı bir kutu oyunu ve İksir ve Kahve adlı bağımsız bir podcast üzerinde çalışıyorum.",
+          noteP2: "Boş zamanlarımda pixel art çizmeyi, 70'ler prog rock dinlemeyi ve masaüstü oyunlar oynamayı seviyorum. Önümüzdeki dönem için süreç iyileştirme, proje ve ürün yönetimi veya operasyon planlama alanlarında staj arıyorum.",
+          cvBtn: "CV'yi İndir (PDF)",
+          eduTitle: "Eğitim",
+          eduLines: [
+            "OSTİM Teknik Üniversitesi",
+            "Endüstri Mühendisliği · 3. Sınıf (2023–2028)"
+          ],
+          expTitle: "Deneyim",
+          expLines: [
+            "Netaş — Stajyer",
+            "Cloud Core & Management Systems (5–23 Ocak 2026)"
+          ],
+          contactTitle: "İletişim",
+          contactCta: "E-postayı kopyala",
+          toolsTitle: "Araçlar & Çalışma Alanları",
+          skillGroups: [
+            { label: "Süreç & Operasyon", items: "Kaynak ve bütçe yönetimi, kısıtlı bütçede maliyet planlama, satın alma ve lojistik koordinasyonu, zaman ve öncelik yönetimi, kriz yönetimi." },
+            { label: "Liderlik & İletişim", items: "Multidisipliner ekip liderliği, kurumsal sponsorluk ve paydaş iletişimi, B2B alan koordinasyonu, süreç dokümantasyonu (gereksinim ve risk analizi)." },
+            { label: "Araçlar & Yazılım", items: "MS Office (Excel, PowerPoint, Word), Google Sheets, Notion, yapay zekâ destekli hızlı prototipleme, Python (temel), Git / GitHub, SolidWorks." }
+          ],
+          indexEyebrow: "ARŞİV",
+          indexTitle: "Diğer bölümler.",
+          indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine ve kişisel projelerime buradan ulaşabilirsin.",
+          indexRows: [
+            { page: "orgs", title: "Topluluk & Organizasyon", meta: "5 etkinlik · 4 topluluk rolü · 3 elçilik" },
+            { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi · 2 kişisel proje" }
+          ]
+        },
+        projects: {
+          pageTitle: "Ödüller & Projeler",
+          introPre: "Yarışmalarda yer alan ",
+          introEm1: "ödüllü çalışmalar",
+          introMid1: " ve üzerinde çalıştığım ",
+          introEm2: "kişisel projeler",
+          introPost: ".",
+          awardsTitle: "Ödüller & Yarışmalar",
+          awards: [
+            {
+              eyebrow: "TURKIC GAME JAM 2026",
+              title: "Halay Yılanı",
+              desc: "2 kişilik ekiple Ankara etabında birinci olarak finallere kaldığımız, Budapeşte finalinde ise 6 ülke arasında genel birinciliği kazandığımız pixel art oyunu.",
+              meta: {
+                col1Label: "Rol", col1Val: "Oyun Tasarımcısı, Pixel Artist & Süreç Lideri",
+                col2Label: "Derece", col2Val: "Uluslararası Birincilik (Budapeşte) & Ankara Birinciliği",
+                col3Label: "Tarih", col3Val: "Haziran – Kasım 2026"
+              },
+              link: { label: "Itch.io", url: "https://goktugsaylam.itch.io/halay-yilani" }
+            },
+            {
+              eyebrow: "HACKGDG'26",
+              title: "Budget",
+              desc: "3 kişilik ekiple BIST ve Yahoo Finance API'lerini kullanarak geliştirdiğimiz yapay zekâ destekli bütçe ve portföy takip sistemi.",
+              meta: {
+                col1Label: "Rol", col1Val: "Proje Koordinatörü & Görsel Tasarımcı",
+                col2Label: "Derece", col2Val: "Finans Kategorisi Birinciliği",
+                col3Label: "Tarih", col3Val: "Nisan 2026"
+              },
+              link: { label: "GitHub", url: "https://github.com/GoktugSaylam/Budget" }
+            },
+            {
+              eyebrow: "TEDU JAM 2025",
+              title: "SaboteLight",
+              desc: "Yazılım, sanat ve ses disiplinlerinden 4 kişilik ekiple 48 saatlik sprintte tamamladığımız oyun.",
+              meta: {
+                col1Label: "Rol", col1Val: "Proje Koordinatörü & Pixel Artist",
+                col2Label: "Derece", col2Val: "İkincilik & En Özgün Oyun Mekaniği",
+                col3Label: "Tarih", col3Val: "Şubat 2025"
+              },
+              link: { label: "Itch.io", url: "https://glassofwhiskey.itch.io/sabotelight" }
+            }
+          ],
+          personalTitle: "Kişisel Projeler",
+          personal: [
+            {
+              eyebrow: "KUTU OYUNU",
+              title: "Hooks & Books",
+              desc: "Büyülü balıkçılık, zar mekanikleri ve rekabetçi bir piyasa ekonomisi üzerine kurulu masaüstü kutu oyunu.",
+              meta: {
+                col1Label: "Rol", col1Val: "Oyun Tasarımcısı",
+                col2Label: "Durum", col2Val: "Yakında",
+                col3Label: "Platform", col3Val: "GitHub"
+              },
+              link: { label: "GitHub", url: "https://github.com/GoktugSaylam/hooks-and-books" }
+            },
+            {
+              eyebrow: "BAĞIMSIZ PODCAST",
+              title: "İksir ve Kahve",
+              desc: "Oyun geliştirme, oyun tasarımı ve oyun kültürü üzerine bağımsız bir podcast.",
+              meta: {
+                col1Label: "Rol", col1Val: "Yapımcı & Sunucu",
+                col2Label: "Durum", col2Val: "Yakında",
+                col3Label: "Platform", col3Val: "YouTube"
+              },
+              link: { label: "YouTube", url: "https://www.youtube.com/@iksirvekahve" }
+            }
+          ]
+        },
+        orgs: {
+          pageTitle: "Topluluk & Organizasyon",
+          introPre: "Planlama, ",
+          introEm1: "bütçe takibi",
+          introMid1: ", ",
+          introEm2: "sponsorluk",
+          introMid2: " ve ",
+          introEm3: "saha koordinasyonu",
+          introPost: " süreçlerinde görev aldığım etkinlikler ve roller.",
+          eventsTitle: "Etkinlikler",
+          featured: [
+            {
+              eyebrow: "OSTİMTECH YAZILIM TOPLULUĞU × GAZİ DOTT",
+              title: "Junior Jam",
+              desc: "Özel sektör sponsorluğuyla iki kulüp ortaklığında düzenlenen etkinlikte organizatörlerden biri olarak görev aldım. Kısıtlı nakit bütçe altında maliyet planlaması, kulüpler arası koordinasyon ve saha akışı süreçlerinde çalıştım.",
+              meta: {
+                col1Label: "Rol", col1Val: "Organizatör",
+                col2Label: "Katılım & Çıktı", col2Val: "60 Katılımcı · 11 Oyun",
+                col3Label: "Tarih", col3Val: "23–25 Ekim 2026"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/juniorjam" }
+            },
+            {
+              eyebrow: "WOMEN GAME JAM TÜRKİYE",
+              title: "Women Game Jam Türkiye 2026",
+              desc: "Kurumsal sponsorluk iletişimi, İstanbul ekibiyle ortak hazırlık süreci ve Ankara ayağının saha operasyonlarında görev aldım.",
+              meta: {
+                col1Label: "Rol", col1Val: "Organizasyon Ekip Üyesi",
+                col2Label: "Katılım & Çıktı", col2Val: "100 Katılımcı",
+                col3Label: "Tarih", col3Val: "16–18 Ekim 2026"
+              },
+              link: null
+            },
+            {
+              eyebrow: "OSTİMTECH YAZILIM TOPLULUĞU",
+              title: "OSTİMTECH Jam 2026",
+              desc: "İkinci kez kazanılan Ulusal ÜNİDES hibesi ve 10 kişilik organizasyon ekibiyle düzenlediğimiz etkinlik. Bir önceki yıla göre katılımcı sayısı 80'den 100'e çıktı, başvuru sayısı ise iki katına ulaştı.",
+              meta: {
+                col1Label: "Rol", col1Val: "Ekip Lideri",
+                col2Label: "Katılım & Çıktı", col2Val: "100 Katılımcı · 27 Oyun",
+                col3Label: "Tarih", col3Val: "27 Şubat – 1 Mart 2026"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/ostimtech-jam-2026" }
+            },
+            {
+              eyebrow: "ACM GAZİ",
+              title: "AYAZJAM'25",
+              desc: "Sponsorluk iletişimi ve takip süreçlerinin yanında satın alma, mekân lojistiği ve etkinlik günü katılımcı akışında görev aldım.",
+              meta: {
+                col1Label: "Rol", col1Val: "Organizasyon Ekip Üyesi",
+                col2Label: "Katılım & Çıktı", col2Val: "200 Katılımcı · 32 Oyun",
+                col3Label: "Tarih", col3Val: "5–7 Aralık 2025"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/ayazjam25" },
+              secondaryLink: { label: "LinkedIn", url: "https://www.linkedin.com/posts/goktugsaylam_tr-aylard%C4%B1r-%C3%BCzerinde-%C3%A7al%C4%B1%C5%9Ft%C4%B1%C4%9F%C4%B1m%C4%B1z-ayaz-activity-7405935751911174144-DQ40" }
+            },
+            {
+              eyebrow: "OSTİMTECH YAZILIM TOPLULUĞU",
+              title: "OSTİMTECH Jam 2025",
+              desc: "Ulusal ÜNİDES hibesiyle 4 kişilik çekirdek organizasyon ekibinde yer aldığım ilk edisyon. Bütçe, gider ve etkinlik akışı planlamasında çalıştım.",
+              meta: {
+                col1Label: "Rol", col1Val: "Organizasyon Ekip Üyesi",
+                col2Label: "Katılım & Çıktı", col2Val: "80 Katılımcı · 12 Oyun",
+                col3Label: "Tarih", col3Val: "2–5 Mayıs 2025"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/ostimtech-jam-2025" },
+              secondaryLink: { label: "LinkedIn", url: "https://www.linkedin.com/posts/goktugsaylam_uzun-s%C3%BCredir-%C3%BCzerinde-%C3%A7al%C4%B1%C5%9Ft%C4%B1%C4%9F%C4%B1m%C4%B1z-osti%CC%87mtech-activity-7328120182038487042-T5qf" }
+            }
+          ],
+          otherTitle: "Topluluk & Organizasyon Rolleri",
+          otherRows: [
+            {
+              org: "OSTİMTECH Yazılım Topluluğu",
+              role: "Başkan (Önceki: Başkan Yardımcısı & Game Dev Kaptanı)",
+              period: "Kasım 2024 – Günümüz",
+              desc: "Başkan (Haziran 2026 – Günümüz) ← Başkan Yardımcısı (Nisan 2025 – Haziran 2026) ← Yönetim Kurulu Üyesi & Game Dev Kaptanı (Kasım 2024 – Nisan 2025). Yönetim kurulu toplantıları ve kulüp buluşmalarının koordinasyonu; Rise In Stellar Hackathon'da (Kasım 2025) saha koordinatörü olarak mekân lojistiği ve gönüllü ekiplerinin yönlendirilmesi."
+            },
+            {
+              org: "Oyun Sektörü Etkinlikleri (OSE)",
+              role: "Etkinlik Koordinatörü & İş Geliştirme",
+              period: "Ağustos 2026 – Günümüz",
+              desc: "Sektör etkinliklerinde saha, stant ve kulis operasyonlarının yürütülmesi; iş geliştirme, etkinlik planlama ve operasyonel kararlara katkı."
+            },
+            {
+              org: "Women Game Jam Türkiye",
+              role: "Organizasyon Ekip Üyesi",
+              period: "Ağustos 2026 – Günümüz",
+              desc: "Kurumsal sponsorluk iletişimi, İstanbul ekibiyle ortak hazırlık ve Women Game Jam Türkiye 2026 (16–18 Ekim 2026) Ankara ayağında 100 katılımcı için saha operasyonları."
+            },
+            {
+              org: "ACM Gazi — Ayaz Jam Birimi",
+              role: "Organizasyon Ekip Üyesi",
+              period: "Ağustos 2025 – Eylül 2026",
+              desc: "AYAZJAM'25 (5–7 Aralık 2025): Sponsorluk iletişimi; 200 katılımcı ve 32 oyun için satın alma, mekân lojistiği ve katılımcı akışı koordinasyonu."
+            }
+          ],
+          ambTitle: "Elçilikler",
+          ambRows: [
+            {
+              org: "Gaming Istanbul (GIST) 2026",
+              role: "Kampüs Elçisi & B2B Alan Görevlisi",
+              period: "Haziran – Eylül 2026",
+              desc: "B2B alanında yerli ve uluslararası misafirler için operasyonel akış, koordinasyon ve yönlendirme; etkinlik öncesi kampüs tanıtımı."
+            },
+            {
+              org: "BTK Akademi",
+              role: "Kampüs Elçisi",
+              period: "Ekim 2026 – Günümüz",
+              desc: "Kampüs içinde BTK Akademi programlarının duyurusu ve öğrenci iletişimi."
+            },
+            {
+              org: "NAR Kampüs (Teknopark Ankara)",
+              role: "Kampüs Elçisi",
+              period: "Eylül 2026 – Günümüz",
+              desc: "Teknopark Ankara NAR Kampüs etkinlik ve fırsatlarının kampüs içi iletişimi."
+            }
+          ]
+        }
+      },
+
+      en: {
+        nav: { home: "Home", orgs: "Community & Organizations", projects: "Awards & Projects", socials: "Socials", langSwitch: "TR" },
+        copied: "Copied: contact@goktugsaylam.com",
+        footer: {
+          copyHint: "Click to copy",
+          socials: "Socials"
+        },
+        home: {
+          greeting: "Hello,",
+          intro: "I’m Göktuğ Saylam, a 3rd-year Industrial Engineering student at OSTİM Technical University in Ankara.",
+          noteTitle: "What I do",
+          noteP1: "I organize events with university clubs and build games and software projects with small teams in game jams and hackathons. On the personal side, I’m currently developing a board game (Hooks & Books) and producing an independent podcast (İksir ve Kahve).",
+          noteP2: "In my spare time, I enjoy making pixel art, listening to ’70s prog rock, and playing tabletop games. I’m currently seeking an internship in process improvement, project/product management, or operations planning.",
+          cvBtn: "Download CV (PDF)",
+          eduTitle: "Education",
+          eduLines: [
+            "OSTİM Technical University",
+            "B.Sc. in Industrial Engineering · 3rd Year (2023–2028)"
+          ],
+          expTitle: "Experience",
+          expLines: [
+            "Netaş — Intern",
+            "Cloud Core & Management Systems (Jan 5–23, 2026)"
+          ],
+          contactTitle: "Contact",
+          contactCta: "Copy email",
+          toolsTitle: "Competencies & Tools",
+          skillGroups: [
+            { label: "Process & Operations", items: "Resource and budget management, cost planning under tight budgets, procurement and logistics coordination, time and priority management, crisis management." },
+            { label: "Leadership & Comms", items: "Multidisciplinary team leadership, corporate sponsorship and stakeholder communication, B2B area coordination, process documentation (requirements and risk analysis)." },
+            { label: "Tools & Software", items: "MS Office (Excel, PowerPoint, Word), Google Sheets, Notion, AI-assisted rapid prototyping, Python (basic), Git / GitHub, SolidWorks." }
+          ],
+          indexEyebrow: "ARCHIVE",
+          indexTitle: "Explore further.",
+          indexDesc: "Browse my community and event organizing work, competition honors, and ongoing personal projects.",
+          indexRows: [
+            { page: "orgs", title: "Community & Organizations", meta: "5 events · 4 community roles · 3 ambassadorships" },
+            { page: "projects", title: "Awards & Projects", meta: "3 competition honors · 2 personal projects" }
+          ]
+        },
+        projects: {
+          pageTitle: "Awards & Projects",
+          introPre: "Competition ",
+          introEm1: "awards & jam honors",
+          introMid1: " alongside my ongoing ",
+          introEm2: "personal projects",
+          introPost: ".",
+          awardsTitle: "Awards & Competitions",
+          awards: [
+            {
+              eyebrow: "TURKIC GAME JAM 2026",
+              title: "Halay Yılanı",
+              desc: "A pixel art game built with a 2-person team that won 1st place in the Ankara stage and overall 1st place among 6 countries at the Budapest Finals.",
+              meta: {
+                col1Label: "Role", col1Val: "Game Designer, Pixel Artist & Process Lead",
+                col2Label: "Award", col2Val: "International 1st Place (Budapest) & Ankara 1st Place",
+                col3Label: "Date", col3Val: "June – November 2026"
+              },
+              link: { label: "Itch.io", url: "https://goktugsaylam.itch.io/halay-yilani" }
+            },
+            {
+              eyebrow: "HACKGDG’26",
+              title: "Budget",
+              desc: "An AI-integrated budget and portfolio tracker built with a 3-person team using the BIST and Yahoo Finance APIs.",
+              meta: {
+                col1Label: "Role", col1Val: "Project Coordinator & Visual Designer",
+                col2Label: "Award", col2Val: "1st Place in Finance",
+                col3Label: "Date", col3Val: "April 2026"
+              },
+              link: { label: "GitHub", url: "https://github.com/GoktugSaylam/Budget" }
+            },
+            {
+              eyebrow: "TEDU JAM 2025",
+              title: "SaboteLight",
+              desc: "A 48-hour game jam build created with a 4-person team across development, art, and audio.",
+              meta: {
+                col1Label: "Role", col1Val: "Project Coordinator & Pixel Artist",
+                col2Label: "Award", col2Val: "2nd Place & Most Original Game Mechanic",
+                col3Label: "Date", col3Val: "February 2025"
+              },
+              link: { label: "Itch.io", url: "https://glassofwhiskey.itch.io/sabotelight" }
+            }
+          ],
+          personalTitle: "Personal Projects",
+          personal: [
+            {
+              eyebrow: "BOARD GAME",
+              title: "Hooks & Books",
+              desc: "A competitive board game featuring magical fishing, dice rolling, and a ruthless market economy.",
+              meta: {
+                col1Label: "Role", col1Val: "Game Designer",
+                col2Label: "Status", col2Val: "Coming Soon",
+                col3Label: "Platform", col3Val: "GitHub"
+              },
+              link: { label: "GitHub", url: "https://github.com/GoktugSaylam/hooks-and-books" }
+            },
+            {
+              eyebrow: "INDEPENDENT PODCAST",
+              title: "İksir ve Kahve",
+              desc: "An independent podcast exploring game development, game design, and gaming culture.",
+              meta: {
+                col1Label: "Role", col1Val: "Producer & Host",
+                col2Label: "Status", col2Val: "Coming Soon",
+                col3Label: "Platform", col3Val: "YouTube"
+              },
+              link: { label: "YouTube", url: "https://www.youtube.com/@iksirvekahve" }
+            }
+          ]
+        },
+        orgs: {
+          pageTitle: "Community & Organizations",
+          introPre: "Events and community roles across planning, ",
+          introEm1: "budget tracking",
+          introMid1: ", ",
+          introEm2: "sponsorships",
+          introMid2: ", and ",
+          introEm3: "on-site coordination",
+          introPost: ".",
+          eventsTitle: "Events",
+          featured: [
+            {
+              eyebrow: "OSTİMTECH SOFTWARE CLUB × GAZİ DOTT",
+              title: "Junior Jam",
+              desc: "Served as one of the organizers for this joint club event under private-sector sponsorship. Worked on cost planning with limited cash resources, inter-club coordination, and on-site operations.",
+              meta: {
+                col1Label: "Role", col1Val: "Organizer",
+                col2Label: "Scale", col2Val: "60 Participants · 11 Games",
+                col3Label: "Date", col3Val: "October 23–25, 2026"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/juniorjam" }
+            },
+            {
+              eyebrow: "WOMEN GAME JAM TÜRKİYE",
+              title: "Women Game Jam Türkiye 2026",
+              desc: "Supported corporate sponsorship outreach, multi-city preparation with the Istanbul team, and on-site operations for the Ankara hub.",
+              meta: {
+                col1Label: "Role", col1Val: "Organization Team Member",
+                col2Label: "Scale", col2Val: "100 Participants",
+                col3Label: "Date", col3Val: "October 16–18, 2026"
+              },
+              link: null
+            },
+            {
+              eyebrow: "OSTİMTECH SOFTWARE CLUB",
+              title: "OSTİMTECH Jam 2026",
+              desc: "Second edition organized with a 10-person team backed by a consecutive National ÜNİDES grant. Compared to the previous year, attendance grew from 80 to 100 and applications doubled.",
+              meta: {
+                col1Label: "Role", col1Val: "Team Lead",
+                col2Label: "Scale", col2Val: "100 Participants · 27 Games",
+                col3Label: "Date", col3Val: "February 27 – March 1, 2026"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/ostimtech-jam-2026" }
+            },
+            {
+              eyebrow: "ACM GAZİ",
+              title: "AYAZJAM’25",
+              desc: "Managed sponsorship outreach alongside procurement, venue logistics, and attendee UX flow.",
+              meta: {
+                col1Label: "Role", col1Val: "Organization Team Member",
+                col2Label: "Scale", col2Val: "200 Participants · 32 Games",
+                col3Label: "Date", col3Val: "December 5–7, 2025"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/ayazjam25" },
+              secondaryLink: { label: "LinkedIn", url: "https://www.linkedin.com/posts/goktugsaylam_tr-aylard%C4%B1r-%C3%BCzerinde-%C3%A7al%C4%B1%C5%9Ft%C4%B1%C4%9F%C4%B1m%C4%B1z-ayaz-activity-7405935751911174144-DQ40" }
+            },
+            {
+              eyebrow: "OSTİMTECH SOFTWARE CLUB",
+              title: "OSTİMTECH Jam 2025",
+              desc: "First edition organized with a 4-person core team backed by a National ÜNİDES grant. Worked on budgeting, cost tracking, and event workflows.",
+              meta: {
+                col1Label: "Role", col1Val: "Team Member",
+                col2Label: "Scale", col2Val: "80 Participants · 12 Games",
+                col3Label: "Date", col3Val: "May 2–5, 2025"
+              },
+              link: { label: "Itch.io Jam", url: "https://itch.io/jam/ostimtech-jam-2025" },
+              secondaryLink: { label: "LinkedIn", url: "https://www.linkedin.com/posts/goktugsaylam_uzun-s%C3%BCredir-%C3%BCzerinde-%C3%A7al%C4%B1%C5%9Ft%C4%B1%C4%9F%C4%B1m%C4%B1z-osti%CC%87mtech-activity-7328120182038487042-T5qf" }
+            }
+          ],
+          otherTitle: "Community & Organization Roles",
+          otherRows: [
+            {
+              org: "OSTİMTECH Software Club",
+              role: "Chairman (Previously: Vice Chairman & Game Dev Team Captain)",
+              period: "November 2024 – Present",
+              desc: "Chairman (June 2026 – Present) ← Vice Chairman (April 2025 – June 2026) ← Board Member & Game Dev Captain (November 2024 – April 2025). Coordinated executive board meetings and club meetups; served as Field Coordinator at Rise In Stellar Hackathon (November 2025), directing venue logistics and on-site volunteer teams."
+            },
+            {
+              org: "Oyun Sektörü Etkinlikleri (OSE)",
+              role: "Event Coordinator & Business Developer",
+              period: "August 2026 – Present",
+              desc: "Executed on-site, booth, and backstage operations for industry events; contributed to business development, event planning, and operational decisions."
+            },
+            {
+              org: "Women Game Jam Türkiye",
+              role: "Organization Team Member",
+              period: "August 2026 – Present",
+              desc: "Supported corporate sponsorship outreach, multi-city preparation with the Istanbul team, and on-site operations for 100 participants in Ankara during Women Game Jam Türkiye 2026 (October 16–18, 2026)."
+            },
+            {
+              org: "ACM Gazi — Ayaz Jam Unit",
+              role: "Organization Team Member",
+              period: "August 2025 – September 2026",
+              desc: "AYAZJAM’25 (December 5–7, 2025): Managed sponsorship outreach; coordinated procurement, venue logistics, and attendee UX flow for 200 participants and 32 game entries."
+            }
+          ],
+          ambTitle: "Ambassadorships",
+          ambRows: [
+            {
+              org: "Gaming Istanbul (GIST) 2026",
+              role: "Campus Ambassador & B2B Area Staff",
+              period: "June – September 2026",
+              desc: "Operational flow, coordination, and guidance for domestic and international guests in the B2B area; pre-event campus promotion."
+            },
+            {
+              org: "BTK Akademi",
+              role: "Campus Ambassador",
+              period: "October 2026 – Present",
+              desc: "Campus outreach and student communication for BTK Akademi programs."
+            },
+            {
+              org: "NAR Kampüs (Teknopark Ankara)",
+              role: "Campus Ambassador",
+              period: "September 2026 – Present",
+              desc: "Campus communication for Teknopark Ankara NAR Kampüs initiatives."
+            }
+          ]
+        }
+      }
+    };
+
+    function getInitialPage() {
+      const h = (window.location.hash || "").replace("#", "");
+      if (h === "orgs" || h === "projects") return h;
+      return "home";
+    }
+
+    function getInitialLang() {
+      try {
+        const saved = localStorage.getItem("gs_lang");
+        if (saved === "tr" || saved === "en") return saved;
+      } catch {}
+      return "tr";
+    }
+
+    let state = {
+      page: getInitialPage(),
+      lang: getInitialLang()
+    };
+
+    function renderUnifiedEntry(item) {
+      return `
+        <article class="entry-item">
+          <div class="entry-head">
+            <div class="eyebrow-dark font-mono">${item.eyebrow}</div>
+            <h3 class="entry-title">${item.title}</h3>
+            <p class="entry-desc">${item.desc}</p>
+          </div>
+
+          <div class="entry-meta-bar">
+            <div class="entry-meta-cell">
+              <div class="entry-meta-label">${item.meta.col1Label}</div>
+              <div class="entry-meta-val">${item.meta.col1Val}</div>
+            </div>
+            <div class="entry-meta-cell">
+              <div class="entry-meta-label">${item.meta.col2Label}</div>
+              <div class="entry-meta-val">${item.meta.col2Val}</div>
+            </div>
+            <div class="entry-meta-cell">
+              <div class="entry-meta-label">${item.meta.col3Label}</div>
+              <div class="entry-meta-val">${item.meta.col3Val}</div>
+            </div>
+            ${item.link ? `
+              <div class="entry-actions">
+                <a href="${item.link.url}" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">${item.link.label} ↗</a>
+                ${item.secondaryLink ? `<a href="${item.secondaryLink.url}" target="_blank" rel="noopener noreferrer" class="btn-dark-accent">${item.secondaryLink.label} ↗</a>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFooter(c) {
+      return `
+        <footer class="site-footer">
+          <div class="wrap-wide">
+            <div class="footer-top">
+              <div class="footer-id">
+                <button onclick="navigate('home')" class="footer-brand" aria-label="Ana Sayfa">
+                  <img src="./logo.png" alt="Göktuğ Saylam" class="footer-logo" />
+                  <span class="footer-name">Göktuğ Saylam</span>
                 </button>
-                <button class="binder-tab tab-01" data-tab="organizations" role="tab" aria-selected="false" title="01 // Organizations">
-                    <span class="tab-code">01</span>
-                </button>
-                <button class="binder-tab tab-02" data-tab="projects" role="tab" aria-selected="false" title="02 // Projects">
-                    <span class="tab-code">02</span>
-                </button>
-                <button class="binder-tab tab-03" data-tab="awards" role="tab" aria-selected="false" title="03 // Awards">
-                    <span class="tab-code">03</span>
-                </button>
-                <button class="binder-tab tab-04" data-tab="contact" role="tab" aria-selected="false" title="04 // Contact">
-                    <span class="tab-code">04</span>
-                </button>
-            </nav>
+                <span class="footer-sep">/</span>
+                <button onclick="copyEmail()" class="footer-email" title="${c.footer.copyHint}">contact@goktugsaylam.com</button>
+              </div>
 
-            <!-- Binder Body (Open Double Spread) -->
-            <div class="binder-book">
-                <div class="binder-spread">
-                    
-                    <!-- 00: ABOUT -->
-                    <div class="sheet-spread active" id="sheet-about" role="tabpanel">
-                        <div class="page-half left-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="dossier-code">00 // ABOUT</span>
-                                </div>
-                                <div class="page-body">
-                                    <h2 class="dossier-name">Göktuğ Saylam</h2>
-                                    <p class="dossier-subtitle">Industrial Engineering</p>
-                                    <p class="dossier-role" style="display: none;"></p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-half right-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="section-title">BIOGRAPHY</span>
-                                </div>
-                                <div class="page-body">
-                                    <div class="layered-sheet active solo-sheet">
-                                        <p class="sheet-text bio-text">
-                                            I am a sophomore Industrial Engineering student. I develop projects in hackathons and game jams, organize events with university clubs, and create pixel art in my spare time.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+              <div class="footer-links">
+                <a href="https://www.linkedin.com/in/goktugsaylam/" target="_blank" rel="noopener noreferrer" lang="en">LinkedIn ↗</a>
+                <a href="https://github.com/GoktugSaylam" target="_blank" rel="noopener noreferrer" lang="en">GitHub ↗</a>
+                <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer">${c.footer.socials} ↗</a>
+              </div>
+            </div>
 
-                    <!-- 01: ORGANIZATIONS -->
-                    <div class="sheet-spread" id="sheet-organizations" role="tabpanel">
-                        <div class="page-half left-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="dossier-code">01 // ORGANIZATIONS</span>
-                                </div>
-                                <div class="page-body">
-                                    <h2 class="dossier-name">Organizations</h2>
-                                    <p class="dossier-subtitle">Community Events</p>
-                                    <p class="dossier-role">Jam &amp; Community Coordination</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-half right-page">
-                            <div class="page-inner">
-                                <!-- Upper Tab Selection Bar (With Navigation Arrows) -->
-                                <div class="sub-tabs-bar">
-                                    <button class="tab-arrow-btn prev-tab" aria-label="Previous">&lsaquo;</button>
-                                    <nav class="sub-tabs" role="tablist">
-                                        <button class="sub-tab active" data-sub="org-1">OSTİMTECH Jam 2026</button>
-                                        <button class="sub-tab" data-sub="org-2">AYAZJAM'25</button>
-                                        <button class="sub-tab" data-sub="org-3">OSTİMTECH Jam 2025</button>
-                                    </nav>
-                                    <button class="tab-arrow-btn next-tab" aria-label="Next">&rsaquo;</button>
-                                </div>
-                                <!-- Layered Sheet Stack -->
-                                <div class="layered-stack">
-                                    <div class="layered-sheet active" id="subpane-org-1">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Team Lead</span>
-                                            <span class="sheet-date">February 2026</span>
-                                        </div>
-                                        <h3 class="sheet-title">OSTİMTECH Jam 2026</h3>
-                                        <p class="sheet-sub">OSTİMTECH Software Club</p>
-                                    </div>
-                                    <div class="layered-sheet" id="subpane-org-2">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Team Member</span>
-                                            <span class="sheet-date">December 2025</span>
-                                        </div>
-                                        <h3 class="sheet-title">AYAZJAM'25</h3>
-                                        <p class="sheet-sub">ACM Gazi</p>
-                                    </div>
-                                    <div class="layered-sheet" id="subpane-org-3">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Team Member</span>
-                                            <span class="sheet-date">May 2025</span>
-                                        </div>
-                                        <h3 class="sheet-title">OSTİMTECH Jam 2025</h3>
-                                        <p class="sheet-sub">OSTİMTECH Software Club</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="footer-bottom">
+              <span>Ankara, Türkiye</span>
+              <span class="font-mono">© 2026</span>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
 
-                        <!-- 01 Organizations Hanging Ribbon Pennants -->
-                        <aside class="binder-bottom-pennants" aria-label="Event Links">
-                            <div class="pennant-subgroup active" id="pennants-org-1">
-                                <a href="https://itch.io/jam/ostimtechjam26" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-itch" title="Itch.io">
-                                    <svg viewBox="0 0 24 24"><path d="M4.5 4A2.5 2.5 0 0 0 2 6.5v1.2a4.4 4.4 0 0 0 1.4 3.2L4 18.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5l.6-7.6a4.4 4.4 0 0 0 1.4-3.2V6.5A2.5 2.5 0 0 0 19.5 4h-15zm3.5 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM9 16h6v1.5H9V16z"/></svg>
-                                </a>
-                            </div>
-                            <div class="pennant-subgroup" id="pennants-org-2">
-                                <a href="https://www.linkedin.com/posts/goktugsaylam_tr-aylard%C4%B1r-%C3%BCzerinde-%C3%A7al%C4%B1%C5%9Ft%C4%B1%C4%9F%C4%B1m%C4%B1z-ayaz-activity-7405935751911174144-DQ40" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-linkedin" title="LinkedIn">
-                                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                                </a>
-                                <a href="https://itch.io/jam/ayazjam25" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-itch" title="Itch.io">
-                                    <svg viewBox="0 0 24 24"><path d="M4.5 4A2.5 2.5 0 0 0 2 6.5v1.2a4.4 4.4 0 0 0 1.4 3.2L4 18.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5l.6-7.6a4.4 4.4 0 0 0 1.4-3.2V6.5A2.5 2.5 0 0 0 19.5 4h-15zm3.5 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM9 16h6v1.5H9V16z"/></svg>
-                                </a>
-                            </div>
-                            <div class="pennant-subgroup" id="pennants-org-3">
-                                <a href="https://www.linkedin.com/posts/goktugsaylam_uzun-s%C3%BCredir-%C3%BCzerinde-%C3%A7al%C4%B1%C5%9Ft%C4%B1%C4%9F%C4%B1m%C4%B1z-osti%CC%87mtech-activity-7328120182038487042-T5qf" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-linkedin" title="LinkedIn">
-                                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                                </a>
-                                <a href="https://itch.io/jam/ostimtech-jam-2025" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-itch" title="Itch.io">
-                                    <svg viewBox="0 0 24 24"><path d="M4.5 4A2.5 2.5 0 0 0 2 6.5v1.2a4.4 4.4 0 0 0 1.4 3.2L4 18.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5l.6-7.6a4.4 4.4 0 0 0 1.4-3.2V6.5A2.5 2.5 0 0 0 19.5 4h-15zm3.5 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM9 16h6v1.5H9V16z"/></svg>
-                                </a>
-                            </div>
-                        </aside>
-                    </div>
+    function renderHome(c) {
+      const h = c.home;
+      return `
+        <div class="page-enter">
+          <div class="home-first-fold">
+            <section class="home-hero">
+              <div class="wrap-reading">
+                <h1 class="hero-greeting font-editorial">${h.greeting}</h1>
+                <p class="hero-intro">${h.intro}</p>
+              </div>
+            </section>
 
-                    <!-- 02: PERSONAL PROJECTS -->
-                    <div class="sheet-spread" id="sheet-projects" role="tabpanel">
-                        <div class="page-half left-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="dossier-code">02 // PERSONAL PROJECTS</span>
-                                </div>
-                                <div class="page-body">
-                                    <h2 class="dossier-name">Personal Projects</h2>
-                                    <p class="dossier-subtitle">Game &amp; Content Design</p>
-                                    <p class="dossier-role">Game Art • Podcast • Board Game</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-half right-page">
-                            <div class="page-inner">
-                                <!-- Upper Tab Selection Bar -->
-                                <div class="sub-tabs-bar">
-                                    <button class="tab-arrow-btn prev-tab" aria-label="Previous">&lsaquo;</button>
-                                    <nav class="sub-tabs" role="tablist">
-                                        <button class="sub-tab active" data-sub="proj-1">Hooks &amp; Books</button>
-                                        <button class="sub-tab" data-sub="proj-2">İksir ve Kahve</button>
-                                    </nav>
-                                    <button class="tab-arrow-btn next-tab" aria-label="Next">&rsaquo;</button>
-                                </div>
-                                <!-- Layered Sheet Stack -->
-                                <div class="layered-stack">
-                                    <div class="layered-sheet active" id="subpane-proj-1">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Indie Game Designer</span>
-                                            <span class="sheet-tag">Coming Soon</span>
-                                        </div>
-                                        <h3 class="sheet-title">Hooks &amp; Books</h3>
-                                        <p class="sheet-text">A competitive board game featuring magical fishing, dice rolling, and a ruthless market economy.</p>
-                                    </div>
-                                    <div class="layered-sheet" id="subpane-proj-2">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Producer &amp; Host</span>
-                                            <span class="sheet-tag">Coming Soon</span>
-                                        </div>
-                                        <h3 class="sheet-title">İksir ve Kahve</h3>
-                                        <p class="sheet-text">An independent podcast exploring game development, game design, and gaming culture.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 02 Projects Hanging Ribbon Pennants -->
-                        <aside class="binder-bottom-pennants" aria-label="Project Links">
-                            <div class="pennant-subgroup active" id="pennants-proj-1">
-                                <a href="https://github.com/GoktugSaylam/hooks-and-books" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-github" title="GitHub">
-                                    <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                                </a>
-                            </div>
-                            <div class="pennant-subgroup" id="pennants-proj-2">
-                                <a href="https://www.youtube.com/@iksirvekahve" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-youtube" title="YouTube">
-                                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                                </a>
-                            </div>
-                        </aside>
-                    </div>
-
-                    <!-- 03: AWARDS -->
-                    <div class="sheet-spread" id="sheet-awards" role="tabpanel">
-                        <div class="page-half left-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="dossier-code">03 // AWARDS</span>
-                                </div>
-                                <div class="page-body">
-                                    <h2 class="dossier-name">Awards</h2>
-                                    <p class="dossier-subtitle">Honors &amp; Achievements</p>
-                                    <p class="dossier-role">Game Jam Placements</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-half right-page">
-                            <div class="page-inner">
-                                <!-- Upper Tab Selection Bar -->
-                                <div class="sub-tabs-bar">
-                                    <button class="tab-arrow-btn prev-tab" aria-label="Previous">&lsaquo;</button>
-                                    <nav class="sub-tabs" role="tablist">
-                                        <button class="sub-tab active" data-sub="award-1">Turkic Game Jam 2026</button>
-                                        <button class="sub-tab" data-sub="award-2">TEDU Jam 2025</button>
-                                    </nav>
-                                    <button class="tab-arrow-btn next-tab" aria-label="Next">&rsaquo;</button>
-                                </div>
-                                <!-- Layered Sheet Stack -->
-                                <div class="layered-stack">
-                                    <div class="layered-sheet active" id="subpane-award-1">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Pixel Artist</span>
-                                            <span class="sheet-date">June 2026</span>
-                                        </div>
-                                        <h3 class="sheet-title">Turkic Game Jam 2026</h3>
-                                        <p class="sheet-text">1st Place Award with the project Halay Yılanı.</p>
-                                    </div>
-                                    <div class="layered-sheet" id="subpane-award-2">
-                                        <div class="sheet-meta-row">
-                                            <span class="sheet-role">Pixel Artist</span>
-                                            <span class="sheet-date">February 2025</span>
-                                        </div>
-                                        <h3 class="sheet-title">TEDU Jam 2025</h3>
-                                        <p class="sheet-text">2nd Place and Most Original Game Mechanic Award with SaboteLight.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 03 Awards Hanging Ribbon Pennants -->
-                        <aside class="binder-bottom-pennants" aria-label="Award Links">
-                            <div class="pennant-subgroup active" id="pennants-award-1">
-                                <a href="https://goktugsaylam.itch.io/halay-yilani" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-itch" title="Itch.io">
-                                    <svg viewBox="0 0 24 24"><path d="M4.5 4A2.5 2.5 0 0 0 2 6.5v1.2a4.4 4.4 0 0 0 1.4 3.2L4 18.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5l.6-7.6a4.4 4.4 0 0 0 1.4-3.2V6.5A2.5 2.5 0 0 0 19.5 4h-15zm3.5 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM9 16h6v1.5H9V16z"/></svg>
-                                </a>
-                            </div>
-                            <div class="pennant-subgroup" id="pennants-award-2">
-                                <a href="https://glassofwhiskey.itch.io/sabotelight" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-itch" title="Itch.io">
-                                    <svg viewBox="0 0 24 24"><path d="M4.5 4A2.5 2.5 0 0 0 2 6.5v1.2a4.4 4.4 0 0 0 1.4 3.2L4 18.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5l.6-7.6a4.4 4.4 0 0 0 1.4-3.2V6.5A2.5 2.5 0 0 0 19.5 4h-15zm3.5 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm8 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM9 16h6v1.5H9V16z"/></svg>
-                                </a>
-                            </div>
-                        </aside>
-                    </div>
-
-                    <!-- 04: CONTACT -->
-                    <div class="sheet-spread" id="sheet-contact" role="tabpanel">
-                        <div class="page-half left-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="dossier-code">04 // CONTACT</span>
-                                </div>
-                                <div class="page-body">
-                                    <h2 class="dossier-name">Contact</h2>
-                                    <p class="dossier-subtitle">Links &amp; Inquiries</p>
-                                    <p class="dossier-role">Ankara, Turkey</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="page-half right-page">
-                            <div class="page-inner">
-                                <div class="page-header">
-                                    <span class="section-title">CONTACT</span>
-                                </div>
-                                <div class="page-body contact-plain">
-                                    <p class="contact-desc">Feel free to reach out for projects, collaborations, or just to say hi.</p>
-                                    <a href="mailto:hello@goktugsaylam.com" class="contact-mail">hello@goktugsaylam.com</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 04 Contact Hanging Ribbon Pennants -->
-                        <aside class="binder-bottom-pennants" aria-label="Contact Links">
-                            <div class="pennant-subgroup active">
-                                <a href="mailto:hello@goktugsaylam.com" class="binder-pennant pennant-email" title="Email">
-                                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                                </a>
-                                <a href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-socials" title="Bento / Social Links">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-                                </a>
-                                <a href="https://github.com/GoktugSaylam" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-github" title="GitHub">
-                                    <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                                </a>
-                                <a href="https://www.linkedin.com/in/goktugsaylam/" target="_blank" rel="noopener noreferrer" class="binder-pennant pennant-linkedin" title="LinkedIn">
-                                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                                </a>
-                            </div>
-                        </aside>
-                    </div>
-
+            <section class="home-overview">
+              <div class="wrap-reading overview-grid">
+                <div class="note-col">
+                  <h2 class="note-title">${h.noteTitle}</h2>
+                  <p class="note-text">${h.noteP1}</p>
+                  <p class="note-text">${h.noteP2}</p>
+                  <div class="cv-download-wrap">
+                    <a href="./Goktug_Saylam_CV.pdf" download="Goktug_Saylam_CV.pdf" class="cv-download-btn">
+                      <span>${h.cvBtn}</span>
+                      <span>↓</span>
+                    </a>
+                  </div>
                 </div>
-        </section>
-    </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="script.js?v=34"></script>
+                <div class="meta-col">
+                  <div class="meta-pair">
+                    <div class="meta-block">
+                      <h3 class="micro-heading">${h.eduTitle}</h3>
+                      <ul class="meta-list">
+                        ${h.eduLines.map(l => `<li>${l}</li>`).join("")}
+                      </ul>
+                    </div>
+
+                    <div class="meta-block">
+                      <h3 class="micro-heading">${h.expTitle}</h3>
+                      <ul class="meta-list">
+                        ${h.expLines.map(l => `<li>${l}</li>`).join("")}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="contact-block">
+                    <h3 class="micro-heading">${h.contactTitle}</h3>
+                    <div class="contact-email-row">
+                      <span>contact@goktugsaylam.com</span>
+                      <button onclick="copyEmail()" class="btn-light-accent">${h.contactCta}</button>
+                    </div>
+                    <div class="contact-links">
+                      <a href="https://www.linkedin.com/in/goktugsaylam/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                      <a href="https://github.com/GoktugSaylam" target="_blank" rel="noopener noreferrer">GitHub</a>
+                      <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer">${c.footer.socials}</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="slate-band">
+            <div class="wrap-reading">
+              <h2 class="section-title-light font-editorial">${h.toolsTitle}</h2>
+              <div class="skills-grid">
+                ${h.skillGroups.map(g => `
+                  <div class="skill-group">
+                    <h3 class="skill-label">${g.label}</h3>
+                    <p class="skill-text">${g.items}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+
+          <section class="studio-band">
+            <div class="wrap-reading archive-grid">
+              <div class="archive-left">
+                <div class="eyebrow-dark font-mono">${h.indexEyebrow}</div>
+                <h2 class="section-title-dark font-editorial">${h.indexTitle}</h2>
+                <p class="muted-copy-dark">${h.indexDesc}</p>
+              </div>
+
+              <div class="index-list">
+                ${h.indexRows.map(row => `
+                  <button onclick="navigate('${row.page}')" class="index-row">
+                    <div>
+                      <div class="index-title">${row.title}</div>
+                      <div class="index-meta">${row.meta}</div>
+                    </div>
+                    <span class="index-arrow">→</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+
+          ${renderFooter(c)}
+        </div>
+      `;
+    }
+
+    function renderProjects(c) {
+      const p = c.projects;
+      return `
+        <div class="page-enter">
+          <section class="subpage-hero">
+            <div class="wrap-reading">
+              <h1 class="subpage-title font-editorial">${p.pageTitle}</h1>
+              <p class="subpage-intro">
+                ${p.introPre}<em>${p.introEm1}</em>${p.introMid1}<em>${p.introEm2}</em>${p.introPost}
+              </p>
+            </div>
+          </section>
+
+          <section class="studio-band">
+            <div class="wrap-reading sections-stack">
+              <div class="section-block">
+                <h2 class="section-title-dark font-editorial">${p.awardsTitle}</h2>
+                <div class="entries-list">
+                  ${p.awards.map(renderUnifiedEntry).join("")}
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h2 class="section-title-dark font-editorial">${p.personalTitle}</h2>
+                <div class="entries-list">
+                  ${p.personal.map(renderUnifiedEntry).join("")}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          ${renderFooter(c)}
+        </div>
+      `;
+    }
+
+    function renderOrgs(c) {
+      const o = c.orgs;
+      return `
+        <div class="page-enter">
+          <section class="subpage-hero">
+            <div class="wrap-reading">
+              <h1 class="subpage-title font-editorial">${o.pageTitle}</h1>
+              <p class="subpage-intro">
+                ${o.introPre}<em>${o.introEm1}</em>${o.introMid1}<em>${o.introEm2}</em>${o.introMid2}<em>${o.introEm3}</em>${o.introPost}
+              </p>
+            </div>
+          </section>
+
+          <section class="studio-band">
+            <div class="wrap-reading sections-stack">
+              <div class="section-block">
+                <h2 class="section-title-dark font-editorial">${o.eventsTitle}</h2>
+                <div class="entries-list">
+                  ${o.featured.map(renderUnifiedEntry).join("")}
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h2 class="section-title-dark font-editorial">${o.otherTitle}</h2>
+                <div class="entries-list">
+                  ${o.otherRows.map(row => `
+                    <article class="role-row">
+                      <div class="role-left">
+                        <div class="eyebrow-dark font-mono">${row.period}</div>
+                        <h3 class="role-org">${row.org}</h3>
+                        <div class="role-sub">${row.role}</div>
+                      </div>
+                      <div class="role-desc">${row.desc}</div>
+                    </article>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="section-block">
+                <h2 class="section-title-dark font-editorial">${o.ambTitle}</h2>
+                <div class="entries-list">
+                  ${o.ambRows.map(row => `
+                    <article class="role-row">
+                      <div class="role-left">
+                        <div class="eyebrow-dark font-mono">${row.period}</div>
+                        <h3 class="role-org">${row.org}</h3>
+                        <div class="role-sub">${row.role}</div>
+                      </div>
+                      <div class="role-desc">${row.desc}</div>
+                    </article>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          ${renderFooter(c)}
+        </div>
+      `;
+    }
+
+    function navigate(page, pushHash = true) {
+      state.page = page;
+      if (pushHash) {
+        const targetHash = page === "home" ? "" : `#${page}`;
+        if (window.location.hash !== targetHash) {
+          history.pushState(null, "", targetHash || window.location.pathname);
+        }
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "tr" ? "en" : "tr";
+      try { localStorage.setItem("gs_lang", state.lang); } catch {}
+      render();
+    }
+
+    function copyEmail() {
+      const c = CONTENT[state.lang];
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("contact@goktugsaylam.com").catch(() => {});
+      }
+      const t = document.getElementById("toast");
+      t.textContent = c.copied;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function render() {
+      document.documentElement.lang = state.lang;
+      const c = CONTENT[state.lang];
+      const navHome = document.getElementById("nav-home");
+      const navOrgs = document.getElementById("nav-orgs");
+      const navProjects = document.getElementById("nav-projects");
+      const langBtn = document.getElementById("lang-btn");
+      const headerSocialBtn = document.getElementById("header-social-btn");
+
+      navHome.textContent = c.nav.home;
+      navOrgs.textContent = c.nav.orgs;
+      navProjects.textContent = c.nav.projects;
+      langBtn.textContent = c.nav.langSwitch;
+      headerSocialBtn.textContent = `${c.nav.socials} ↗`;
+
+      navHome.classList.toggle("active", state.page === "home");
+      navOrgs.classList.toggle("active", state.page === "orgs");
+      navProjects.classList.toggle("active", state.page === "projects");
+
+      const root = document.getElementById("page-root");
+      if (state.page === "home") root.innerHTML = renderHome(c);
+      else if (state.page === "orgs") root.innerHTML = renderOrgs(c);
+      else root.innerHTML = renderProjects(c);
+    }
+
+    window.addEventListener("popstate", () => {
+      state.page = getInitialPage();
+      render();
+    });
+
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("btt-btn");
+      btn.classList.toggle("visible", window.scrollY > 320);
+    });
+
+    render();
+  </script>
 </body>
 </html>
