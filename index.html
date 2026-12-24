@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Göktuğ Saylam — OSTİM Teknik Üniversitesi Endüstri Mühendisliği öğrencisi. Topluluk organizasyonları, ödüller ve kişisel projeler." />
+  <meta name="description" content="Göktuğ Saylam — Industrial Engineering student at OSTİM Technical University. Community organizing, awards, and personal projects." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://goktugsaylam.com/" />
   <meta property="og:title" content="Göktuğ Saylam" />
-  <meta property="og:description" content="Endüstri Mühendisliği öğrencisi — Topluluk organizasyonları, ödüller ve kişisel projeler." />
+  <meta property="og:description" content="Industrial Engineering student — Community organizing, awards, and personal projects." />
   <title>Göktuğ Saylam</title>
   <link rel="icon" type="image/png" href="./logo.png" />
   <style>
@@ -697,21 +697,21 @@
   <header class="site-header">
     <div class="wrap-wide header-inner">
       <div class="header-left">
-        <button onclick="navigate('home')" class="logo-btn" aria-label="Ana Sayfa">
+        <button onclick="navigate('home')" class="logo-btn" aria-label="Home">
           <img src="./logo.png" alt="Göktuğ Saylam" class="logo-img" />
         </button>
 
         <nav class="main-nav">
-          <button id="nav-home" onclick="navigate('home')" class="nav-link">Ana Sayfa</button>
-          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Topluluk & Organizasyon</button>
-          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Ödüller & Projeler</button>
+          <button id="nav-home" onclick="navigate('home')" class="nav-link">Home</button>
+          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community & Organizations</button>
+          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Awards & Projects</button>
         </nav>
       </div>
 
       <div class="header-right">
-        <button id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono">EN</button>
+        <button id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono">TR</button>
         <a id="header-social-btn" href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="header-social-btn">
-          Sosyal ↗
+          Socials ↗
         </a>
       </div>
     </div>
@@ -721,10 +721,10 @@
   <main id="page-root"></main>
 
   <!-- BACK TO TOP -->
-  <button id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Yukarı çık">↑</button>
+  <button id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Back to top">↑</button>
 
   <!-- TOAST -->
-  <div id="toast" class="toast font-mono">Kopyalandı: contact@goktugsaylam.com</div>
+  <div id="toast" class="toast font-mono">Copied: contact@goktugsaylam.com</div>
 
   <script>
     const SOCIALS_URL = "https://links.goktugsaylam.com/";
@@ -1200,7 +1200,7 @@
         const saved = localStorage.getItem("gs_lang");
         if (saved === "tr" || saved === "en") return saved;
       } catch {}
-      return "tr";
+      return "en";
     }
 
     let state = {
@@ -1247,7 +1247,7 @@
           <div class="wrap-wide">
             <div class="footer-top">
               <div class="footer-id">
-                <button onclick="navigate('home')" class="footer-brand" aria-label="Ana Sayfa">
+                <button onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
                   <img src="./logo.png" alt="Göktuğ Saylam" class="footer-logo" />
                   <span class="footer-name">Göktuğ Saylam</span>
                 </button>
