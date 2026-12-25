@@ -319,9 +319,6 @@
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
     }
-    .vibe-punct:hover {
-      transform: translateY(-4px) rotate(8deg) scale(1.08);
-    }
     .vibe-punct:active {
       transform: translateY(0) scale(0.92);
     }
@@ -336,9 +333,14 @@
     .vibe-punct.hero-comma {
       animation: gentleNudge 5.8s ease-in-out infinite;
     }
-    .vibe-punct.hero-comma:hover {
-      animation: none;
-      transform: translateY(-4px) rotate(8deg) scale(1.08);
+    @media (hover: hover) and (pointer: fine) {
+      .vibe-punct:hover {
+        transform: translateY(-4px) rotate(8deg) scale(1.08);
+      }
+      .vibe-punct.hero-comma:hover {
+        animation: none;
+        transform: translateY(-4px) rotate(8deg) scale(1.08);
+      }
     }
 
     /* HOME FIRST FOLD */
