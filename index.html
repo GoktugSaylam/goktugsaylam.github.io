@@ -211,16 +211,12 @@
       gap: 4px;
       padding: 6px 2px;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.7);
       white-space: nowrap;
       transition: color 0.18s ease;
     }
     .header-social-btn:hover {
       color: #ffffff;
-    }
-    .header-social-btn .social-arrow {
-      color: var(--accent-dark);
-      transition: color 0.35s ease;
     }
 
     .menu-toggle {
@@ -484,8 +480,7 @@
       color: var(--accent-light);
     }
     .all-links-arrow {
-      color: var(--accent-light);
-      transition: color 0.35s ease;
+      color: inherit;
     }
 
     /* TOOLS BAND */
@@ -827,7 +822,7 @@
       .logo-img { width: 28px; height: 28px; }
       .header-left { gap: 40px; }
       .header-right { gap: 16px; }
-      .header-social-btn { font-size: 13.5px; }
+      .header-social-btn { font-size: 13px; }
       .home-first-fold { min-height: calc(100vh - 60px); justify-content: center; }
       .home-hero { padding: 72px 40px 52px; }
       .hero-intro { margin-top: 26px; }
@@ -878,7 +873,7 @@
       <div class="header-right">
         <button id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono">TR</button>
         <a id="header-social-btn" href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="header-social-btn">
-          Socials ↗
+          All links ↗
         </a>
         <button id="menu-toggle" onclick="toggleMenu()" class="menu-toggle" aria-label="Menu" aria-expanded="false">
           <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
@@ -1706,7 +1701,7 @@
       mnavOrgs.textContent = c.nav.orgs;
       mnavProjects.textContent = c.nav.projects;
       langBtn.textContent = c.nav.langSwitch;
-      headerSocialBtn.innerHTML = `${c.nav.socials} <span class="social-arrow">↗</span>`;
+      headerSocialBtn.textContent = `${c.allLinks} ↗`;
 
       navHome.classList.toggle("active", state.page === "home");
       navOrgs.classList.toggle("active", state.page === "orgs");
