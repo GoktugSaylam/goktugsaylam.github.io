@@ -198,10 +198,14 @@
       flex-shrink: 0;
     }
     .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      line-height: 1;
       font-size: 12px;
       letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.6);
-      padding: 6px 4px;
+      color: rgba(255, 255, 255, 0.62);
+      padding: 1px 4px 0;
       transition: color 0.18s ease;
     }
     .lang-btn:hover { color: #ffffff; }
@@ -209,9 +213,11 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 2px;
+      height: 32px;
+      line-height: 1;
+      padding: 0 2px;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.72);
       white-space: nowrap;
       transition: color 0.18s ease;
     }
@@ -685,11 +691,11 @@
     .platform-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 3px 0;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.78);
       white-space: nowrap;
       transition: color 0.18s ease;
     }
@@ -697,8 +703,8 @@
       color: #ffffff;
     }
     .platform-link svg {
-      width: 14px;
-      height: 14px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
       color: var(--accent-dark);
       flex-shrink: 0;
