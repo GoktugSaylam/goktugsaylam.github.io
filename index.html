@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-vibe="terracotta">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,70 +25,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet" />
-  <script>
-    // Apply saved vibe before first paint to avoid color flash
-    (function () {
-      try {
-        var v = localStorage.getItem("gs_vibe");
-        if (v && ["terracotta", "forest", "plum", "ink", "ochre"].indexOf(v) !== -1) {
-          document.documentElement.setAttribute("data-vibe", v);
-        }
-      } catch (e) {}
-    })();
-  </script>
   <style>
     :root {
-      --bg-bar: rgba(12, 12, 14, 0.9);
       --bg-footer: #0b0c0e;
       --bg-studio: #111215;
       --bg-paper: #faf6ec;
-      --bg-band: #f1eadc;
       --ink-strong: #100e0a;
-      --ink-dark: #1e1b16;
       --ink-muted: #524c42;
-      --accent-light: #9e3818;
+      --text-primary: #ffffff;
+      --text-body: #b5b7bd;
       --accent-dark: #e06d48;
-      --hairline-light: rgba(30, 27, 22, 0.12);
       --hairline-dark: rgba(255, 255, 255, 0.1);
       --hairline-subtle: rgba(255, 255, 255, 0.06);
-      --btn-bg: #1e1b16;
-      --btn-fg: #faf6ec;
-    }
-
-    html[data-vibe="terracotta"] {
-      --accent-light: #9e3818;
-      --accent-dark: #e06d48;
-      --bg-paper: #faf6ec;
-      --bg-band: #f1eadc;
-      --btn-fg: #faf6ec;
-    }
-    html[data-vibe="forest"] {
-      --accent-light: #155745;
-      --accent-dark: #3db393;
-      --bg-paper: #f8f7f2;
-      --bg-band: #ecece4;
-      --btn-fg: #f8f7f2;
-    }
-    html[data-vibe="plum"] {
-      --accent-light: #552b87;
-      --accent-dark: #a876e0;
-      --bg-paper: #f9f6f2;
-      --bg-band: #eeeae6;
-      --btn-fg: #f9f6f2;
-    }
-    html[data-vibe="ink"] {
-      --accent-light: #1d3f73;
-      --accent-dark: #5e96e3;
-      --bg-paper: #f7f7f5;
-      --bg-band: #ecece9;
-      --btn-fg: #f7f7f5;
-    }
-    html[data-vibe="ochre"] {
-      --accent-light: #8a4c09;
-      --accent-dark: #e09a3a;
-      --bg-paper: #faf6ea;
-      --bg-band: #f2ebda;
-      --btn-fg: #faf6ea;
     }
 
     * { box-sizing: border-box; }
@@ -100,15 +48,15 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-footer);
-      color: var(--ink-dark);
+      color: var(--text-primary);
       font-family: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
 
     ::selection {
-      background: color-mix(in srgb, var(--accent-dark) 30%, transparent);
-      color: var(--ink-strong);
+      background: rgba(224, 109, 72, 0.32);
+      color: #ffffff;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -133,134 +81,133 @@
       line-height: 1;
       display: inline-block;
       padding: 0 2px;
-      color: var(--ink-strong);
+      color: #ffffff;
     }
 
     .wrap-wide { max-width: 1280px; margin: 0 auto; }
     .wrap-reading { max-width: 1024px; margin: 0 auto; }
 
-    /* HEADER */
+    /* HEADER (FRAMER-INSPIRED ULTRA-SLIM DARK GLASS) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: var(--bg-bar);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--hairline-subtle);
+      background-color: rgba(11, 12, 14, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       padding: 0 20px;
     }
     .header-inner {
-      height: 56px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
     }
     .header-left {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       min-width: 0;
     }
     .logo-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      height: 32px;
       flex-shrink: 0;
-      opacity: 0.95;
+      opacity: 0.92;
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .logo-btn:hover { opacity: 1; transform: scale(1.04); }
-    .logo-img { width: 26px; height: 26px; object-fit: contain; display: block; }
+    .logo-img { width: 22px; height: 22px; object-fit: contain; display: block; }
 
     .main-nav {
       position: relative;
       display: none;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 500;
       letter-spacing: 0.005em;
     }
     .nav-link {
       position: relative;
-      padding: 6px 0;
-      color: rgba(255, 255, 255, 0.6);
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      line-height: 1;
+      padding: 0;
+      color: rgba(255, 255, 255, 0.52);
       white-space: nowrap;
       transition: color 0.18s ease;
     }
-    .nav-link:hover { color: rgba(255, 255, 255, 0.96); }
+    .nav-link:hover { color: rgba(255, 255, 255, 0.88); }
     .nav-link.active { color: #ffffff; }
-    .nav-indicator {
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      height: 1.5px;
-      width: 0;
-      border-radius: 999px;
-      background-color: var(--accent-dark);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.2s ease,
-                  background-color 0.35s ease;
-    }
-    .nav-indicator.no-anim {
-      transition: background-color 0.35s ease;
-    }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-shrink: 0;
     }
     .lang-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       height: 32px;
       line-height: 1;
       font-size: 12px;
-      letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.62);
-      padding: 1px 4px 0;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.56);
+      padding: 0 4px;
       transition: color 0.18s ease;
     }
     .lang-btn:hover { color: #ffffff; }
+
     .header-social-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       height: 32px;
       line-height: 1;
-      padding: 0 2px;
+      padding: 0 12px;
+      border-radius: 8px;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.72);
+      font-weight: 500;
+      background-color: #1f2127;
+      border: none;
+      color: rgba(255, 255, 255, 0.92);
       white-space: nowrap;
-      transition: color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     .header-social-btn:hover {
-      color: #ffffff;
+      background-color: #ffffff;
+      color: #0b0c0e;
     }
 
     .menu-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: #1f2127;
+      border: none;
       color: rgba(255, 255, 255, 0.88);
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     .menu-toggle:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      background-color: rgba(255, 255, 255, 0.06);
+      background-color: #2a2d35;
+      color: #ffffff;
     }
     .menu-toggle svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       display: block;
     }
 
@@ -268,7 +215,7 @@
       display: none;
       flex-direction: column;
       border-top: 1px solid var(--hairline-subtle);
-      padding: 10px 0 14px;
+      padding: 8px 0 12px;
     }
     .site-header.menu-open .mobile-nav {
       display: flex;
@@ -276,26 +223,16 @@
     .mobile-nav-link {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 2px;
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.65);
+      padding: 11px 2px;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.54);
       text-align: left;
       transition: color 0.18s ease;
     }
-    .mobile-nav-link:hover { color: #ffffff; }
+    .mobile-nav-link:hover { color: rgba(255, 255, 255, 0.9); }
     .mobile-nav-link.active {
       color: #ffffff;
       font-weight: 500;
-    }
-    .mobile-nav-link.active::before {
-      content: "";
-      width: 12px;
-      height: 1.5px;
-      border-radius: 1px;
-      background-color: var(--accent-dark);
-      flex-shrink: 0;
-      transition: background-color 0.35s ease;
     }
 
     /* PAGE ENTER */
@@ -305,100 +242,40 @@
     }
     .page-enter { animation: gentleFade 0.28s ease-out forwards; }
 
-    /* UNIFIED PAPER CANVAS + SUBTLE GRAIN */
-    .light-canvas {
-      position: relative;
-      overflow: hidden;
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-      transition: background-color 0.45s ease;
-    }
-    .paper-grain {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.22;
-      pointer-events: none;
-      mix-blend-mode: multiply;
-      z-index: 0;
-    }
-    .canvas-layer {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* PUNCTUATION VIBE EASTER EGG */
-    .vibe-punct {
-      font-family: inherit;
-      font-size: inherit;
-      line-height: inherit;
-      color: var(--accent-light);
-      display: inline-block;
-      padding: 0 3px 0 1px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
-    }
-    .vibe-punct:active {
-      transform: translateY(0) scale(0.92);
-    }
-    .vibe-punct.on-dark {
-      color: var(--accent-dark);
-    }
-    @keyframes gentleNudge {
-      0%, 85%, 100% { transform: translateY(0) rotate(0); }
-      91% { transform: translateY(-3px) rotate(6deg); }
-      96% { transform: translateY(0) rotate(-2deg); }
-    }
-    .vibe-punct.hero-comma {
-      animation: gentleNudge 5.8s ease-in-out infinite;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .vibe-punct:hover {
-        transform: translateY(-4px) rotate(8deg) scale(1.08);
-      }
-      .vibe-punct.hero-comma:hover {
-        animation: none;
-        transform: translateY(-4px) rotate(8deg) scale(1.08);
-      }
-    }
-
-    /* HOME FIRST FOLD */
+    /* HOME FIRST FOLD (UNIFIED DARK EDITORIAL) */
     .home-first-fold {
-      min-height: calc(100vh - 56px);
+      background-color: var(--bg-footer);
+      border-bottom: 1px solid var(--hairline-subtle);
+      min-height: calc(100vh - 52px);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
     }
     .home-hero {
       padding: 40px 20px 30px;
-      color: var(--ink-dark);
+      color: #ffffff;
     }
     .hero-greeting {
       font-size: clamp(46px, 12vw, 74px);
       line-height: 1.02;
-      color: var(--ink-strong);
-      display: inline-flex;
-      align-items: baseline;
+      color: #ffffff;
     }
     .hero-intro {
       margin-top: 22px;
       font-size: clamp(19px, 5vw, 27px);
       line-height: 1.48;
-      color: var(--ink-dark);
+      color: rgba(255, 255, 255, 0.84);
       max-width: 768px;
       font-weight: 400;
     }
 
     .home-overview {
       padding: 0 20px 60px;
-      color: var(--ink-dark);
+      color: #ffffff;
     }
     .overview-grid {
       padding-top: 34px;
-      border-top: 1px solid var(--hairline-light);
+      border-top: 1px solid var(--hairline-dark);
       display: grid;
       grid-template-columns: 1fr;
       gap: 38px;
@@ -411,30 +288,30 @@
     .note-title {
       font-size: 17px;
       font-weight: 600;
-      color: var(--ink-strong);
+      color: #ffffff;
     }
     .note-text {
       font-size: 15.5px;
       line-height: 1.75;
-      color: var(--ink-muted);
+      color: var(--text-body);
     }
     .cv-download-wrap { padding-top: 8px; }
     .cv-download-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      border: 1px solid rgba(30, 27, 22, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 3px;
       padding: 9px 16px;
       font-size: 12.5px;
       font-weight: 500;
-      color: var(--ink-strong);
+      color: rgba(255, 255, 255, 0.92);
       transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .cv-download-btn:hover {
-      background-color: var(--btn-bg);
-      border-color: var(--btn-bg);
-      color: var(--btn-fg);
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: #0b0c0e;
     }
 
     .meta-col {
@@ -458,7 +335,7 @@
       font-weight: 600;
       letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--ink-strong);
+      color: var(--accent-dark);
     }
     .meta-list {
       display: flex;
@@ -466,11 +343,11 @@
       gap: 4px;
       font-size: 14.5px;
       line-height: 1.6;
-      color: var(--ink-muted);
+      color: var(--text-body);
     }
     .contact-block {
       padding-top: 30px;
-      border-top: 1px solid var(--hairline-light);
+      border-top: 1px solid var(--hairline-dark);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -479,15 +356,15 @@
       display: inline-block;
       width: fit-content;
       font-size: 14px;
-      color: var(--ink-strong);
+      color: rgba(255, 255, 255, 0.92);
       text-decoration: underline;
       text-underline-offset: 4px;
-      text-decoration-color: var(--accent-light);
-      transition: color 0.2s ease, opacity 0.2s ease, text-decoration-color 0.35s ease;
+      text-decoration-color: var(--accent-dark);
+      transition: color 0.2s ease;
       word-break: break-word;
     }
     .contact-email-link:hover {
-      color: var(--accent-light);
+      color: var(--accent-dark);
     }
     .all-links-cta {
       display: inline-flex;
@@ -497,11 +374,11 @@
       margin-top: 4px;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--ink-strong);
+      color: rgba(255, 255, 255, 0.78);
       transition: color 0.2s ease;
     }
     .all-links-cta:hover {
-      color: var(--accent-light);
+      color: #ffffff;
     }
     .all-links-arrow {
       color: inherit;
@@ -943,59 +820,54 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
-    /* FOOTER */
+    /* FOOTER (SLIM SINGLE-ROW) */
     .site-footer {
       background-color: var(--bg-footer);
       color: #ffffff;
-      padding: 40px 20px 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 18px 20px;
+      border-top: 1px solid var(--hairline-subtle);
     }
-    .footer-top {
+    .footer-row {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding-bottom: 26px;
+      gap: 10px;
     }
     .footer-id {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 14px;
+      gap: 8px 12px;
     }
     .footer-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .footer-logo { width: 18px; height: 18px; object-fit: contain; opacity: 0.92; display: block; }
-    .footer-name { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.95); }
-    .footer-sep { color: rgba(255, 255, 255, 0.2); display: none; }
+    .footer-logo { width: 15px; height: 15px; object-fit: contain; opacity: 0.9; display: block; }
+    .footer-name { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.9); }
+    .footer-sep { color: rgba(255, 255, 255, 0.22); font-size: 12px; }
     .footer-email {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.56);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.52);
       transition: color 0.18s ease;
       word-break: break-word;
     }
     .footer-email:hover { color: var(--accent-dark); }
-    .footer-links {
+    .footer-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 24px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.7);
-    }
-    .footer-links a { transition: color 0.18s ease; }
-    .footer-links a:hover { color: #ffffff; }
-    .footer-bottom {
-      padding-top: 20px;
-      border-top: 1px solid var(--hairline-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      gap: 8px 12px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.4);
     }
+    .footer-all-links {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+    .footer-all-links:hover { color: #ffffff; }
 
     /* BACK TO TOP */
     .btt-btn {
@@ -1023,15 +895,14 @@
     /* RESPONSIVE */
     @media (min-width: 640px) {
       .site-header { padding: 0 40px; }
-      .header-inner { height: 60px; gap: 20px; }
-      .logo-img { width: 28px; height: 28px; }
-      .header-left { gap: 40px; }
-      .header-right { gap: 16px; }
-      .header-social-btn { font-size: 13px; }
-      .home-first-fold { min-height: calc(100vh - 60px); justify-content: center; }
-      .home-hero { padding: 72px 40px 52px; }
+      .header-inner { height: 52px; gap: 20px; }
+      .logo-img { width: 22px; height: 22px; }
+      .header-left { gap: 32px; }
+      .header-right { gap: 14px; }
+      .home-first-fold { min-height: calc(100vh - 52px); justify-content: center; }
+      .home-hero { padding: 64px 40px 48px; }
       .hero-intro { margin-top: 26px; }
-      .home-overview { padding: 0 40px 80px; }
+      .home-overview { padding: 0 40px 76px; }
       .overview-grid { padding-top: 48px; gap: 48px; }
       .meta-pair { grid-template-columns: repeat(2, 1fr); }
       .studio-band { padding: 88px 40px; }
@@ -1058,15 +929,19 @@
       .lightbox-prev:hover { transform: translate(-2px, -50%); }
       .lightbox-next:hover { transform: translate(2px, -50%); }
       .lightbox-caption { padding: 0; }
-      .subpage-hero { padding: 68px 40px 52px; }
+      .subpage-hero { padding: 64px 40px 52px; }
       .entry-meta-grid.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .site-footer { padding: 40px 40px 32px; }
-      .footer-top { flex-direction: row; align-items: center; justify-content: space-between; }
-      .footer-sep { display: inline; }
+      .site-footer { padding: 18px 40px; }
+      .footer-row { flex-direction: row; align-items: center; justify-content: space-between; }
     }
 
     @media (min-width: 768px) {
-      .main-nav { display: flex; gap: 32px; }
+      .main-nav {
+        display: flex;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
       .menu-toggle { display: none; }
       .site-header.menu-open .mobile-nav { display: none; }
       .entry-row { grid-template-columns: 4fr 8fr; gap: 32px; padding: 34px 0; }
@@ -1092,10 +967,9 @@
 
         <nav class="main-nav">
           <button id="nav-home" onclick="navigate('home')" class="nav-link">Home</button>
-          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community &amp; Organizations</button>
-          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Awards &amp; Projects</button>
+          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community</button>
+          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Projects</button>
           <button id="nav-gallery" onclick="navigate('gallery')" class="nav-link">Gallery</button>
-          <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
         </nav>
       </div>
 
@@ -1113,8 +987,8 @@
 
     <nav id="mobile-nav" class="wrap-wide mobile-nav" aria-label="Mobile navigation">
       <button id="mnav-home" onclick="navigate('home')" class="mobile-nav-link">Home</button>
-      <button id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community &amp; Organizations</button>
-      <button id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Awards &amp; Projects</button>
+      <button id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community</button>
+      <button id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Projects</button>
       <button id="mnav-gallery" onclick="navigate('gallery')" class="mobile-nav-link">Gallery</button>
     </nav>
   </header>
@@ -1151,7 +1025,6 @@
 
   <script>
     const SOCIALS_URL = "https://links.goktugsaylam.com/";
-    const VIBES = ["terracotta", "forest", "plum", "ink", "ochre"];
 
     const GALLERY_ITEMS = [
       {
@@ -1218,7 +1091,7 @@
 
     const CONTENT = {
       tr: {
-        nav: { home: "Ana Sayfa", orgs: "Topluluk & Organizasyon", projects: "Ödüller & Projeler", gallery: "Galeri", socials: "Sosyal", langSwitch: "EN" },
+        nav: { home: "Ana Sayfa", orgs: "Topluluk", projects: "Projeler", gallery: "Galeri", socials: "Sosyal", langSwitch: "EN" },
         allLinks: "Tüm bağlantılar",
         home: {
           greetingWord: "Merhaba",
@@ -1453,7 +1326,7 @@
       },
 
       en: {
-        nav: { home: "Home", orgs: "Community & Organizations", projects: "Awards & Projects", gallery: "Gallery", socials: "Socials", langSwitch: "TR" },
+        nav: { home: "Home", orgs: "Community", projects: "Projects", gallery: "Gallery", socials: "Socials", langSwitch: "TR" },
         allLinks: "All links",
         home: {
           greetingWord: "Hello",
@@ -1702,61 +1575,30 @@
       return "en";
     }
 
-    function getInitialVibe() {
-      try {
-        const saved = localStorage.getItem("gs_vibe");
-        if (saved && VIBES.includes(saved)) return saved;
-      } catch {}
-      return "terracotta";
-    }
-
     let state = {
       page: getInitialPage(),
-      lang: getInitialLang(),
-      vibe: getInitialVibe()
+      lang: getInitialLang()
     };
-
-    function cycleVibe() {
-      const idx = VIBES.indexOf(state.vibe);
-      state.vibe = VIBES[(idx + 1) % VIBES.length];
-      document.documentElement.setAttribute("data-vibe", state.vibe);
-      try { localStorage.setItem("gs_vibe", state.vibe); } catch {}
-    }
-
-    function grainSVG() {
-      return `
-        <svg class="paper-grain" aria-hidden="true">
-          <filter id="paperNoise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#paperNoise)" />
-        </svg>
-      `;
-    }
 
     function renderFooter(c) {
       return `
         <footer class="site-footer">
-          <div class="wrap-wide">
-            <div class="footer-top">
-              <div class="footer-id">
-                <button onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
-                  <img src="./logo.png" alt="Göktuğ Saylam" class="footer-logo" />
-                  <span class="footer-name">Göktuğ Saylam</span>
-                </button>
-                <span class="footer-sep">/</span>
-                <a href="mailto:contact@goktugsaylam.com" class="footer-email">contact@goktugsaylam.com</a>
-              </div>
-
-              <div class="footer-links">
-                <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer">${c.allLinks} ↗</a>
-              </div>
+          <div class="wrap-wide footer-row">
+            <div class="footer-id">
+              <button onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
+                <img src="./logo.png" alt="Göktuğ Saylam" class="footer-logo" />
+                <span class="footer-name">Göktuğ Saylam</span>
+              </button>
+              <span class="footer-sep">·</span>
+              <a href="mailto:contact@goktugsaylam.com" class="footer-email">contact@goktugsaylam.com</a>
             </div>
 
-            <div class="footer-bottom">
+            <div class="footer-meta">
               <span>Ankara, Türkiye</span>
+              <span class="footer-sep">·</span>
               <span class="font-mono">© ${new Date().getFullYear()}</span>
+              <span class="footer-sep">·</span>
+              <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="footer-all-links">${c.allLinks} ↗</a>
             </div>
           </div>
         </footer>
@@ -1767,72 +1609,65 @@
       const h = c.home;
       return `
         <div class="page-enter">
-          <div class="light-canvas">
-            ${grainSVG()}
-            <div class="canvas-layer home-first-fold">
-              <section class="home-hero">
-                <div class="wrap-reading">
-                  <h1 class="hero-greeting font-editorial">
-                    <span>${h.greetingWord}</span><button onclick="cycleVibe()" class="vibe-punct hero-comma" aria-label="Change color theme">${h.greetingPunct}</button>
-                  </h1>
-                  <p class="hero-intro">
-                    ${h.introPre}<span class="name-signature">${h.introName}</span>${h.introPost}
-                  </p>
-                </div>
-              </section>
+          <div class="home-first-fold">
+            <section class="home-hero">
+              <div class="wrap-reading">
+                <h1 class="hero-greeting font-editorial">${h.greetingWord}${h.greetingPunct}</h1>
+                <p class="hero-intro">
+                  ${h.introPre}<span class="name-signature">${h.introName}</span>${h.introPost}
+                </p>
+              </div>
+            </section>
 
-              <section class="home-overview">
-                <div class="wrap-reading overview-grid">
-                  <div class="note-col">
-                    <h2 class="note-title">${h.noteTitle}</h2>
-                    <p class="note-text">${h.noteP1}</p>
-                    <p class="note-text">${h.noteP2}</p>
-                    <div class="cv-download-wrap">
-                      <a href="./Goktug_Saylam_CV.pdf?v=2" download="Goktug_Saylam_CV.pdf" class="cv-download-btn">
-                        <span>${h.cvBtn}</span>
-                        <span>↓</span>
-                      </a>
+            <section class="home-overview">
+              <div class="wrap-reading overview-grid">
+                <div class="note-col">
+                  <h2 class="note-title">${h.noteTitle}</h2>
+                  <p class="note-text">${h.noteP1}</p>
+                  <p class="note-text">${h.noteP2}</p>
+                  <div class="cv-download-wrap">
+                    <a href="./Goktug_Saylam_CV.pdf?v=2" download="Goktug_Saylam_CV.pdf" class="cv-download-btn">
+                      <span>${h.cvBtn}</span>
+                      <span>↓</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="meta-col">
+                  <div class="meta-pair">
+                    <div class="meta-block">
+                      <h3 class="micro-heading">${h.eduTitle}</h3>
+                      <ul class="meta-list">
+                        ${h.eduLines.map(l => `<li>${l}</li>`).join("")}
+                      </ul>
+                    </div>
+
+                    <div class="meta-block">
+                      <h3 class="micro-heading">${h.expTitle}</h3>
+                      <ul class="meta-list">
+                        ${h.expLines.map(l => `<li>${l}</li>`).join("")}
+                      </ul>
                     </div>
                   </div>
 
-                  <div class="meta-col">
-                    <div class="meta-pair">
-                      <div class="meta-block">
-                        <h3 class="micro-heading">${h.eduTitle}</h3>
-                        <ul class="meta-list">
-                          ${h.eduLines.map(l => `<li>${l}</li>`).join("")}
-                        </ul>
-                      </div>
-
-                      <div class="meta-block">
-                        <h3 class="micro-heading">${h.expTitle}</h3>
-                        <ul class="meta-list">
-                          ${h.expLines.map(l => `<li>${l}</li>`).join("")}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div class="contact-block">
-                      <h3 class="micro-heading">${h.contactTitle}</h3>
-                      <a href="mailto:contact@goktugsaylam.com" class="contact-email-link font-mono">contact@goktugsaylam.com</a>
-                      <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="all-links-cta">
-                        <span>${c.allLinks}</span>
-                        <span class="all-links-arrow">↗</span>
-                      </a>
-                    </div>
+                  <div class="contact-block">
+                    <h3 class="micro-heading">${h.contactTitle}</h3>
+                    <a href="mailto:contact@goktugsaylam.com" class="contact-email-link font-mono">contact@goktugsaylam.com</a>
+                    <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="all-links-cta">
+                      <span>${c.allLinks}</span>
+                      <span class="all-links-arrow">↗</span>
+                    </a>
                   </div>
                 </div>
-              </section>
-            </div>
+              </div>
+            </section>
           </div>
 
           <section class="studio-band">
             <div class="wrap-reading archive-grid">
               <div class="archive-left">
                 <div class="eyebrow-dark font-mono">${h.indexEyebrow}</div>
-                <h2 class="section-title-dark font-editorial">
-                  <span>${h.indexTitleWord}</span><button onclick="cycleVibe()" class="vibe-punct on-dark" aria-label="Change color theme">${h.indexTitlePunct}</button>
-                </h2>
+                <h2 class="section-title-dark font-editorial">${h.indexTitleWord}${h.indexTitlePunct}</h2>
                 <p class="muted-copy-dark">${h.indexDesc}</p>
               </div>
 
@@ -1921,9 +1756,7 @@
           <section class="subpage-hero">
             <div class="wrap-reading">
               <h1 class="subpage-title font-editorial">${pageObj.pageTitle}</h1>
-              <p class="subpage-intro">
-                ${introBody}<button onclick="cycleVibe()" class="vibe-punct on-dark" aria-label="Change color theme" style="font-size:1.12em;">.</button>
-              </p>
+              <p class="subpage-intro">${introBody}.</p>
             </div>
           </section>
 
@@ -1990,9 +1823,7 @@
           <section class="subpage-hero">
             <div class="wrap-reading">
               <h1 class="subpage-title font-editorial">${g.pageTitle}</h1>
-              <p class="subpage-intro">
-                ${g.introPre}<em>${g.introEm1}</em>${g.introMid1}<button onclick="cycleVibe()" class="vibe-punct on-dark" aria-label="Change color theme" style="font-size:1.12em;">.</button>
-              </p>
+              <p class="subpage-intro">${g.introPre}<em>${g.introEm1}</em>${g.introMid1}.</p>
             </div>
           </section>
 
@@ -2109,7 +1940,6 @@
 
     function render() {
       document.documentElement.lang = state.lang;
-      document.documentElement.setAttribute("data-vibe", state.vibe);
 
       const c = CONTENT[state.lang];
       const navHome = document.getElementById("nav-home");
@@ -2148,35 +1978,6 @@
       else if (state.page === "orgs") root.innerHTML = renderSubpage(c, c.orgs);
       else if (state.page === "gallery") root.innerHTML = renderGallery(c);
       else root.innerHTML = renderSubpage(c, c.projects);
-
-      updateNavIndicator();
-    }
-
-    let navIndicatorReady = false;
-    function updateNavIndicator(instant = false) {
-      const indicator = document.getElementById("nav-indicator");
-      const activeBtn = document.getElementById("nav-" + state.page);
-      if (!indicator || !activeBtn || activeBtn.offsetWidth === 0) return;
-      const width = activeBtn.offsetWidth * 0.6;
-      const left = activeBtn.offsetLeft + (activeBtn.offsetWidth - width) / 2;
-      if (instant || !navIndicatorReady) {
-        indicator.classList.add("no-anim");
-        indicator.style.width = `${width}px`;
-        indicator.style.transform = `translateX(${left}px)`;
-        indicator.style.opacity = "1";
-        indicator.offsetWidth;
-        indicator.classList.remove("no-anim");
-        navIndicatorReady = true;
-      } else {
-        indicator.style.width = `${width}px`;
-        indicator.style.transform = `translateX(${left}px)`;
-        indicator.style.opacity = "1";
-      }
-    }
-
-    window.addEventListener("resize", () => updateNavIndicator(true));
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => updateNavIndicator(true));
     }
 
     window.addEventListener("keydown", (e) => {
