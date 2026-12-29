@@ -621,20 +621,21 @@
     .lightbox-close {
       width: 36px;
       height: 36px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.85);
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.56);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      line-height: 1;
-      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     .lightbox-close:hover {
-      border-color: rgba(255, 255, 255, 0.34);
       background-color: rgba(255, 255, 255, 0.08);
       color: #ffffff;
+    }
+    .lightbox-close svg {
+      width: 18px;
+      height: 18px;
+      display: block;
     }
     .lightbox-stage {
       position: relative;
@@ -646,8 +647,8 @@
       padding: 16px 0;
     }
     .lightbox-img {
-      max-width: min(92vw, 1120px);
-      max-height: 74vh;
+      max-width: min(92vw, 1040px);
+      max-height: 72vh;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -657,32 +658,34 @@
       display: block;
     }
     .lightbox-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
+      position: fixed;
+      bottom: 20px;
       width: 40px;
       height: 40px;
       border-radius: 999px;
-      background-color: rgba(17, 18, 21, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.58);
+      background-color: rgba(255, 255, 255, 0.05);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .lightbox-nav svg {
+      width: 20px;
+      height: 20px;
+      display: block;
     }
     .lightbox-nav:hover {
-      border-color: var(--accent-dark);
-      background-color: var(--accent-dark);
-      color: #0b0c0e;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
     }
-    .lightbox-prev { left: 4px; }
-    .lightbox-next { right: 4px; }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
     .lightbox-caption {
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
+      padding: 0 56px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -1016,8 +1019,27 @@
       .studio-band { padding: 88px 40px; }
       .gallery-grid { column-count: 2; }
       .lightbox { padding: 22px 36px 28px; }
-      .lightbox-prev { left: 16px; }
-      .lightbox-next { right: 16px; }
+      .lightbox-stage { padding: 16px 68px; }
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        width: 46px;
+        height: 46px;
+        background-color: transparent;
+        color: rgba(255, 255, 255, 0.42);
+      }
+      .lightbox-nav svg { width: 24px; height: 24px; }
+      .lightbox-nav:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+      .lightbox-prev { left: 4px; }
+      .lightbox-next { right: 4px; }
+      .lightbox-prev:hover { transform: translate(-2px, -50%); }
+      .lightbox-next:hover { transform: translate(2px, -50%); }
+      .lightbox-caption { padding: 0; }
       .subpage-hero { padding: 68px 40px 52px; }
       .entry-meta-grid.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .site-footer { padding: 40px 40px 32px; }
@@ -1088,12 +1110,18 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" onclick="if (event.target === this) closeLightbox()">
     <div class="lightbox-top">
       <span id="lightbox-counter" class="lightbox-counter font-mono"></span>
-      <button id="lightbox-close" onclick="closeLightbox()" class="lightbox-close" aria-label="Close">×</button>
+      <button id="lightbox-close" onclick="closeLightbox()" class="lightbox-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
     <div class="lightbox-stage" onclick="if (event.target === this) closeLightbox()">
-      <button id="lightbox-prev" onclick="stepLightbox(-1)" class="lightbox-nav lightbox-prev" aria-label="Previous">←</button>
+      <button id="lightbox-prev" onclick="stepLightbox(-1)" class="lightbox-nav lightbox-prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
       <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-      <button id="lightbox-next" onclick="stepLightbox(1)" class="lightbox-nav lightbox-next" aria-label="Next">→</button>
+      <button id="lightbox-next" onclick="stepLightbox(1)" class="lightbox-nav lightbox-next" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
     </div>
     <div class="lightbox-caption">
       <div id="lightbox-title" class="lightbox-title"></div>
@@ -1109,61 +1137,61 @@
     const GALLERY_ITEMS = [
       {
         src: "./gallery/turkic-jam-budapest.webp",
-        title: { tr: "Turkic Game Jam Finali", en: "Turkic Game Jam Final" },
+        title: { tr: "Turkic Game Jam 2026", en: "Turkic Game Jam 2026" },
         date: { tr: "Kas 2026", en: "Nov 2026" },
         caption: { tr: "Halay Yılanı ile Budapeşte finalinde 6 ülke arasında birincilik.", en: "1st place among 6 countries at the Budapest finals with Halay Yılanı." }
       },
       {
         src: "./gallery/tedu-jam-night.webp",
-        title: { tr: "TEDU Jam", en: "TEDU Jam" },
+        title: { tr: "TEDU Jam 2025", en: "TEDU Jam 2025" },
         date: { tr: "Şub 2025", en: "Feb 2025" },
         caption: { tr: "TEDU Jam 2025, SaboteLight geliştirme süreci.", en: "TEDU Jam 2025, working on SaboteLight." }
       },
       {
         src: "./gallery/ayazjam-25.webp",
-        title: { tr: "AYAZJAM'25", en: "AYAZJAM'25" },
+        title: { tr: "AYAZJAM 2025", en: "AYAZJAM 2025" },
         date: { tr: "Ara 2025", en: "Dec 2025" },
-        caption: { tr: "ACM Gazi tarafından düzenlenen AYAZJAM'25'ten OSTİMTECH Software Club hatıra fotoğrafı.", en: "OSTİMTECH Software Club group photo at AYAZJAM'25, hosted by ACM Gazi." }
+        caption: { tr: "ACM Gazi tarafından düzenlenen AYAZJAM 2025'ten OSTİMTECH Yazılım Topluluğu hatıra fotoğrafı.", en: "OSTİMTECH Software Club group photo at AYAZJAM 2025, hosted by ACM Gazi." }
       },
       {
         src: "./gallery/ostimtech-jam-stage.webp",
-        title: { tr: "OSTİMTECH Jam '26", en: "OSTİMTECH Jam '26" },
+        title: { tr: "OSTİMTECH Jam 2026", en: "OSTİMTECH Jam 2026" },
         date: { tr: "Mar 2026", en: "Mar 2026" },
-        caption: { tr: "OSTİMTECH Jam 2026 kapanışında plaket takdimi.", en: "Plaque presentation at the OSTİMTECH Jam 2026 closing." }
+        caption: { tr: "OSTİMTECH Jam 2026 kapanışında plaket takdimi.", en: "Plaque presentation at the OSTİMTECH Jam 2026 closing ceremony." }
       },
       {
         src: "./gallery/ggj-2026.webp",
-        title: { tr: "Global Game Jam '26", en: "Global Game Jam '26" },
+        title: { tr: "Global Game Jam 2026", en: "Global Game Jam 2026" },
         date: { tr: "Şub 2026", en: "Feb 2026" },
         caption: { tr: "ODTÜ Teknokent ATOM, Global Game Jam 2026.", en: "ODTÜ Teknokent ATOM, Global Game Jam 2026." }
       },
       {
         src: "./gallery/ostimtech-jam-crowd.webp",
-        title: { tr: "OSTİMTECH Jam '25", en: "OSTİMTECH Jam '25" },
+        title: { tr: "OSTİMTECH Jam 2025", en: "OSTİMTECH Jam 2025" },
         date: { tr: "May 2025", en: "May 2025" },
         caption: { tr: "OSTİMTECH Jam 2025 katılımcıları ve organizasyon ekibi.", en: "OSTİMTECH Jam 2025 participants and organizing team." }
       },
       {
         src: "./gallery/tedu-jam-award.webp",
-        title: { tr: "TEDU Jam '25", en: "TEDU Jam '25" },
+        title: { tr: "TEDU Jam 2025", en: "TEDU Jam 2025" },
         date: { tr: "Şub 2025", en: "Feb 2025" },
-        caption: { tr: "SaboteLight ile İkincilik ve En Özgün Oyun Mekaniği ödülü.", en: "2nd Place and Most Original Game Mechanic award with SaboteLight." }
+        caption: { tr: "SaboteLight ile ikincilik ve En Özgün Oyun Mekaniği ödülü.", en: "2nd Place and Most Original Game Mechanic award with SaboteLight." }
       },
       {
         src: "./gallery/club-booth.webp",
-        title: { tr: "Topluluk Tanıtım Günleri", en: "Club Intro Days" },
-        date: { tr: "2026", en: "2026" },
+        title: { tr: "Topluluk Tanıtım Günleri", en: "Student Club Fair" },
+        date: { tr: "Eki 2026", en: "Oct 2026" },
         caption: { tr: "OSTİMTECH Yazılım Topluluğu ve NAR Kampüs tanıtım standı.", en: "OSTİMTECH Software Club and NAR Campus booth." }
       },
       {
         src: "./gallery/flashcards-talk.webp",
-        title: { tr: "HACKGDG'25", en: "HACKGDG'25" },
+        title: { tr: "HACKGDG 2025", en: "HACKGDG 2025" },
         date: { tr: "May 2025", en: "May 2025" },
-        caption: { tr: "HACKGDG'25 Hackathon proje sunumu.", en: "Project presentation at HACKGDG'25 Hackathon." }
+        caption: { tr: "HACKGDG 2025 Hackathon proje sunumu.", en: "Project presentation at the HACKGDG 2025 Hackathon." }
       },
       {
         src: "./gallery/event-logistics.webp",
-        title: { tr: "Junior Jam", en: "Junior Jam" },
+        title: { tr: "Junior Jam 2026", en: "Junior Jam 2026" },
         date: { tr: "Eki 2026", en: "Oct 2026" },
         caption: { tr: "Junior Jam sırasında sıcak yemek ve ekipman taşırken asansörde.", en: "Hauling hot meals and gear in the elevator during Junior Jam." }
       }
