@@ -9,8 +9,19 @@
   <meta property="og:title" content="Göktuğ Saylam" />
   <meta property="og:description" content="Industrial Engineering student — Community organizing, awards, and personal projects." />
   <title>Göktuğ Saylam</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="alternate icon" type="image/png" href="./logo.png" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="./favicon.svg?v=3" />
+  <script>
+    (function () {
+      var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      function syncFavicon() {
+        var el = document.getElementById("site-favicon");
+        if (!el || !mq) return;
+        el.href = mq.matches ? "./favicon-dark.svg" : "./favicon-light.svg";
+      }
+      syncFavicon();
+      if (mq && mq.addEventListener) mq.addEventListener("change", syncFavicon);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet" />
