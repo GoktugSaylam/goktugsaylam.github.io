@@ -489,43 +489,221 @@
       color: inherit;
     }
 
-    /* TOOLS BAND */
-    .tools-band {
-      background-color: var(--bg-band);
-      border-top: 1px solid var(--hairline-light);
-      color: var(--ink-dark);
-      padding: 68px 20px;
-      transition: background-color 0.45s ease;
+    /* GALLERY (POLAROID) & LIGHTBOX */
+    .gallery-grid {
+      column-count: 1;
+      column-gap: 28px;
+      padding: 6px 4px;
     }
-    .section-title-light {
-      font-size: clamp(26px, 3.6vw, 34px);
-      color: var(--ink-strong);
+    .gallery-card {
+      break-inside: avoid;
       margin-bottom: 30px;
+      width: 100%;
+      display: block;
+      text-align: left;
+      background-color: var(--bg-paper);
+      color: var(--ink-strong);
+      padding: 10px 10px 14px;
+      border-radius: 2px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+      transform-origin: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background-color 0.45s ease;
     }
-    .skills-grid {
-      padding-top: 28px;
-      border-top: 1px solid var(--hairline-light);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
+    .gallery-card:nth-child(6n + 1) { transform: rotate(-1.2deg); }
+    .gallery-card:nth-child(6n + 2) { transform: rotate(1.1deg); }
+    .gallery-card:nth-child(6n + 3) { transform: rotate(-0.7deg); }
+    .gallery-card:nth-child(6n + 4) { transform: rotate(1.4deg); }
+    .gallery-card:nth-child(6n + 5) { transform: rotate(-1deg); }
+    .gallery-card:nth-child(6n + 6) { transform: rotate(0.8deg); }
+    .gallery-card:hover {
+      transform: rotate(0deg) translateY(-5px) scale(1.015);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
     }
-    .skill-group {
+    .gallery-thumb-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: #16171b;
+    }
+    .gallery-thumb-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1px rgba(16, 14, 10, 0.1);
+      pointer-events: none;
+    }
+    .gallery-thumb {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .polaroid-chin {
+      min-height: 40px;
+      padding: 13px 4px 2px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .polaroid-chin.date-only {
+      justify-content: flex-end;
+    }
+    .polaroid-title {
+      font-size: 15.5px;
+      color: var(--ink-strong);
+      line-height: 1.3;
+    }
+    .polaroid-date {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 639px) {
+      .gallery-card:nth-child(odd) { transform: rotate(-0.6deg); }
+      .gallery-card:nth-child(even) { transform: rotate(0.6deg); }
+    }
+    .gallery-empty {
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      padding: 64px 24px;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      align-items: center;
+      gap: 10px;
     }
-    .skill-label {
+    .gallery-empty-title {
+      font-size: clamp(22px, 3vw, 28px);
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .gallery-empty-desc {
+      max-width: 440px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(8, 9, 11, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lightbox-counter {
       font-size: 12px;
-      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.52);
+    }
+    .lightbox-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .lightbox-close:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .lightbox-img {
+      max-width: min(92vw, 1120px);
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: #090a0c;
+      display: block;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: rgba(17, 18, 21, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.88);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .lightbox-nav:hover {
+      border-color: var(--accent-dark);
+      background-color: var(--accent-dark);
+      color: #0b0c0e;
+    }
+    .lightbox-prev { left: 4px; }
+    .lightbox-next { right: 4px; }
+    .lightbox-caption {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .lightbox-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+    .lightbox-meta {
+      font-size: 11.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-light);
-      transition: color 0.35s ease;
+      color: var(--accent-dark);
     }
-    .skill-text {
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: var(--ink-muted);
+    .lightbox-note {
+      margin-top: 2px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.62);
     }
 
     /* DARK STUDIO ARCHIVE INDEX */
@@ -835,8 +1013,11 @@
       .home-overview { padding: 0 40px 80px; }
       .overview-grid { padding-top: 48px; gap: 48px; }
       .meta-pair { grid-template-columns: repeat(2, 1fr); }
-      .tools-band { padding: 88px 40px; }
       .studio-band { padding: 88px 40px; }
+      .gallery-grid { column-count: 2; }
+      .lightbox { padding: 22px 36px 28px; }
+      .lightbox-prev { left: 16px; }
+      .lightbox-next { right: 16px; }
       .subpage-hero { padding: 68px 40px 52px; }
       .entry-meta-grid.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .site-footer { padding: 40px 40px 32px; }
@@ -848,7 +1029,6 @@
       .main-nav { display: flex; gap: 32px; }
       .menu-toggle { display: none; }
       .site-header.menu-open .mobile-nav { display: none; }
-      .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
       .entry-row { grid-template-columns: 4fr 8fr; gap: 32px; padding: 34px 0; }
       .sections-stack { gap: 76px; }
     }
@@ -856,6 +1036,7 @@
     @media (min-width: 1024px) {
       .overview-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
       .archive-grid { grid-template-columns: 5fr 7fr; gap: 64px; }
+      .gallery-grid { column-count: 3; }
     }
   </style>
 </head>
@@ -873,6 +1054,7 @@
           <button id="nav-home" onclick="navigate('home')" class="nav-link">Home</button>
           <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community &amp; Organizations</button>
           <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Awards &amp; Projects</button>
+          <button id="nav-gallery" onclick="navigate('gallery')" class="nav-link">Gallery</button>
         </nav>
       </div>
 
@@ -892,6 +1074,7 @@
       <button id="mnav-home" onclick="navigate('home')" class="mobile-nav-link">Home</button>
       <button id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community &amp; Organizations</button>
       <button id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Awards &amp; Projects</button>
+      <button id="mnav-gallery" onclick="navigate('gallery')" class="mobile-nav-link">Gallery</button>
     </nav>
   </header>
 
@@ -901,23 +1084,104 @@
   <!-- BACK TO TOP -->
   <button id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Back to top">↑</button>
 
+  <!-- GALLERY LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" onclick="if (event.target === this) closeLightbox()">
+    <div class="lightbox-top">
+      <span id="lightbox-counter" class="lightbox-counter font-mono"></span>
+      <button id="lightbox-close" onclick="closeLightbox()" class="lightbox-close" aria-label="Close">×</button>
+    </div>
+    <div class="lightbox-stage" onclick="if (event.target === this) closeLightbox()">
+      <button id="lightbox-prev" onclick="stepLightbox(-1)" class="lightbox-nav lightbox-prev" aria-label="Previous">←</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <button id="lightbox-next" onclick="stepLightbox(1)" class="lightbox-nav lightbox-next" aria-label="Next">→</button>
+    </div>
+    <div class="lightbox-caption">
+      <div id="lightbox-title" class="lightbox-title"></div>
+      <div id="lightbox-meta" class="lightbox-meta font-mono"></div>
+      <p id="lightbox-note" class="lightbox-note"></p>
+    </div>
+  </div>
+
   <script>
     const SOCIALS_URL = "https://links.goktugsaylam.com/";
     const VIBES = ["terracotta", "forest", "plum", "ink", "ochre"];
 
+    const GALLERY_ITEMS = [
+      {
+        src: "./gallery/turkic-jam-budapest.webp",
+        title: { tr: "Turkic Game Jam Finali", en: "Turkic Game Jam Final" },
+        date: { tr: "Kas 2026", en: "Nov 2026" },
+        caption: { tr: "Halay Yılanı ile Budapeşte finalinde 6 ülke arasında birincilik.", en: "1st place among 6 countries at the Budapest finals with Halay Yılanı." }
+      },
+      {
+        src: "./gallery/tedu-jam-night.webp",
+        title: { tr: "TEDU Jam", en: "TEDU Jam" },
+        date: { tr: "Şub 2025", en: "Feb 2025" },
+        caption: { tr: "TEDU Jam 2025, SaboteLight geliştirme süreci.", en: "TEDU Jam 2025, working on SaboteLight." }
+      },
+      {
+        src: "./gallery/ayazjam-25.webp",
+        title: { tr: "AYAZJAM'25", en: "AYAZJAM'25" },
+        date: { tr: "Ara 2025", en: "Dec 2025" },
+        caption: { tr: "ACM Gazi tarafından düzenlenen AYAZJAM'25'ten OSTİMTECH Software Club hatıra fotoğrafı.", en: "OSTİMTECH Software Club group photo at AYAZJAM'25, hosted by ACM Gazi." }
+      },
+      {
+        src: "./gallery/ostimtech-jam-stage.webp",
+        title: { tr: "OSTİMTECH Jam '26", en: "OSTİMTECH Jam '26" },
+        date: { tr: "Mar 2026", en: "Mar 2026" },
+        caption: { tr: "OSTİMTECH Jam 2026 kapanışında plaket takdimi.", en: "Plaque presentation at the OSTİMTECH Jam 2026 closing." }
+      },
+      {
+        src: "./gallery/ggj-2026.webp",
+        title: { tr: "Global Game Jam '26", en: "Global Game Jam '26" },
+        date: { tr: "Şub 2026", en: "Feb 2026" },
+        caption: { tr: "ODTÜ Teknokent ATOM, Global Game Jam 2026.", en: "ODTÜ Teknokent ATOM, Global Game Jam 2026." }
+      },
+      {
+        src: "./gallery/ostimtech-jam-crowd.webp",
+        title: { tr: "OSTİMTECH Jam '25", en: "OSTİMTECH Jam '25" },
+        date: { tr: "May 2025", en: "May 2025" },
+        caption: { tr: "OSTİMTECH Jam 2025 katılımcıları ve organizasyon ekibi.", en: "OSTİMTECH Jam 2025 participants and organizing team." }
+      },
+      {
+        src: "./gallery/tedu-jam-award.webp",
+        title: { tr: "TEDU Jam '25", en: "TEDU Jam '25" },
+        date: { tr: "Şub 2025", en: "Feb 2025" },
+        caption: { tr: "SaboteLight ile İkincilik ve En Özgün Oyun Mekaniği ödülü.", en: "2nd Place and Most Original Game Mechanic award with SaboteLight." }
+      },
+      {
+        src: "./gallery/club-booth.webp",
+        title: { tr: "Topluluk Tanıtım Günleri", en: "Club Intro Days" },
+        date: { tr: "2026", en: "2026" },
+        caption: { tr: "OSTİMTECH Yazılım Topluluğu ve NAR Kampüs tanıtım standı.", en: "OSTİMTECH Software Club and NAR Campus booth." }
+      },
+      {
+        src: "./gallery/flashcards-talk.webp",
+        title: { tr: "HACKGDG'25", en: "HACKGDG'25" },
+        date: { tr: "May 2025", en: "May 2025" },
+        caption: { tr: "HACKGDG'25 Hackathon proje sunumu.", en: "Project presentation at HACKGDG'25 Hackathon." }
+      },
+      {
+        src: "./gallery/event-logistics.webp",
+        title: { tr: "Junior Jam", en: "Junior Jam" },
+        date: { tr: "Eki 2026", en: "Oct 2026" },
+        caption: { tr: "Junior Jam sırasında sıcak yemek ve ekipman taşırken asansörde.", en: "Hauling hot meals and gear in the elevator during Junior Jam." }
+      }
+    ];
+
     const CONTENT = {
       tr: {
-        nav: { home: "Ana Sayfa", orgs: "Topluluk & Organizasyon", projects: "Ödüller & Projeler", socials: "Sosyal", langSwitch: "EN" },
+        nav: { home: "Ana Sayfa", orgs: "Topluluk & Organizasyon", projects: "Ödüller & Projeler", gallery: "Galeri", socials: "Sosyal", langSwitch: "EN" },
         allLinks: "Tüm bağlantılar",
         home: {
           greetingWord: "Merhaba",
           greetingPunct: ",",
           introPre: "Ben ",
           introName: "Göktuğ Saylam",
-          introPost: ". OSTİM Teknik Üniversitesi Endüstri Mühendisliği 3. sınıf öğrencisiyim.",
+          introPost: " — Ankara'da Endüstri Mühendisliği öğrencisiyim.",
           noteTitle: "Neler yapıyorum?",
-          noteP1: "Üniversite kulüpleri ve topluluklarla etkinlikler organize ediyor; game jam'lerde ve hackathon'larda küçük ekiplerle oyun ve yazılım projeleri geliştiriyorum. Kişisel olarak Hooks & Books adlı bir kutu oyunu ve İksir ve Kahve adlı bağımsız bir podcast üzerinde çalışıyorum.",
-          noteP2: "Boş zamanlarımda pixel art çizmeyi, 70'ler prog rock dinlemeyi ve masaüstü oyunlar oynamayı seviyorum. Önümüzdeki dönem için süreç iyileştirme, proje ve ürün yönetimi veya operasyon planlama alanlarında staj arıyorum.",
+          noteP1: "Topluluk ve game jam etkinlikleri düzenliyor, küçük ekiplerle oyun ve yazılım projeleri geliştiriyorum. Bir yandan da kendi kutu oyunum ve bağımsız bir podcast üzerinde çalışıyorum.",
+          noteP2: "Boş zamanlarımda pixel art, 70'ler prog rock ve masaüstü oyunlarla ilgileniyorum. Önümüzdeki dönem için operasyon, süreç iyileştirme veya proje ve ürün yönetimi alanlarında staj arıyorum.",
           cvBtn: "CV'yi İndir (PDF)",
           eduTitle: "Eğitim",
           eduLines: [
@@ -930,20 +1194,23 @@
             "Cloud Core & Management Systems (5–23 Ocak 2026)"
           ],
           contactTitle: "İletişim",
-          toolsTitle: "Araçlar & Çalışma Alanları",
-          skillGroups: [
-            { label: "Süreç & Operasyon", items: "Kaynak ve bütçe yönetimi, kısıtlı bütçede maliyet planlama, satın alma ve lojistik koordinasyonu, zaman ve öncelik yönetimi, kriz yönetimi." },
-            { label: "Liderlik & İletişim", items: "Multidisipliner ekip liderliği, kurumsal sponsorluk ve paydaş iletişimi, B2B alan koordinasyonu, süreç dokümantasyonu (gereksinim ve risk analizi)." },
-            { label: "Araçlar & Yazılım", items: "MS Office (Excel, PowerPoint, Word), Google Sheets, Notion, yapay zekâ destekli hızlı prototipleme, Python (temel), Git / GitHub, SolidWorks." }
-          ],
           indexEyebrow: "ARŞİV",
           indexTitleWord: "Diğer bölümler",
           indexTitlePunct: ".",
-          indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine ve kişisel projelerime buradan ulaşabilirsin.",
+          indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine, kişisel projelerime ve galerime buradan ulaşabilirsin.",
           indexRows: [
             { page: "orgs", title: "Topluluk & Organizasyon", meta: "5 etkinlik · 4 topluluk rolü · 3 elçilik" },
-            { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi · 2 kişisel proje" }
+            { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi · 2 kişisel proje" },
+            { page: "gallery", title: "Galeri", meta: "Etkinlikler, projeler & aradaki anlar" }
           ]
+        },
+        gallery: {
+          pageTitle: "Galeri",
+          introPre: "",
+          introEm1: "Etkinlikler, projeler",
+          introMid1: " ve aradaki anlardan seçilmiş kareler",
+          emptyTitle: "Yakında burada.",
+          emptyDesc: "Etkinliklerden, oyun ve yazılım projelerinden ve kişisel karelerden oluşan seçki yakında eklenecek."
         },
         projects: {
           pageTitle: "Ödüller & Projeler",
@@ -1139,17 +1406,17 @@
       },
 
       en: {
-        nav: { home: "Home", orgs: "Community & Organizations", projects: "Awards & Projects", socials: "Socials", langSwitch: "TR" },
+        nav: { home: "Home", orgs: "Community & Organizations", projects: "Awards & Projects", gallery: "Gallery", socials: "Socials", langSwitch: "TR" },
         allLinks: "All links",
         home: {
           greetingWord: "Hello",
           greetingPunct: ",",
           introPre: "I’m ",
           introName: "Göktuğ Saylam",
-          introPost: ", a 3rd-year Industrial Engineering student at OSTİM Technical University in Ankara.",
+          introPost: " — an Industrial Engineering student based in Ankara.",
           noteTitle: "What I do",
-          noteP1: "I organize events with university clubs and build games and software projects with small teams in game jams and hackathons. On the personal side, I’m currently developing a board game (Hooks & Books) and producing an independent podcast (İksir ve Kahve).",
-          noteP2: "In my spare time, I enjoy making pixel art, listening to ’70s prog rock, and playing tabletop games. I’m currently seeking an internship in process improvement, project/product management, or operations planning.",
+          noteP1: "I organize student and game jam events, build small team projects, and tinker with a board game and an independent podcast on the side.",
+          noteP2: "Outside of that: pixel art, ’70s prog rock, and tabletop games. Currently looking for an internship in operations, process improvement, or project and product management.",
           cvBtn: "Download CV (PDF)",
           eduTitle: "Education",
           eduLines: [
@@ -1162,20 +1429,23 @@
             "Cloud Core & Management Systems (Jan 5–23, 2026)"
           ],
           contactTitle: "Contact",
-          toolsTitle: "Competencies & Tools",
-          skillGroups: [
-            { label: "Process & Operations", items: "Resource and budget management, cost planning under tight budgets, procurement and logistics coordination, time and priority management, crisis management." },
-            { label: "Leadership & Comms", items: "Multidisciplinary team leadership, corporate sponsorship and stakeholder communication, B2B area coordination, process documentation (requirements and risk analysis)." },
-            { label: "Tools & Software", items: "MS Office (Excel, PowerPoint, Word), Google Sheets, Notion, AI-assisted rapid prototyping, Python (basic), Git / GitHub, SolidWorks." }
-          ],
           indexEyebrow: "ARCHIVE",
           indexTitleWord: "Explore further",
           indexTitlePunct: ".",
-          indexDesc: "Browse my community and event organizing work, competition honors, and ongoing personal projects.",
+          indexDesc: "Browse my community and event organizing work, competition honors, personal projects, and visual gallery.",
           indexRows: [
             { page: "orgs", title: "Community & Organizations", meta: "5 events · 4 community roles · 3 ambassadorships" },
-            { page: "projects", title: "Awards & Projects", meta: "3 competition honors · 2 personal projects" }
+            { page: "projects", title: "Awards & Projects", meta: "3 competition honors · 2 personal projects" },
+            { page: "gallery", title: "Gallery", meta: "Events, projects & moments in between" }
           ]
+        },
+        gallery: {
+          pageTitle: "Gallery",
+          introPre: "Selected frames from ",
+          introEm1: "events, projects",
+          introMid1: ", and moments in between",
+          emptyTitle: "Coming soon.",
+          emptyDesc: "A mixed selection of event photos, game and software project captures, and personal frames will be added here."
         },
         projects: {
           pageTitle: "Awards & Projects",
@@ -1373,7 +1643,7 @@
 
     function getInitialPage() {
       const h = (window.location.hash || "").replace("#", "");
-      if (h === "orgs" || h === "projects") return h;
+      if (h === "orgs" || h === "projects" || h === "gallery") return h;
       return "home";
     }
 
@@ -1507,20 +1777,6 @@
                 </div>
               </section>
             </div>
-
-            <section class="canvas-layer tools-band">
-              <div class="wrap-reading">
-                <h2 class="section-title-light font-editorial">${h.toolsTitle}</h2>
-                <div class="skills-grid">
-                  ${h.skillGroups.map(g => `
-                    <div class="skill-group">
-                      <h3 class="skill-label">${g.label}</h3>
-                      <p class="skill-text">${g.items}</p>
-                    </div>
-                  `).join("")}
-                </div>
-              </div>
-            </section>
           </div>
 
           <section class="studio-band">
@@ -1644,6 +1900,122 @@
       `;
     }
 
+    function localizeField(val, lang) {
+      if (!val) return "";
+      if (typeof val === "string") return val;
+      return val[lang] || val.en || val.tr || "";
+    }
+
+    function renderGallery(c) {
+      const g = c.gallery;
+      const lang = state.lang;
+      const bodyHtml = GALLERY_ITEMS.length > 0
+        ? `
+          <div class="gallery-grid">
+            ${GALLERY_ITEMS.map((item, idx) => {
+              const title = localizeField(item.title, lang);
+              const date = localizeField(item.date || item.meta, lang);
+              const alt = title || date || "Gallery photo";
+              const dateOnlyClass = !title && date ? " date-only" : "";
+              return `
+                <button type="button" onclick="openLightbox(${idx})" class="gallery-card" aria-label="${alt}">
+                  <div class="gallery-thumb-wrap">
+                    <img src="${item.src}" alt="${alt}" loading="lazy" class="gallery-thumb" />
+                  </div>
+                  <div class="polaroid-chin${dateOnlyClass}">
+                    ${title ? `<span class="polaroid-title font-editorial">${title}</span>` : ""}
+                    ${date ? `<span class="polaroid-date font-mono">${date}</span>` : ""}
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `
+        : `
+          <div class="gallery-empty">
+            <h2 class="gallery-empty-title font-editorial">${g.emptyTitle}</h2>
+            <p class="gallery-empty-desc">${g.emptyDesc}</p>
+          </div>
+        `;
+
+      return `
+        <div class="page-enter">
+          <section class="subpage-hero">
+            <div class="wrap-reading">
+              <h1 class="subpage-title font-editorial">${g.pageTitle}</h1>
+              <p class="subpage-intro">
+                ${g.introPre}<em>${g.introEm1}</em>${g.introMid1}<button onclick="cycleVibe()" class="vibe-punct on-dark" aria-label="Change color theme" style="font-size:1.12em;">.</button>
+              </p>
+            </div>
+          </section>
+
+          <section class="studio-band">
+            <div class="wrap-reading">
+              ${bodyHtml}
+            </div>
+          </section>
+
+          ${renderFooter(c)}
+        </div>
+      `;
+    }
+
+    let lightboxIndex = -1;
+
+    function updateLightboxContent() {
+      if (lightboxIndex < 0 || lightboxIndex >= GALLERY_ITEMS.length) return;
+      const item = GALLERY_ITEMS[lightboxIndex];
+      const lang = state.lang;
+      const title = localizeField(item.title, lang);
+      const meta = localizeField(item.date || item.meta, lang);
+      const note = localizeField(item.caption, lang);
+      const pad = n => String(n).padStart(2, "0");
+
+      document.getElementById("lightbox-counter").textContent = `${pad(lightboxIndex + 1)} / ${pad(GALLERY_ITEMS.length)}`;
+      const img = document.getElementById("lightbox-img");
+      img.src = item.src;
+      img.alt = title || meta || "Gallery photo";
+
+      const titleEl = document.getElementById("lightbox-title");
+      const metaEl = document.getElementById("lightbox-meta");
+      const noteEl = document.getElementById("lightbox-note");
+      titleEl.textContent = title;
+      titleEl.style.display = title ? "block" : "none";
+      metaEl.textContent = meta;
+      metaEl.style.display = meta ? "block" : "none";
+      noteEl.textContent = note;
+      noteEl.style.display = note ? "block" : "none";
+
+      const showNav = GALLERY_ITEMS.length > 1;
+      document.getElementById("lightbox-prev").style.display = showNav ? "inline-flex" : "none";
+      document.getElementById("lightbox-next").style.display = showNav ? "inline-flex" : "none";
+    }
+
+    function openLightbox(idx) {
+      if (idx < 0 || idx >= GALLERY_ITEMS.length) return;
+      lightboxIndex = idx;
+      updateLightboxContent();
+      const lb = document.getElementById("lightbox");
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      if (!lb) return;
+      lightboxIndex = -1;
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function stepLightbox(delta) {
+      if (GALLERY_ITEMS.length < 2 || lightboxIndex < 0) return;
+      lightboxIndex = (lightboxIndex + delta + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      updateLightboxContent();
+    }
+
     function closeMenu() {
       const header = document.getElementById("site-header");
       const toggle = document.getElementById("menu-toggle");
@@ -1669,6 +2041,7 @@
 
     function navigate(page, pushHash = true) {
       closeMenu();
+      closeLightbox();
       state.page = page;
       if (pushHash) {
         const targetHash = page === "home" ? "" : `#${page}`;
@@ -1684,6 +2057,7 @@
       state.lang = state.lang === "tr" ? "en" : "tr";
       try { localStorage.setItem("gs_lang", state.lang); } catch {}
       render();
+      if (lightboxIndex >= 0) updateLightboxContent();
     }
 
     function render() {
@@ -1694,33 +2068,47 @@
       const navHome = document.getElementById("nav-home");
       const navOrgs = document.getElementById("nav-orgs");
       const navProjects = document.getElementById("nav-projects");
+      const navGallery = document.getElementById("nav-gallery");
       const mnavHome = document.getElementById("mnav-home");
       const mnavOrgs = document.getElementById("mnav-orgs");
       const mnavProjects = document.getElementById("mnav-projects");
+      const mnavGallery = document.getElementById("mnav-gallery");
       const langBtn = document.getElementById("lang-btn");
       const headerSocialBtn = document.getElementById("header-social-btn");
 
       navHome.textContent = c.nav.home;
       navOrgs.textContent = c.nav.orgs;
       navProjects.textContent = c.nav.projects;
+      navGallery.textContent = c.nav.gallery;
       mnavHome.textContent = c.nav.home;
       mnavOrgs.textContent = c.nav.orgs;
       mnavProjects.textContent = c.nav.projects;
+      mnavGallery.textContent = c.nav.gallery;
       langBtn.textContent = c.nav.langSwitch;
       headerSocialBtn.textContent = `${c.allLinks} ↗`;
 
       navHome.classList.toggle("active", state.page === "home");
       navOrgs.classList.toggle("active", state.page === "orgs");
       navProjects.classList.toggle("active", state.page === "projects");
+      navGallery.classList.toggle("active", state.page === "gallery");
       mnavHome.classList.toggle("active", state.page === "home");
       mnavOrgs.classList.toggle("active", state.page === "orgs");
       mnavProjects.classList.toggle("active", state.page === "projects");
+      mnavGallery.classList.toggle("active", state.page === "gallery");
 
       const root = document.getElementById("page-root");
       if (state.page === "home") root.innerHTML = renderHome(c);
       else if (state.page === "orgs") root.innerHTML = renderSubpage(c, c.orgs);
+      else if (state.page === "gallery") root.innerHTML = renderGallery(c);
       else root.innerHTML = renderSubpage(c, c.projects);
     }
+
+    window.addEventListener("keydown", (e) => {
+      if (lightboxIndex < 0) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+    });
 
     window.addEventListener("popstate", () => {
       state.page = getInitialPage();
