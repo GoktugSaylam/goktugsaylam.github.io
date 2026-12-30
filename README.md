@@ -26,6 +26,8 @@ Personal website for Göktuğ Saylam — static, zero build dependencies, hosted
 │   └── index.html    # /gallery entry
 ├── index.html        # / entry
 ├── 404.html          # Fallback entry
+├── robots.txt        # Search engine crawl rules
+├── sitemap.xml       # XML sitemap
 ├── CNAME             # Custom domain config for GitHub Pages
 └── .nojekyll         # Bypass Jekyll processing
 ```

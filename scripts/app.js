@@ -1,62 +1,85 @@
 const SOCIALS_URL = "https://links.goktugsaylam.com/";
+const EMAIL_ADDRESS = "contact@goktugsaylam.com";
+
+const COPY_ICON_SVG = `<svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M5 13l4 4L19 7"/></svg>`;
 
 const GALLERY_ITEMS = [
   {
     src: "/assets/gallery/turkic-jam-budapest.webp",
+    w: 1280,
+    h: 853,
     title: { tr: "Turkic Game Jam 2026", en: "Turkic Game Jam 2026" },
     date: { tr: "Kas 2026", en: "Nov 2026" },
     caption: { tr: "Halay Yılanı ile Budapeşte finalinde 6 ülke arasında birincilik.", en: "1st place among 6 countries at the Budapest finals with Halay Yılanı." }
   },
   {
     src: "/assets/gallery/tedu-jam-night.webp",
+    w: 1200,
+    h: 1600,
     title: { tr: "TEDU Jam 2025", en: "TEDU Jam 2025" },
     date: { tr: "Şub 2025", en: "Feb 2025" },
     caption: { tr: "TEDU Jam 2025, SaboteLight geliştirme süreci.", en: "TEDU Jam 2025, working on SaboteLight." }
   },
   {
     src: "/assets/gallery/ayazjam-25.webp",
+    w: 800,
+    h: 600,
     title: { tr: "AYAZJAM 2025", en: "AYAZJAM 2025" },
     date: { tr: "Ara 2025", en: "Dec 2025" },
     caption: { tr: "ACM Gazi tarafından düzenlenen AYAZJAM 2025'ten OSTİMTECH Yazılım Topluluğu hatıra fotoğrafı.", en: "OSTİMTECH Software Club group photo at AYAZJAM 2025, hosted by ACM Gazi." }
   },
   {
     src: "/assets/gallery/ostimtech-jam-stage.webp",
+    w: 800,
+    h: 533,
     title: { tr: "OSTİMTECH Jam 2026", en: "OSTİMTECH Jam 2026" },
     date: { tr: "Mar 2026", en: "Mar 2026" },
     caption: { tr: "OSTİMTECH Jam 2026 kapanışında plaket takdimi.", en: "Plaque presentation at the OSTİMTECH Jam 2026 closing ceremony." }
   },
   {
     src: "/assets/gallery/ggj-2026.webp",
+    w: 800,
+    h: 600,
     title: { tr: "Global Game Jam 2026", en: "Global Game Jam 2026" },
     date: { tr: "Şub 2026", en: "Feb 2026" },
     caption: { tr: "ODTÜ Teknokent ATOM, Global Game Jam 2026.", en: "ODTÜ Teknokent ATOM, Global Game Jam 2026." }
   },
   {
     src: "/assets/gallery/ostimtech-jam-crowd.webp",
+    w: 1280,
+    h: 640,
     title: { tr: "OSTİMTECH Jam 2025", en: "OSTİMTECH Jam 2025" },
     date: { tr: "May 2025", en: "May 2025" },
     caption: { tr: "OSTİMTECH Jam 2025 katılımcıları ve organizasyon ekibi.", en: "OSTİMTECH Jam 2025 participants and organizing team." }
   },
   {
     src: "/assets/gallery/tedu-jam-award.webp",
+    w: 1280,
+    h: 853,
     title: { tr: "TEDU Jam 2025", en: "TEDU Jam 2025" },
     date: { tr: "Şub 2025", en: "Feb 2025" },
     caption: { tr: "SaboteLight ile ikincilik ve En Özgün Oyun Mekaniği ödülü.", en: "2nd Place and Most Original Game Mechanic award with SaboteLight." }
   },
   {
     src: "/assets/gallery/club-booth.webp",
+    w: 1600,
+    h: 1200,
     title: { tr: "Topluluk Tanıtım Günleri", en: "Student Club Fair" },
     date: { tr: "Eki 2026", en: "Oct 2026" },
     caption: { tr: "OSTİMTECH Yazılım Topluluğu ve NAR Kampüs tanıtım standı.", en: "OSTİMTECH Software Club and NAR Campus booth." }
   },
   {
     src: "/assets/gallery/flashcards-talk.webp",
+    w: 800,
+    h: 1067,
     title: { tr: "HACKGDG 2025", en: "HACKGDG 2025" },
     date: { tr: "May 2025", en: "May 2025" },
     caption: { tr: "HACKGDG 2025 Hackathon proje sunumu.", en: "Project presentation at the HACKGDG 2025 Hackathon." }
   },
   {
     src: "/assets/gallery/event-logistics.webp",
+    w: 1600,
+    h: 1200,
     title: { tr: "Junior Jam 2026", en: "Junior Jam 2026" },
     date: { tr: "Eki 2026", en: "Oct 2026" },
     caption: { tr: "Junior Jam sırasında sıcak yemek ve ekipman taşırken asansörde.", en: "Hauling hot meals and gear in the elevator during Junior Jam." }
@@ -67,6 +90,8 @@ const CONTENT = {
   tr: {
     nav: { home: "Ana Sayfa", orgs: "Topluluk", projects: "Projeler", gallery: "Galeri", socials: "Sosyal", langSwitch: "EN" },
     allLinks: "Tüm bağlantılar",
+    copyEmailLabel: "E-posta adresini kopyala",
+    copiedPrefix: "Kopyalandı:",
     home: {
       greetingWord: "Merhaba",
       greetingPunct: ",",
@@ -281,6 +306,8 @@ const CONTENT = {
   en: {
     nav: { home: "Home", orgs: "Community", projects: "Projects", gallery: "Gallery", socials: "Socials", langSwitch: "TR" },
     allLinks: "All links",
+    copyEmailLabel: "Copy email address",
+    copiedPrefix: "Copied:",
     home: {
       greetingWord: "Hello",
       greetingPunct: ",",
@@ -540,20 +567,23 @@ function renderFooter(c) {
     <footer class="site-footer">
       <div class="wrap-wide footer-row">
         <div class="footer-id">
-          <button onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
-            <img src="/assets/brand/logo.png" alt="Göktuğ Saylam" class="footer-logo" />
+          <button type="button" onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
+            <img src="/assets/brand/logo.png" alt="Göktuğ Saylam" width="60" height="60" class="footer-logo" />
             <span class="footer-name">Göktuğ Saylam</span>
           </button>
-          <span class="footer-sep">·</span>
-          <a href="mailto:contact@goktugsaylam.com" class="footer-email">contact@goktugsaylam.com</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span class="email-row">
+            <a href="mailto:${EMAIL_ADDRESS}" class="footer-email">${EMAIL_ADDRESS}</a>
+            <button type="button" onclick="copyEmail(this)" class="copy-email-btn footer-copy-btn" aria-label="${c.copyEmailLabel}" title="${c.copyEmailLabel}">${COPY_ICON_SVG}</button>
+          </span>
         </div>
 
         <div class="footer-meta">
           <span>Ankara, Türkiye</span>
-          <span class="footer-sep">·</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
           <span class="font-mono">© ${new Date().getFullYear()}</span>
-          <span class="footer-sep">·</span>
-          <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="footer-all-links">${c.allLinks} ↗</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="footer-all-links">${c.allLinks} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </footer>
@@ -583,7 +613,7 @@ function renderHome(c) {
               <div class="cv-download-wrap">
                 <a href="/assets/docs/Goktug_Saylam_CV.pdf?v=2" download="Goktug_Saylam_CV.pdf" class="cv-download-btn">
                   <span>${h.cvBtn}</span>
-                  <span>↓</span>
+                  <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -607,10 +637,13 @@ function renderHome(c) {
 
               <div class="contact-block">
                 <h3 class="micro-heading">${h.contactTitle}</h3>
-                <a href="mailto:contact@goktugsaylam.com" class="contact-email-link font-mono">contact@goktugsaylam.com</a>
+                <div class="email-row">
+                  <a href="mailto:${EMAIL_ADDRESS}" class="contact-email-link font-mono">${EMAIL_ADDRESS}</a>
+                  <button type="button" onclick="copyEmail(this)" class="copy-email-btn" aria-label="${c.copyEmailLabel}" title="${c.copyEmailLabel}">${COPY_ICON_SVG}</button>
+                </div>
                 <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="all-links-cta">
                   <span>${c.allLinks}</span>
-                  <span class="all-links-arrow">↗</span>
+                  <span class="all-links-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -628,12 +661,12 @@ function renderHome(c) {
 
           <div class="index-list">
             ${h.indexRows.map(row => `
-              <button onclick="navigate('${row.page}')" class="index-row">
+              <button type="button" onclick="navigate('${row.page}')" class="index-row">
                 <div>
                   <div class="index-title">${row.title}</div>
                   <div class="index-meta">${row.meta}</div>
                 </div>
-                <span class="index-arrow">→</span>
+                <span class="index-arrow" aria-hidden="true">→</span>
               </button>
             `).join("")}
           </div>
@@ -757,7 +790,7 @@ function renderGallery(c) {
           return `
             <button type="button" onclick="openLightbox(${idx})" class="gallery-card" aria-label="${alt}">
               <div class="gallery-thumb-wrap">
-                <img src="${item.src}" alt="${alt}" loading="lazy" class="gallery-thumb" />
+                <img src="${item.src}" alt="${alt}" width="${item.w}" height="${item.h}" loading="${idx < 3 ? "eager" : "lazy"}" decoding="async" class="gallery-thumb" />
               </div>
               <div class="polaroid-chin${dateOnlyClass}">
                 ${title ? `<span class="polaroid-title font-editorial">${title}</span>` : ""}
@@ -796,6 +829,56 @@ function renderGallery(c) {
 }
 
 let lightboxIndex = -1;
+let lastFocusedEl = null;
+let toastTimer = null;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function copyEmail(btn) {
+  const done = () => {
+    const c = CONTENT[state.lang];
+    showToast(`${c.copiedPrefix} ${EMAIL_ADDRESS}`);
+    if (!btn) return;
+    const copySvg = btn.querySelector(".copy-icon");
+    const checkSvg = btn.querySelector(".check-icon");
+    if (copySvg && checkSvg) {
+      copySvg.style.display = "none";
+      checkSvg.style.display = "block";
+      btn.classList.add("copied");
+      clearTimeout(btn._resetTimer);
+      btn._resetTimer = setTimeout(() => {
+        copySvg.style.display = "block";
+        checkSvg.style.display = "none";
+        btn.classList.remove("copied");
+      }, 1800);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(EMAIL_ADDRESS).then(done).catch(() => fallbackCopy(EMAIL_ADDRESS, done));
+  } else {
+    fallbackCopy(EMAIL_ADDRESS, done);
+  }
+}
+
+function fallbackCopy(text, onDone) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch {}
+  document.body.removeChild(ta);
+  onDone();
+}
 
 function updateLightboxContent() {
   if (lightboxIndex < 0 || lightboxIndex >= GALLERY_ITEMS.length) return;
@@ -828,21 +911,28 @@ function updateLightboxContent() {
 
 function openLightbox(idx) {
   if (idx < 0 || idx >= GALLERY_ITEMS.length) return;
+  lastFocusedEl = document.activeElement;
   lightboxIndex = idx;
   updateLightboxContent();
   const lb = document.getElementById("lightbox");
   lb.classList.add("open");
   lb.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  const closeBtn = document.getElementById("lightbox-close");
+  if (closeBtn) closeBtn.focus();
 }
 
 function closeLightbox() {
   const lb = document.getElementById("lightbox");
-  if (!lb) return;
+  if (!lb || lightboxIndex < 0) return;
   lightboxIndex = -1;
   lb.classList.remove("open");
   lb.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
 }
 
 function stepLightbox(delta) {
@@ -922,14 +1012,24 @@ function render() {
   langBtn.textContent = c.nav.langSwitch;
   headerSocialBtn.textContent = `${c.allLinks} ↗`;
 
-  navHome.classList.toggle("active", state.page === "home");
-  navOrgs.classList.toggle("active", state.page === "orgs");
-  navProjects.classList.toggle("active", state.page === "projects");
-  navGallery.classList.toggle("active", state.page === "gallery");
-  mnavHome.classList.toggle("active", state.page === "home");
-  mnavOrgs.classList.toggle("active", state.page === "orgs");
-  mnavProjects.classList.toggle("active", state.page === "projects");
-  mnavGallery.classList.toggle("active", state.page === "gallery");
+  const pairs = [
+    [navHome, mnavHome, "home"],
+    [navOrgs, mnavOrgs, "orgs"],
+    [navProjects, mnavProjects, "projects"],
+    [navGallery, mnavGallery, "gallery"]
+  ];
+  for (const [dEl, mEl, key] of pairs) {
+    const isActive = state.page === key;
+    dEl.classList.toggle("active", isActive);
+    mEl.classList.toggle("active", isActive);
+    if (isActive) {
+      dEl.setAttribute("aria-current", "page");
+      mEl.setAttribute("aria-current", "page");
+    } else {
+      dEl.removeAttribute("aria-current");
+      mEl.removeAttribute("aria-current");
+    }
+  }
 
   const titleMap = {
     home: "Göktuğ Saylam",
@@ -947,10 +1047,13 @@ function render() {
 }
 
 window.addEventListener("keydown", (e) => {
-  if (lightboxIndex < 0) return;
-  if (e.key === "Escape") closeLightbox();
-  else if (e.key === "ArrowLeft") stepLightbox(-1);
-  else if (e.key === "ArrowRight") stepLightbox(1);
+  if (lightboxIndex >= 0) {
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+    return;
+  }
+  if (e.key === "Escape") closeMenu();
 });
 
 window.addEventListener("popstate", () => {

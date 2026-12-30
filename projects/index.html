@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Competition awards and game jam projects built with small teams." />
+  <meta name="theme-color" content="#0b0c0e" />
+  <link rel="canonical" href="https://goktugsaylam.com/projects" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://goktugsaylam.com/projects" />
   <meta property="og:title" content="Projects — Göktuğ Saylam" />
@@ -22,65 +24,112 @@
       if (mq && mq.addEventListener) mq.addEventListener("change", syncFavicon);
     })();
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://goktugsaylam.com/#person",
+        "name": "Göktuğ Saylam",
+        "alternateName": "Goktug Saylam",
+        "url": "https://goktugsaylam.com/",
+        "image": "https://goktugsaylam.com/assets/brand/logo.png",
+        "email": "mailto:contact@goktugsaylam.com",
+        "jobTitle": "Industrial Engineering Student",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "OSTİM Technical University"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ankara",
+          "addressCountry": "TR"
+        },
+        "sameAs": [
+          "https://links.goktugsaylam.com/",
+          "https://www.linkedin.com/in/goktugsaylam/",
+          "https://github.com/GoktugSaylam",
+          "https://instagram.com/goktugsaylam",
+          "https://x.com/saylamgoktug",
+          "https://itch.io/profile/goktugsaylam",
+          "https://reddit.com/user/GoktugSaylam",
+          "https://bsky.app/profile/goktugsaylam.com",
+          "https://t.me/goktugsaylam"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://goktugsaylam.com/#website",
+        "url": "https://goktugsaylam.com/",
+        "name": "Göktuğ Saylam",
+        "inLanguage": ["en", "tr"],
+        "author": { "@id": "https://goktugsaylam.com/#person" }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=IBM+Plex+Mono:wght@400;500;600&family=Momo+Signature&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles/main.css" />
 </head>
 <body>
+  <a href="#page-root" class="skip-link">Skip to content</a>
+
   <header id="site-header" class="site-header">
     <div class="wrap-wide header-inner">
       <div class="header-left">
-        <button onclick="navigate('home')" class="logo-btn" aria-label="Home">
-          <img src="/assets/brand/logo.png" alt="Göktuğ Saylam" class="logo-img" />
+        <button type="button" onclick="navigate('home')" class="logo-btn" aria-label="Home">
+          <img src="/assets/brand/logo.png" alt="Göktuğ Saylam" width="60" height="60" fetchpriority="high" class="logo-img" />
         </button>
 
-        <nav class="main-nav">
-          <button id="nav-home" onclick="navigate('home')" class="nav-link">Home</button>
-          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community</button>
-          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Projects</button>
-          <button id="nav-gallery" onclick="navigate('gallery')" class="nav-link">Gallery</button>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button type="button" id="nav-home" onclick="navigate('home')" class="nav-link">Home</button>
+          <button type="button" id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community</button>
+          <button type="button" id="nav-projects" onclick="navigate('projects')" class="nav-link">Projects</button>
+          <button type="button" id="nav-gallery" onclick="navigate('gallery')" class="nav-link">Gallery</button>
         </nav>
       </div>
 
       <div class="header-right">
-        <button id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono">TR</button>
+        <button type="button" id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono" aria-label="Switch language">TR</button>
         <a id="header-social-btn" href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="header-social-btn">
           All links ↗
         </a>
-        <button id="menu-toggle" onclick="toggleMenu()" class="menu-toggle" aria-label="Menu" aria-expanded="false">
-          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none;"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <button type="button" id="menu-toggle" onclick="toggleMenu()" class="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none;"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
     </div>
 
     <nav id="mobile-nav" class="wrap-wide mobile-nav" aria-label="Mobile navigation">
-      <button id="mnav-home" onclick="navigate('home')" class="mobile-nav-link">Home</button>
-      <button id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community</button>
-      <button id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Projects</button>
-      <button id="mnav-gallery" onclick="navigate('gallery')" class="mobile-nav-link">Gallery</button>
+      <button type="button" id="mnav-home" onclick="navigate('home')" class="mobile-nav-link">Home</button>
+      <button type="button" id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community</button>
+      <button type="button" id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Projects</button>
+      <button type="button" id="mnav-gallery" onclick="navigate('gallery')" class="mobile-nav-link">Gallery</button>
     </nav>
   </header>
 
-  <main id="page-root"></main>
+  <main id="page-root" tabindex="-1"></main>
 
-  <button id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Back to top">↑</button>
+  <button type="button" id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" onclick="if (event.target === this) closeLightbox()">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true" onclick="if (event.target === this) closeLightbox()">
     <div class="lightbox-top">
       <span id="lightbox-counter" class="lightbox-counter font-mono"></span>
-      <button id="lightbox-close" onclick="closeLightbox()" class="lightbox-close" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <button type="button" id="lightbox-close" onclick="closeLightbox()" class="lightbox-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
     <div class="lightbox-stage" onclick="if (event.target === this) closeLightbox()">
-      <button id="lightbox-prev" onclick="stepLightbox(-1)" class="lightbox-nav lightbox-prev" aria-label="Previous">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)" class="lightbox-nav lightbox-prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
       <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-      <button id="lightbox-next" onclick="stepLightbox(1)" class="lightbox-nav lightbox-next" aria-label="Next">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      <button type="button" id="lightbox-next" onclick="stepLightbox(1)" class="lightbox-nav lightbox-next" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
     </div>
     <div class="lightbox-caption">
@@ -89,6 +138,8 @@
       <p id="lightbox-note" class="lightbox-note"></p>
     </div>
   </div>
+
+  <div id="toast" class="toast font-mono" role="status" aria-live="polite"></div>
 
   <script src="/scripts/app.js"></script>
 </body>
