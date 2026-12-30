@@ -138,6 +138,9 @@
 
   const FACE_TARGET_Q = FACES.map(f => qFromMatRows(f.right, f.down, f.normal));
 
+  // Optional Cloudflare Worker endpoint (e.g. "https://d20.goktugsaylam.com")
+  const D20_API = "https://d20-stats.saylamgoktug.workers.dev";
+
   let modalEl = null;
   let canvasEl = null;
   let ctx = null;
@@ -155,6 +158,8 @@
   let lockUntil = 0;
   let lastTiltSign = 1;
   let lastRolledNum = null;
+  let lastNat20Rank = null;
+  let rollSeq = 0;
 
   const CSS_SIZE = 152;
 
@@ -309,11 +314,34 @@
     syncFooterLuckyLabel();
   }
 
-  function formatOutcome(num) {
+  function formatOutcome(num, nat20Rank) {
     const isTr = getLang() === "tr";
-    if (num === 20) return isTr ? "Doğal 20 ✦" : "Natural 20 ✦";
+    if (num === 20) {
+      const base = isTr ? "Doğal 20 ✦" : "Natural 20 ✦";
+      return typeof nat20Rank === "number" ? `${base} · #${nat20Rank}` : base;
+    }
     if (num === 1) return isTr ? "Doğal 1" : "Natural 1";
     return `d20 · ${num}`;
+  }
+
+  function reportRoll(face, seq) {
+    if (!D20_API) return;
+    fetch(`${D20_API}/roll`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ face })
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data.count !== "number" || face !== 20 || seq !== rollSeq) return;
+        lastNat20Rank = data.count;
+        if (rollAnim && rollAnim.seq === seq) {
+          rollAnim.nat20Rank = data.count;
+        } else if (statusEl && lastRolledNum === 20) {
+          statusEl.textContent = formatOutcome(20, data.count);
+        }
+      })
+      .catch(() => {});
   }
 
   function ensureModal() {
@@ -327,13 +355,13 @@
     modalEl.setAttribute("aria-hidden", "true");
     modalEl.innerHTML = `
       <div class="d20-panel">
-        <button type="button" id="d20-close-btn" class="d20-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
         <button type="button" id="d20-stage-btn" class="d20-stage-btn" aria-label="Roll d20">
           <canvas id="d20-canvas" class="d20-canvas" width="${CSS_SIZE}" height="${CSS_SIZE}"></canvas>
         </button>
         <div id="d20-modal-status" class="d20-status font-mono" aria-live="polite">d20</div>
+        <button type="button" id="d20-close-btn" class="d20-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     `;
     document.body.appendChild(modalEl);
@@ -451,6 +479,10 @@
     if (rollAnim || now < lockUntil) return;
 
     const idx = fairRandomInt(FACES.length);
+    const num = FACES[idx].num;
+    const seq = ++rollSeq;
+    lastNat20Rank = null;
+    reportRoll(num, seq);
 
     if (statusEl) {
       statusEl.textContent = "···";
@@ -465,7 +497,9 @@
       qTarget: FACE_TARGET_Q[idx].slice(),
       axis: ax,
       turns: 2,
-      num: FACES[idx].num
+      num,
+      seq,
+      nat20Rank: null
     };
 
     if (!rafId && isOpen) {
@@ -493,6 +527,7 @@
       if (rawT >= 1) {
         qCur = rollAnim.qTarget.slice();
         const rolled = rollAnim.num;
+        const rank = rollAnim.nat20Rank;
         lastRolledNum = rolled;
         rollAnim = null;
         holdUntil = now + 2600;
@@ -501,7 +536,7 @@
           if (rollBtnEl) rollBtnEl.classList.add("is-locked");
         }
         if (statusEl) {
-          statusEl.textContent = formatOutcome(rolled);
+          statusEl.textContent = formatOutcome(rolled, rank);
           statusEl.classList.toggle("crit", rolled === 20);
           statusEl.classList.toggle("fumble", rolled === 1);
         }
@@ -542,7 +577,7 @@
 
     if (statusEl) {
       if (lastRolledNum !== null) {
-        statusEl.textContent = formatOutcome(lastRolledNum);
+        statusEl.textContent = formatOutcome(lastRolledNum, lastRolledNum === 20 ? lastNat20Rank : null);
         statusEl.classList.toggle("crit", lastRolledNum === 20);
         statusEl.classList.toggle("fumble", lastRolledNum === 1);
       } else {
@@ -564,6 +599,8 @@
     if (!isOpen || !modalEl) return;
     isOpen = false;
     rollAnim = null;
+    lockUntil = 0;
+    if (rollBtnEl) rollBtnEl.classList.remove("is-locked");
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
