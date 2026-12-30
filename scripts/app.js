@@ -90,6 +90,7 @@ const CONTENT = {
   tr: {
     nav: { home: "Ana Sayfa", orgs: "Topluluk", projects: "Projeler", gallery: "Galeri", socials: "Sosyal", langSwitch: "EN" },
     allLinks: "Tüm bağlantılar",
+    luckyLabel: "d20",
     copyEmailLabel: "E-posta adresini kopyala",
     copiedPrefix: "Kopyalandı:",
     home: {
@@ -327,6 +328,7 @@ const CONTENT = {
   en: {
     nav: { home: "Home", orgs: "Community", projects: "Projects", gallery: "Gallery", socials: "Socials", langSwitch: "TR" },
     allLinks: "All links",
+    luckyLabel: "d20",
     copyEmailLabel: "Copy email address",
     copiedPrefix: "Copied:",
     home: {
@@ -623,6 +625,8 @@ function renderFooter(c) {
           <span>Ankara, Türkiye</span>
           <span class="footer-sep" aria-hidden="true">·</span>
           <span class="font-mono">© ${new Date().getFullYear()}</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" id="footer-lucky-btn" onclick="openD20Modal()" class="footer-lucky-btn font-mono" aria-label="Roll d20">${c.luckyLabel}</button>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="footer-all-links">${c.allLinks} <span aria-hidden="true">↗</span></a>
         </div>
@@ -1085,6 +1089,8 @@ function render() {
   else if (state.page === "orgs") root.innerHTML = renderSubpage(c, c.orgs);
   else if (state.page === "gallery") root.innerHTML = renderGallery(c);
   else root.innerHTML = renderSubpage(c, c.projects);
+
+  if (typeof window.syncD20EffectUI === "function") window.syncD20EffectUI();
 }
 
 window.addEventListener("keydown", (e) => {
@@ -1100,11 +1106,6 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("popstate", () => {
   state.page = getInitialPage();
   render();
-});
-
-window.addEventListener("scroll", () => {
-  const btn = document.getElementById("btt-btn");
-  btn.classList.toggle("visible", window.scrollY > 320);
 });
 
 render();

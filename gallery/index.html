@@ -114,8 +114,6 @@
 
   <main id="page-root" tabindex="-1"></main>
 
-  <button type="button" id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
-
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true" onclick="if (event.target === this) closeLightbox()">
     <div class="lightbox-top">
       <span id="lightbox-counter" class="lightbox-counter font-mono"></span>
@@ -141,6 +139,7 @@
 
   <div id="toast" class="toast font-mono" role="status" aria-live="polite"></div>
 
+  <script src="/scripts/d20.js"></script>
   <script src="/scripts/app.js"></script>
 </body>
 </html>

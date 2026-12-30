@@ -17,7 +17,8 @@ Personal website for Göktuğ Saylam — static, zero build dependencies, hosted
 ├── styles/
 │   └── main.css      # Monochrome editorial stylesheet
 ├── scripts/
-│   └── app.js        # Content, EN/TR switch, clean URL router, lightbox
+│   ├── app.js        # Content, EN/TR switch, clean URL router, lightbox
+│   └── d20.js        # Draggable 3D d20 easter egg & Nat 20 / Nat 1 states
 ├── community/
 │   └── index.html    # /community entry
 ├── projects/
