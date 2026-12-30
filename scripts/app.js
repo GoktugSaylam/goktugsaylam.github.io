@@ -116,10 +116,10 @@ const CONTENT = {
       indexEyebrow: "ARŞİV",
       indexTitleWord: "Diğer bölümler",
       indexTitlePunct: ".",
-      indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine ve galerime buradan ulaşabilirsin.",
+      indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine, kişisel projelerime ve galerime buradan ulaşabilirsin.",
       indexRows: [
         { page: "orgs", title: "Topluluk & Organizasyon", meta: "5 etkinlik · 4 topluluk rolü · 3 elçilik" },
-        { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi" },
+        { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi · 2 kişisel proje" },
         { page: "gallery", title: "Galeri", meta: "Etkinlikler, projeler & aradaki anlar" }
       ]
     },
@@ -133,8 +133,10 @@ const CONTENT = {
     },
     projects: {
       pageTitle: "Ödüller & Projeler",
-      introPre: "Küçük ekiplerle geliştirilen ",
-      introEm1: "ödüllü yarışma ve jam çalışmaları",
+      introPre: "Yarışmalarda yer alan ",
+      introEm1: "ödüllü çalışmalar",
+      introMid1: " ve üzerinde çalıştığım ",
+      introEm2: "kişisel projeler",
       sections: [
         {
           title: "Ödüller & Yarışmalar",
@@ -171,6 +173,25 @@ const CONTENT = {
                 { label: "Derece", val: "İkincilik & En Özgün Oyun Mekaniği" }
               ],
               link: { label: "Itch.io", url: "https://glassofwhiskey.itch.io/sabotelight" }
+            }
+          ]
+        },
+        {
+          title: "Kişisel Projeler",
+          items: [
+            {
+              title: "Hooks & Books",
+              date: "Yakında",
+              desc: "Büyülü balıkçılık, zar mekanikleri ve rekabetçi bir piyasa ekonomisi üzerine kurulu masaüstü kutu oyunu.",
+              meta: [{ label: "Rol", val: "Oyun Tasarımcısı" }],
+              link: { label: "GitHub", url: "https://github.com/GoktugSaylam/hooks-and-books" }
+            },
+            {
+              title: "İksir ve Kahve",
+              date: "Yakında",
+              desc: "Oyun geliştirme, oyun tasarımı ve oyun kültürü üzerine bağımsız bir podcast.",
+              meta: [{ label: "Rol", val: "Yapımcı & Sunucu" }],
+              link: { label: "YouTube", url: "https://www.youtube.com/@iksirvekahve" }
             }
           ]
         }
@@ -332,10 +353,10 @@ const CONTENT = {
       indexEyebrow: "ARCHIVE",
       indexTitleWord: "Explore further",
       indexTitlePunct: ".",
-      indexDesc: "Browse my community and event organizing work, competition honors, and visual gallery.",
+      indexDesc: "Browse my community and event organizing work, competition honors, personal projects, and visual gallery.",
       indexRows: [
         { page: "orgs", title: "Community & Organizations", meta: "5 events · 4 community roles · 3 ambassadorships" },
-        { page: "projects", title: "Awards & Projects", meta: "3 competition honors" },
+        { page: "projects", title: "Awards & Projects", meta: "3 competition honors · 2 personal projects" },
         { page: "gallery", title: "Gallery", meta: "Events, projects & moments in between" }
       ]
     },
@@ -351,7 +372,8 @@ const CONTENT = {
       pageTitle: "Awards & Projects",
       introPre: "Competition ",
       introEm1: "awards & jam honors",
-      introMid1: " built with small teams",
+      introMid1: " alongside upcoming ",
+      introEm2: "personal projects",
       sections: [
         {
           title: "Awards & Competitions",
@@ -388,6 +410,25 @@ const CONTENT = {
                 { label: "Award", val: "2nd Place & Most Original Game Mechanic" }
               ],
               link: { label: "Itch.io", url: "https://glassofwhiskey.itch.io/sabotelight" }
+            }
+          ]
+        },
+        {
+          title: "Personal Projects",
+          items: [
+            {
+              title: "Hooks & Books",
+              date: "Coming Soon",
+              desc: "A competitive board game featuring magical fishing, dice rolling, and a ruthless market economy.",
+              meta: [{ label: "Role", val: "Game Designer" }],
+              link: { label: "GitHub", url: "https://github.com/GoktugSaylam/hooks-and-books" }
+            },
+            {
+              title: "İksir ve Kahve",
+              date: "Coming Soon",
+              desc: "An independent podcast exploring game development, game design, and gaming culture.",
+              meta: [{ label: "Role", val: "Producer & Host" }],
+              link: { label: "YouTube", url: "https://www.youtube.com/@iksirvekahve" }
             }
           ]
         }
