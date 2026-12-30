@@ -1045,6 +1045,9 @@ body.d20-nat1 #page-root {
 }
 .d20-stage-btn:hover { transform: scale(1.02); }
 .d20-stage-btn:active { transform: scale(0.97); }
+.d20-stage-btn.is-locked { cursor: default; }
+.d20-stage-btn.is-locked:hover,
+.d20-stage-btn.is-locked:active { transform: none; }
 .d20-canvas {
   width: 152px;
   height: 152px;

@@ -152,8 +152,9 @@
   let qCur = qMul(qFromAxisAngle([0, 1, 0], 0.45), qFromAxisAngle([1, 0, 0], 0.35));
   let rollAnim = null;
   let holdUntil = 0;
-  let lastFaceIdx = -1;
+  let lockUntil = 0;
   let lastTiltSign = 1;
+  let lastRolledNum = null;
 
   const CSS_SIZE = 152;
 
@@ -431,10 +432,25 @@
     });
   }
 
+  function fairRandomInt(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const limit = Math.floor(0x100000000 / n) * n;
+      const buf = new Uint32Array(1);
+      let r;
+      do {
+        window.crypto.getRandomValues(buf);
+        r = buf[0];
+      } while (r >= limit);
+      return r % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
   function triggerRoll() {
-    let idx = Math.floor(Math.random() * FACES.length);
-    if (idx === lastFaceIdx) idx = (idx + 1) % FACES.length;
-    lastFaceIdx = idx;
+    const now = performance.now();
+    if (rollAnim || now < lockUntil) return;
+
+    const idx = fairRandomInt(FACES.length);
 
     if (statusEl) {
       statusEl.textContent = "···";
@@ -443,7 +459,7 @@
 
     const ax = vNorm([Math.random() - 0.5, Math.random() - 0.5, (Math.random() - 0.5) * 0.4]);
     rollAnim = {
-      startTime: performance.now(),
+      startTime: now,
       duration: 940,
       qStart: qCur.slice(),
       qTarget: FACE_TARGET_Q[idx].slice(),
@@ -477,8 +493,13 @@
       if (rawT >= 1) {
         qCur = rollAnim.qTarget.slice();
         const rolled = rollAnim.num;
+        lastRolledNum = rolled;
         rollAnim = null;
         holdUntil = now + 2600;
+        if (rolled === 20 || rolled === 1) {
+          lockUntil = now + 2400;
+          if (rollBtnEl) rollBtnEl.classList.add("is-locked");
+        }
         if (statusEl) {
           statusEl.textContent = formatOutcome(rolled);
           statusEl.classList.toggle("crit", rolled === 20);
@@ -486,15 +507,21 @@
         }
         applyRollEffect(rolled);
       }
-    } else if (!reducedMotion && now > holdUntil) {
-      const stepQ = qFromAxisAngle(ambientAxis, 0.0045);
-      qCur = qNorm(qMul(stepQ, qCur));
+    } else {
+      if (lockUntil && now >= lockUntil) {
+        lockUntil = 0;
+        if (rollBtnEl) rollBtnEl.classList.remove("is-locked");
+      }
+      if (!reducedMotion && now > holdUntil) {
+        const stepQ = qFromAxisAngle(ambientAxis, 0.0045);
+        qCur = qNorm(qMul(stepQ, qCur));
+      }
     }
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     renderGraphite(ctx, CSS_SIZE, qCur);
 
-    if (!reducedMotion || rollAnim) {
+    if (!reducedMotion || rollAnim || lockUntil) {
       rafId = requestAnimationFrame(drawFrame);
     } else {
       rafId = null;
@@ -504,20 +531,33 @@
   function openD20Modal() {
     ensureModal();
     if (isOpen) {
-      triggerRoll();
+      closeD20Modal();
       return;
     }
     lastTriggerEl = document.activeElement;
     isOpen = true;
     const isTr = getLang() === "tr";
-    rollBtnEl.setAttribute("aria-label", isTr ? "Tekrar zar at" : "Roll d20 again");
+    rollBtnEl.setAttribute("aria-label", isTr ? "Zar at" : "Roll d20");
     closeBtnEl.setAttribute("aria-label", isTr ? "Kapat" : "Close");
+
+    if (statusEl) {
+      if (lastRolledNum !== null) {
+        statusEl.textContent = formatOutcome(lastRolledNum);
+        statusEl.classList.toggle("crit", lastRolledNum === 20);
+        statusEl.classList.toggle("fumble", lastRolledNum === 1);
+      } else {
+        statusEl.textContent = isTr ? "atmak için tıkla" : "click to roll";
+        statusEl.classList.remove("crit", "fumble");
+      }
+    }
 
     modalEl.classList.add("open");
     modalEl.setAttribute("aria-hidden", "false");
     rollBtnEl.focus({ preventScroll: true });
 
-    triggerRoll();
+    if (!rafId) {
+      rafId = requestAnimationFrame(drawFrame);
+    }
   }
 
   function closeD20Modal() {
