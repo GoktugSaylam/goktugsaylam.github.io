@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Competition awards and game jam projects built with small teams." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://goktugsaylam.com/projects" />
+  <meta property="og:title" content="Projects — Göktuğ Saylam" />
+  <meta property="og:description" content="Competition awards and game jam projects built with small teams." />
+  <title>Projects — Göktuğ Saylam</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg?v=3" />
+  <script>
+    (function () {
+      var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      function syncFavicon() {
+        var el = document.getElementById("site-favicon");
+        if (!el || !mq) return;
+        el.href = mq.matches ? "/assets/brand/favicon-dark.svg" : "/assets/brand/favicon-light.svg";
+      }
+      syncFavicon();
+      if (mq && mq.addEventListener) mq.addEventListener("change", syncFavicon);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=IBM+Plex+Mono:wght@400;500;600&family=Momo+Signature&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <div class="wrap-wide header-inner">
+      <div class="header-left">
+        <button onclick="navigate('home')" class="logo-btn" aria-label="Home">
+          <img src="/assets/brand/logo.png" alt="Göktuğ Saylam" class="logo-img" />
+        </button>
+
+        <nav class="main-nav">
+          <button id="nav-home" onclick="navigate('home')" class="nav-link">Home</button>
+          <button id="nav-orgs" onclick="navigate('orgs')" class="nav-link">Community</button>
+          <button id="nav-projects" onclick="navigate('projects')" class="nav-link">Projects</button>
+          <button id="nav-gallery" onclick="navigate('gallery')" class="nav-link">Gallery</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button id="lang-btn" onclick="toggleLang()" class="lang-btn font-mono">TR</button>
+        <a id="header-social-btn" href="https://links.goktugsaylam.com/" target="_blank" rel="noopener noreferrer" class="header-social-btn">
+          All links ↗
+        </a>
+        <button id="menu-toggle" onclick="toggleMenu()" class="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none;"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="wrap-wide mobile-nav" aria-label="Mobile navigation">
+      <button id="mnav-home" onclick="navigate('home')" class="mobile-nav-link">Home</button>
+      <button id="mnav-orgs" onclick="navigate('orgs')" class="mobile-nav-link">Community</button>
+      <button id="mnav-projects" onclick="navigate('projects')" class="mobile-nav-link">Projects</button>
+      <button id="mnav-gallery" onclick="navigate('gallery')" class="mobile-nav-link">Gallery</button>
+    </nav>
+  </header>
+
+  <main id="page-root"></main>
+
+  <button id="btt-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btt-btn" aria-label="Back to top">↑</button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" onclick="if (event.target === this) closeLightbox()">
+    <div class="lightbox-top">
+      <span id="lightbox-counter" class="lightbox-counter font-mono"></span>
+      <button id="lightbox-close" onclick="closeLightbox()" class="lightbox-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-stage" onclick="if (event.target === this) closeLightbox()">
+      <button id="lightbox-prev" onclick="stepLightbox(-1)" class="lightbox-nav lightbox-prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <button id="lightbox-next" onclick="stepLightbox(1)" class="lightbox-nav lightbox-next" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-caption">
+      <div id="lightbox-title" class="lightbox-title"></div>
+      <div id="lightbox-meta" class="lightbox-meta font-mono"></div>
+      <p id="lightbox-note" class="lightbox-note"></p>
+    </div>
+  </div>
+
+  <script src="/scripts/app.js"></script>
+</body>
+</html>

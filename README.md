@@ -1,8 +1,9 @@
 # goktugsaylam.com
 
-Personal website for Göktuğ Saylam — static, single-file, zero build dependencies, hosted on GitHub Pages.
+Personal website for Göktuğ Saylam — static, zero build dependencies, hosted on GitHub Pages.
 
 - **Live:** [goktugsaylam.com](https://goktugsaylam.com)
+- **Routes:** `/`, `/community`, `/projects`, `/gallery`
 - **Socials:** [links.goktugsaylam.com](https://links.goktugsaylam.com)
 
 ## Structure
@@ -10,10 +11,21 @@ Personal website for Göktuğ Saylam — static, single-file, zero build depende
 ```text
 .
 ├── assets/
-│   ├── brand/     # Logo and light/dark adaptive SVG favicons
-│   ├── docs/      # Downloadable CV (PDF)
-│   └── gallery/   # Optimized WebP gallery frames
-├── index.html     # Complete site (HTML, CSS, JS, EN/TR content)
-├── CNAME          # Custom domain config for GitHub Pages
-└── .nojekyll      # Bypass Jekyll processing
+│   ├── brand/        # Logo and light/dark adaptive SVG favicons
+│   ├── docs/         # Downloadable CV (PDF)
+│   └── gallery/      # Optimized WebP gallery frames
+├── styles/
+│   └── main.css      # Monochrome editorial stylesheet
+├── scripts/
+│   └── app.js        # Content, EN/TR switch, clean URL router, lightbox
+├── community/
+│   └── index.html    # /community entry
+├── projects/
+│   └── index.html    # /projects entry
+├── gallery/
+│   └── index.html    # /gallery entry
+├── index.html        # / entry
+├── 404.html          # Fallback entry
+├── CNAME             # Custom domain config for GitHub Pages
+└── .nojekyll         # Bypass Jekyll processing
 ```
