@@ -9,14 +9,14 @@
   <meta property="og:title" content="Göktuğ Saylam" />
   <meta property="og:description" content="Industrial Engineering student — Community organizing, awards, and personal projects." />
   <title>Göktuğ Saylam</title>
-  <link id="site-favicon" rel="icon" type="image/svg+xml" href="./favicon.svg?v=3" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg?v=3" />
   <script>
     (function () {
       var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
       function syncFavicon() {
         var el = document.getElementById("site-favicon");
         if (!el || !mq) return;
-        el.href = mq.matches ? "./favicon-dark.svg" : "./favicon-light.svg";
+        el.href = mq.matches ? "./assets/brand/favicon-dark.svg" : "./assets/brand/favicon-light.svg";
       }
       syncFavicon();
       if (mq && mq.addEventListener) mq.addEventListener("change", syncFavicon);
@@ -24,7 +24,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=IBM+Plex+Mono:wght@400;500;600&family=Momo+Signature&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-footer: #0b0c0e;
@@ -34,9 +34,13 @@
       --ink-muted: #524c42;
       --text-primary: #ffffff;
       --text-body: #b5b7bd;
-      --accent-dark: #e06d48;
+      --accent-dark: #d4d4d8;
       --hairline-dark: rgba(255, 255, 255, 0.1);
       --hairline-subtle: rgba(255, 255, 255, 0.06);
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --serif-tracking: -0.025em;
     }
 
     * { box-sizing: border-box; }
@@ -49,13 +53,13 @@
       padding: 0;
       background-color: var(--bg-footer);
       color: var(--text-primary);
-      font-family: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
 
     ::selection {
-      background: rgba(224, 109, 72, 0.32);
+      background: color-mix(in srgb, var(--accent-dark) 28%, transparent);
       color: #ffffff;
     }
 
@@ -65,13 +69,13 @@
     ul { list-style: none; padding: 0; }
 
     .font-editorial {
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-family: var(--font-serif);
       font-weight: 400;
-      letter-spacing: -0.02em;
+      letter-spacing: var(--serif-tracking);
     }
 
     .font-mono {
-      font-family: "SF Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--font-mono);
     }
 
     .name-signature {
@@ -330,10 +334,10 @@
       gap: 9px;
     }
     .micro-heading {
-      font-family: "SF Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.11em;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-dark);
     }
@@ -767,11 +771,11 @@
     .platform-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 3px 0;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.76);
       white-space: nowrap;
       transition: color 0.18s ease;
     }
@@ -779,12 +783,12 @@
       color: #ffffff;
     }
     .platform-link svg {
-      width: 17px;
-      height: 17px;
+      width: 14px;
+      height: 14px;
       fill: currentColor;
       color: var(--accent-dark);
       flex-shrink: 0;
-      transition: color 0.35s ease;
+      transition: color 0.25s ease;
     }
     .entry-right {
       display: flex;
@@ -962,7 +966,7 @@
     <div class="wrap-wide header-inner">
       <div class="header-left">
         <button onclick="navigate('home')" class="logo-btn" aria-label="Home">
-          <img src="./logo.png" alt="Göktuğ Saylam" class="logo-img" />
+          <img src="./assets/brand/logo.png" alt="Göktuğ Saylam" class="logo-img" />
         </button>
 
         <nav class="main-nav">
@@ -1028,61 +1032,61 @@
 
     const GALLERY_ITEMS = [
       {
-        src: "./gallery/turkic-jam-budapest.webp",
+        src: "./assets/gallery/turkic-jam-budapest.webp",
         title: { tr: "Turkic Game Jam 2026", en: "Turkic Game Jam 2026" },
         date: { tr: "Kas 2026", en: "Nov 2026" },
         caption: { tr: "Halay Yılanı ile Budapeşte finalinde 6 ülke arasında birincilik.", en: "1st place among 6 countries at the Budapest finals with Halay Yılanı." }
       },
       {
-        src: "./gallery/tedu-jam-night.webp",
+        src: "./assets/gallery/tedu-jam-night.webp",
         title: { tr: "TEDU Jam 2025", en: "TEDU Jam 2025" },
         date: { tr: "Şub 2025", en: "Feb 2025" },
         caption: { tr: "TEDU Jam 2025, SaboteLight geliştirme süreci.", en: "TEDU Jam 2025, working on SaboteLight." }
       },
       {
-        src: "./gallery/ayazjam-25.webp",
+        src: "./assets/gallery/ayazjam-25.webp",
         title: { tr: "AYAZJAM 2025", en: "AYAZJAM 2025" },
         date: { tr: "Ara 2025", en: "Dec 2025" },
         caption: { tr: "ACM Gazi tarafından düzenlenen AYAZJAM 2025'ten OSTİMTECH Yazılım Topluluğu hatıra fotoğrafı.", en: "OSTİMTECH Software Club group photo at AYAZJAM 2025, hosted by ACM Gazi." }
       },
       {
-        src: "./gallery/ostimtech-jam-stage.webp",
+        src: "./assets/gallery/ostimtech-jam-stage.webp",
         title: { tr: "OSTİMTECH Jam 2026", en: "OSTİMTECH Jam 2026" },
         date: { tr: "Mar 2026", en: "Mar 2026" },
         caption: { tr: "OSTİMTECH Jam 2026 kapanışında plaket takdimi.", en: "Plaque presentation at the OSTİMTECH Jam 2026 closing ceremony." }
       },
       {
-        src: "./gallery/ggj-2026.webp",
+        src: "./assets/gallery/ggj-2026.webp",
         title: { tr: "Global Game Jam 2026", en: "Global Game Jam 2026" },
         date: { tr: "Şub 2026", en: "Feb 2026" },
         caption: { tr: "ODTÜ Teknokent ATOM, Global Game Jam 2026.", en: "ODTÜ Teknokent ATOM, Global Game Jam 2026." }
       },
       {
-        src: "./gallery/ostimtech-jam-crowd.webp",
+        src: "./assets/gallery/ostimtech-jam-crowd.webp",
         title: { tr: "OSTİMTECH Jam 2025", en: "OSTİMTECH Jam 2025" },
         date: { tr: "May 2025", en: "May 2025" },
         caption: { tr: "OSTİMTECH Jam 2025 katılımcıları ve organizasyon ekibi.", en: "OSTİMTECH Jam 2025 participants and organizing team." }
       },
       {
-        src: "./gallery/tedu-jam-award.webp",
+        src: "./assets/gallery/tedu-jam-award.webp",
         title: { tr: "TEDU Jam 2025", en: "TEDU Jam 2025" },
         date: { tr: "Şub 2025", en: "Feb 2025" },
         caption: { tr: "SaboteLight ile ikincilik ve En Özgün Oyun Mekaniği ödülü.", en: "2nd Place and Most Original Game Mechanic award with SaboteLight." }
       },
       {
-        src: "./gallery/club-booth.webp",
+        src: "./assets/gallery/club-booth.webp",
         title: { tr: "Topluluk Tanıtım Günleri", en: "Student Club Fair" },
         date: { tr: "Eki 2026", en: "Oct 2026" },
         caption: { tr: "OSTİMTECH Yazılım Topluluğu ve NAR Kampüs tanıtım standı.", en: "OSTİMTECH Software Club and NAR Campus booth." }
       },
       {
-        src: "./gallery/flashcards-talk.webp",
+        src: "./assets/gallery/flashcards-talk.webp",
         title: { tr: "HACKGDG 2025", en: "HACKGDG 2025" },
         date: { tr: "May 2025", en: "May 2025" },
         caption: { tr: "HACKGDG 2025 Hackathon proje sunumu.", en: "Project presentation at the HACKGDG 2025 Hackathon." }
       },
       {
-        src: "./gallery/event-logistics.webp",
+        src: "./assets/gallery/event-logistics.webp",
         title: { tr: "Junior Jam 2026", en: "Junior Jam 2026" },
         date: { tr: "Eki 2026", en: "Oct 2026" },
         caption: { tr: "Junior Jam sırasında sıcak yemek ve ekipman taşırken asansörde.", en: "Hauling hot meals and gear in the elevator during Junior Jam." }
@@ -1100,7 +1104,7 @@
           introName: "Göktuğ Saylam",
           introPost: " — Ankara'da Endüstri Mühendisliği öğrencisiyim.",
           noteTitle: "Neler yapıyorum?",
-          noteP1: "Topluluk ve game jam etkinlikleri düzenliyor, küçük ekiplerle oyun ve yazılım projeleri geliştiriyorum. Bir yandan da kendi kutu oyunum ve bağımsız bir podcast üzerinde çalışıyorum.",
+          noteP1: "Üniversite topluluklarıyla etkinlikler ve game jam'ler düzenliyor, küçük ekiplerle oyun ve yazılım projeleri geliştiriyorum.",
           noteP2: "Boş zamanlarımda pixel art, 70'ler prog rock ve masaüstü oyunlarla ilgileniyorum. Önümüzdeki dönem için operasyon, süreç iyileştirme veya proje ve ürün yönetimi alanlarında staj arıyorum.",
           cvBtn: "CV'yi İndir (PDF)",
           eduTitle: "Eğitim",
@@ -1117,10 +1121,10 @@
           indexEyebrow: "ARŞİV",
           indexTitleWord: "Diğer bölümler",
           indexTitlePunct: ".",
-          indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine, kişisel projelerime ve galerime buradan ulaşabilirsin.",
+          indexDesc: "Görev aldığım etkinlik ve topluluk rollerine, yarışma ödüllerine ve galerime buradan ulaşabilirsin.",
           indexRows: [
             { page: "orgs", title: "Topluluk & Organizasyon", meta: "5 etkinlik · 4 topluluk rolü · 3 elçilik" },
-            { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi · 2 kişisel proje" },
+            { page: "projects", title: "Ödüller & Projeler", meta: "3 yarışma derecesi" },
             { page: "gallery", title: "Galeri", meta: "Etkinlikler, projeler & aradaki anlar" }
           ]
         },
@@ -1134,10 +1138,8 @@
         },
         projects: {
           pageTitle: "Ödüller & Projeler",
-          introPre: "Yarışmalarda yer alan ",
-          introEm1: "ödüllü çalışmalar",
-          introMid1: " ve üzerinde çalıştığım ",
-          introEm2: "kişisel projeler",
+          introPre: "Küçük ekiplerle geliştirilen ",
+          introEm1: "ödüllü yarışma ve jam çalışmaları",
           sections: [
             {
               title: "Ödüller & Yarışmalar",
@@ -1174,25 +1176,6 @@
                     { label: "Derece", val: "İkincilik & En Özgün Oyun Mekaniği" }
                   ],
                   link: { label: "Itch.io", url: "https://glassofwhiskey.itch.io/sabotelight" }
-                }
-              ]
-            },
-            {
-              title: "Kişisel Projeler",
-              items: [
-                {
-                  title: "Hooks & Books",
-                  date: "Yakında",
-                  desc: "Büyülü balıkçılık, zar mekanikleri ve rekabetçi bir piyasa ekonomisi üzerine kurulu masaüstü kutu oyunu.",
-                  meta: [{ label: "Rol", val: "Oyun Tasarımcısı" }],
-                  link: { label: "GitHub", url: "https://github.com/GoktugSaylam/hooks-and-books" }
-                },
-                {
-                  title: "İksir ve Kahve",
-                  date: "Yakında",
-                  desc: "Oyun geliştirme, oyun tasarımı ve oyun kültürü üzerine bağımsız bir podcast.",
-                  meta: [{ label: "Rol", val: "Yapımcı & Sunucu" }],
-                  link: { label: "YouTube", url: "https://www.youtube.com/@iksirvekahve" }
                 }
               ]
             }
@@ -1335,7 +1318,7 @@
           introName: "Göktuğ Saylam",
           introPost: " — an Industrial Engineering student based in Ankara.",
           noteTitle: "What I do",
-          noteP1: "I organize student and game jam events, build small team projects, and tinker with a board game and an independent podcast on the side.",
+          noteP1: "I organize student and game jam events, coordinate club operations, and build small team projects in game jams and hackathons.",
           noteP2: "Outside of that: pixel art, ’70s prog rock, and tabletop games. Currently looking for an internship in operations, process improvement, or project and product management.",
           cvBtn: "Download CV (PDF)",
           eduTitle: "Education",
@@ -1352,10 +1335,10 @@
           indexEyebrow: "ARCHIVE",
           indexTitleWord: "Explore further",
           indexTitlePunct: ".",
-          indexDesc: "Browse my community and event organizing work, competition honors, personal projects, and visual gallery.",
+          indexDesc: "Browse my community and event organizing work, competition honors, and visual gallery.",
           indexRows: [
             { page: "orgs", title: "Community & Organizations", meta: "5 events · 4 community roles · 3 ambassadorships" },
-            { page: "projects", title: "Awards & Projects", meta: "3 competition honors · 2 personal projects" },
+            { page: "projects", title: "Awards & Projects", meta: "3 competition honors" },
             { page: "gallery", title: "Gallery", meta: "Events, projects & moments in between" }
           ]
         },
@@ -1371,8 +1354,7 @@
           pageTitle: "Awards & Projects",
           introPre: "Competition ",
           introEm1: "awards & jam honors",
-          introMid1: " alongside my ongoing ",
-          introEm2: "personal projects",
+          introMid1: " built with small teams",
           sections: [
             {
               title: "Awards & Competitions",
@@ -1409,25 +1391,6 @@
                     { label: "Award", val: "2nd Place & Most Original Game Mechanic" }
                   ],
                   link: { label: "Itch.io", url: "https://glassofwhiskey.itch.io/sabotelight" }
-                }
-              ]
-            },
-            {
-              title: "Personal Projects",
-              items: [
-                {
-                  title: "Hooks & Books",
-                  date: "Coming Soon",
-                  desc: "A competitive board game featuring magical fishing, dice rolling, and a ruthless market economy.",
-                  meta: [{ label: "Role", val: "Game Designer" }],
-                  link: { label: "GitHub", url: "https://github.com/GoktugSaylam/hooks-and-books" }
-                },
-                {
-                  title: "İksir ve Kahve",
-                  date: "Coming Soon",
-                  desc: "An independent podcast exploring game development, game design, and gaming culture.",
-                  meta: [{ label: "Role", val: "Producer & Host" }],
-                  link: { label: "YouTube", url: "https://www.youtube.com/@iksirvekahve" }
                 }
               ]
             }
@@ -1586,7 +1549,7 @@
           <div class="wrap-wide footer-row">
             <div class="footer-id">
               <button onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
-                <img src="./logo.png" alt="Göktuğ Saylam" class="footer-logo" />
+                <img src="./assets/brand/logo.png" alt="Göktuğ Saylam" class="footer-logo" />
                 <span class="footer-name">Göktuğ Saylam</span>
               </button>
               <span class="footer-sep">·</span>
@@ -1626,7 +1589,7 @@
                   <p class="note-text">${h.noteP1}</p>
                   <p class="note-text">${h.noteP2}</p>
                   <div class="cv-download-wrap">
-                    <a href="./Goktug_Saylam_CV.pdf?v=2" download="Goktug_Saylam_CV.pdf" class="cv-download-btn">
+                    <a href="./assets/docs/Goktug_Saylam_CV.pdf?v=2" download="Goktug_Saylam_CV.pdf" class="cv-download-btn">
                       <span>${h.cvBtn}</span>
                       <span>↓</span>
                     </a>
@@ -1749,7 +1712,9 @@
     function renderSubpage(c, pageObj) {
       const introBody = pageObj.introEm3
         ? `${pageObj.introPre}<em>${pageObj.introEm1}</em>${pageObj.introMid1}<em>${pageObj.introEm2}</em>${pageObj.introMid2}<em>${pageObj.introEm3}</em>${pageObj.introTail || ""}`
-        : `${pageObj.introPre}<em>${pageObj.introEm1}</em>${pageObj.introMid1}<em>${pageObj.introEm2}</em>`;
+        : pageObj.introEm2
+          ? `${pageObj.introPre}<em>${pageObj.introEm1}</em>${pageObj.introMid1}<em>${pageObj.introEm2}</em>`
+          : `${pageObj.introPre}<em>${pageObj.introEm1}</em>${pageObj.introMid1 || ""}`;
 
       return `
         <div class="page-enter">
