@@ -154,7 +154,7 @@ const CONTENT = {
               link: { label: "Itch.io", url: "https://goktugsaylam.itch.io/halay-yilani" }
             },
             {
-              eyebrow: "HACKGDG'26",
+              eyebrow: "HACKGDG 2026",
               title: "Budget",
               date: "Nisan 2026",
               desc: "3 kişilik ekiple BIST ve Yahoo Finance API'lerini kullanarak geliştirdiğimiz yapay zekâ destekli bütçe ve portföy takip sistemi.",
@@ -245,7 +245,7 @@ const CONTENT = {
             },
             {
               eyebrow: "ACM GAZİ",
-              title: "AYAZJAM'25",
+              title: "AYAZJAM 2025",
               date: "5–7 Aralık 2025",
               desc: "Sponsorluk iletişimi ve takip süreçlerinin yanında satın alma, mekân lojistiği ve etkinlik günü katılımcı akışında görev aldım.",
               meta: [
@@ -287,13 +287,13 @@ const CONTENT = {
             {
               title: "Women Game Jam Türkiye",
               date: "Ağustos 2026 – Günümüz",
-              desc: "Kurumsal sponsorluk iletişimi, İstanbul ekibiyle ortak hazırlık ve Women Game Jam Türkiye 2026 (16–18 Ekim 2026) Ankara ayağında 100 katılımcı için saha operasyonları.",
+              desc: "Ankara ekibinde kurumsal sponsorluk ve etkinlik hazırlık süreçlerinde aktif rol alıyorum; İstanbul ekibiyle eş zamanlı organizasyon yürütüyorum.",
               meta: [{ label: "Rol", val: "Organizasyon Ekip Üyesi" }]
             },
             {
               title: "ACM Gazi — Ayaz Jam Birimi",
               date: "Ağustos 2025 – Eylül 2026",
-              desc: "AYAZJAM'25 (5–7 Aralık 2025): Sponsorluk iletişimi; 200 katılımcı ve 32 oyun için satın alma, mekân lojistiği ve katılımcı akışı koordinasyonu.",
+              desc: "AYAZJAM organizasyon biriminde sponsorluk, tedarik ve etkinlik lojistiği süreçlerinde görev aldım.",
               meta: [{ label: "Rol", val: "Organizasyon Ekip Üyesi" }]
             }
           ]
@@ -392,7 +392,7 @@ const CONTENT = {
               link: { label: "Itch.io", url: "https://goktugsaylam.itch.io/halay-yilani" }
             },
             {
-              eyebrow: "HACKGDG’26",
+              eyebrow: "HACKGDG 2026",
               title: "Budget",
               date: "April 2026",
               desc: "An AI-integrated budget and portfolio tracker built with a 3-person team using the BIST and Yahoo Finance APIs.",
@@ -483,7 +483,7 @@ const CONTENT = {
             },
             {
               eyebrow: "ACM GAZI",
-              title: "AYAZJAM’25",
+              title: "AYAZJAM 2025",
               date: "December 5–7, 2025",
               desc: "Managed sponsorship outreach alongside procurement, venue logistics, and attendee UX flow.",
               meta: [
@@ -525,13 +525,13 @@ const CONTENT = {
             {
               title: "Women Game Jam Türkiye",
               date: "August 2026 – Present",
-              desc: "Supported corporate sponsorship outreach, multi-city preparation with the Istanbul team, and on-site operations for 100 participants in Ankara during Women Game Jam Türkiye 2026 (October 16–18, 2026).",
+              desc: "Active member of the Ankara organizing team, supporting corporate sponsorships and joint event preparation with the Istanbul hub.",
               meta: [{ label: "Role", val: "Organization Team Member" }]
             },
             {
               title: "ACM Gazi — Ayaz Jam Unit",
               date: "August 2025 – September 2026",
-              desc: "AYAZJAM’25 (December 5–7, 2025): Managed sponsorship outreach; coordinated procurement, venue logistics, and attendee UX flow for 200 participants and 32 game entries.",
+              desc: "Served on the AYAZJAM organizing unit covering sponsorship outreach, procurement, and venue logistics.",
               meta: [{ label: "Role", val: "Organization Team Member" }]
             }
           ]
@@ -611,7 +611,7 @@ function renderFooter(c) {
       <div class="wrap-wide footer-row">
         <div class="footer-id">
           <button type="button" onclick="navigate('home')" class="footer-brand" aria-label="${c.nav.home}">
-            <img src="/assets/brand/logo.png" alt="Göktuğ Saylam" width="60" height="60" class="footer-logo" />
+            <img src="/assets/brand/logo.svg" alt="Göktuğ Saylam" width="15" height="15" class="footer-logo" />
             <span class="footer-name">Göktuğ Saylam</span>
           </button>
           <span class="footer-sep" aria-hidden="true">·</span>
@@ -985,6 +985,50 @@ function stepLightbox(delta) {
   lightboxIndex = (lightboxIndex + delta + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
   updateLightboxContent();
 }
+
+// Touch swipe support for mobile gallery lightbox
+(function initLightboxSwipe() {
+  const stage = document.querySelector(".lightbox-stage");
+  if (!stage) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  stage.addEventListener("touchstart", (e) => {
+    if (lightboxIndex < 0 || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (!tracking || lightboxIndex < 0 || e.changedTouches.length !== 1) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      stepLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+// Lazy-load d20.js only when user clicks d20 in the footer (0 KB on initial load)
+(function initLazyD20() {
+  let loading = false;
+  function lazyOpenD20() {
+    if (loading) return;
+    loading = true;
+    const s = document.createElement("script");
+    s.src = "/scripts/d20.js";
+    s.onload = () => {
+      loading = false;
+      if (typeof window.openD20Modal === "function" && window.openD20Modal !== lazyOpenD20) {
+        window.openD20Modal();
+      }
+    };
+    s.onerror = () => { loading = false; };
+    document.body.appendChild(s);
+  }
+  window.openD20Modal = lazyOpenD20;
+})();
 
 function closeMenu() {
   const header = document.getElementById("site-header");

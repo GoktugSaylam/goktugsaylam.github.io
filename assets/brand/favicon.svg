@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 32 32" fill="none">
   <style>
-    path { fill: #111215; }
+    .m { fill: #111215; }
     @media (prefers-color-scheme: dark) {
-      path { fill: #FFFFFF; }
+      .m { fill: #FFFFFF; }
     }
   </style>
-  <path d="M24 19C24 13.4772 28.4772 9 34 9H39V19H24V19Z"/>
-  <path d="M24 29H39V39H34C28.4772 39 24 34.5228 24 29V29Z"/>
-  <path d="M9 9H14C19.5228 9 24 13.4772 24 19V19H9V9Z"/>
-  <path d="M24 39H9V29H14C19.5228 29 24 33.4772 24 39V39Z"/>
-  <path d="M24 19H34V29H24V19Z"/>
-  <path d="M14 19H24V24H14V19Z"/>
+  <path class="m" d="M9 9H14C19.5228 9 24 13.4772 24 19C24 13.4772 28.4772 9 34 9H39V19H34V29H39V39H34C28.4772 39 24 34.5228 24 29V24H14V19H9V9Z"/>
+  <path class="m" d="M24 39H9V29H14C19.5228 29 24 33.4772 24 39Z"/>
 </svg>
