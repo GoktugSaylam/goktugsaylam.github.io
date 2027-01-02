@@ -1227,6 +1227,34 @@ document.addEventListener("visibilitychange", () => {
   window.openMusicTray = lazyOpenMusic;
 })();
 
+// On mobile/touch screens, tapping outside an open d20 or music tray dismisses it
+(function initMobileTrayOutsideDismiss() {
+  const mq = window.matchMedia && window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)");
+  let tapStart = null;
+  document.addEventListener("pointerdown", (e) => {
+    if (!mq || !mq.matches) return;
+    if (e.target.closest("#d20-modal, #music-tray, #footer-lucky-btn, #footer-music-btn")) {
+      tapStart = null;
+      return;
+    }
+    const d20El = document.getElementById("d20-modal");
+    const musicEl = document.getElementById("music-tray");
+    const anyOpen = (d20El && d20El.classList.contains("open")) || (musicEl && musicEl.classList.contains("open"));
+    tapStart = anyOpen ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+  }, { passive: true });
+
+  document.addEventListener("pointerup", (e) => {
+    if (!tapStart || e.pointerId !== tapStart.id) return;
+    const moved = Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y);
+    tapStart = null;
+    if (moved > 10) return;
+    if (typeof window.closeD20Modal === "function") window.closeD20Modal(true);
+    if (typeof window.closeMusicTray === "function") window.closeMusicTray(true);
+  }, { passive: true });
+
+  document.addEventListener("pointercancel", () => { tapStart = null; }, { passive: true });
+})();
+
 function closeMenu() {
   const header = document.getElementById("site-header");
   const toggle = document.getElementById("menu-toggle");
