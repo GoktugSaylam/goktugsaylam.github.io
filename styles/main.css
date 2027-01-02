@@ -1017,6 +1017,13 @@ body.d20-nat1 #page-root {
   text-align: center;
   cursor: grab;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.tray-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
 }
 .d20-tray.is-dragging .d20-panel {
   cursor: grabbing;
@@ -1132,6 +1139,8 @@ body.d20-nat1 #page-root {
   text-align: center;
   cursor: grab;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .music-panel .d20-close {
   top: 8px;
@@ -1162,6 +1171,10 @@ body.d20-nat1 #page-root {
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 .music-fallback-svg {
   width: 96px;

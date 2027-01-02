@@ -394,9 +394,11 @@
       return [clamp(left, margin, maxX), clamp(top, marginTop, maxY)];
     }
 
+    panel.addEventListener("dragstart", (e) => e.preventDefault());
     panel.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
       if (e.target.closest("#d20-close-btn")) return;
+      if (e.pointerType === "mouse") e.preventDefault();
       const rect = modalEl.getBoundingClientRect();
       dragState = {
         pointerId: e.pointerId,
@@ -415,6 +417,9 @@
       if (!dragState.moved && Math.hypot(dx, dy) > 5) {
         dragState.moved = true;
         modalEl.classList.add("is-placed", "is-dragging");
+        document.body.classList.add("tray-dragging");
+        try { window.getSelection().removeAllRanges(); } catch {}
+        try { panel.setPointerCapture(e.pointerId); } catch {}
       }
       if (dragState.moved) {
         const [x, y] = clampTrayPosition(dragState.origLeft + dx, dragState.origTop + dy);
@@ -428,6 +433,8 @@
       if (dragState.moved) {
         suppressClickUntil = performance.now() + 180;
         modalEl.classList.remove("is-dragging");
+        document.body.classList.remove("tray-dragging");
+        try { panel.releasePointerCapture(e.pointerId); } catch {}
       }
       dragState = null;
     }

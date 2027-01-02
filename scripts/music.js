@@ -62,13 +62,13 @@
       if (onlyCoverChanged) {
         const wrap = body.querySelector(".music-cover-wrap");
         if (wrap) {
-          wrap.innerHTML = `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" referrerpolicy="no-referrer" />`;
+          wrap.innerHTML = `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" draggable="false" referrerpolicy="no-referrer" />`;
           const img = wrap.querySelector(".music-cover-img");
           if (img) img.addEventListener("error", () => { wrap.innerHTML = FALLBACK_ART_SVG; });
         }
       } else {
         body.innerHTML = `
-          <div class="music-cover-wrap">${safeCover ? `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" referrerpolicy="no-referrer" />` : FALLBACK_ART_SVG}</div>
+          <div class="music-cover-wrap">${safeCover ? `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" draggable="false" referrerpolicy="no-referrer" />` : FALLBACK_ART_SVG}</div>
           <div class="music-caption font-mono">
             <div class="music-track-row" title="${safeTrack} — ${safeArtist}">
               <span class="music-track">${safeTrack}</span>
@@ -196,9 +196,11 @@
     }
 
     let dragState = null;
+    panel.addEventListener("dragstart", (e) => e.preventDefault());
     panel.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
       if (e.target.closest("#music-close-btn")) return;
+      if (e.pointerType === "mouse") e.preventDefault();
       const rect = trayEl.getBoundingClientRect();
       dragState = {
         pointerId: e.pointerId,
@@ -216,6 +218,9 @@
       if (!dragState.moved && Math.hypot(dx, dy) > 5) {
         dragState.moved = true;
         trayEl.classList.add("is-placed", "is-dragging");
+        document.body.classList.add("tray-dragging");
+        try { window.getSelection().removeAllRanges(); } catch {}
+        try { panel.setPointerCapture(e.pointerId); } catch {}
       }
       if (dragState.moved) {
         const [x, y] = clampPos(dragState.origLeft + dx, dragState.origTop + dy);
@@ -225,7 +230,11 @@
     });
     function endDrag(e) {
       if (!dragState || e.pointerId !== dragState.pointerId) return;
-      if (dragState.moved) trayEl.classList.remove("is-dragging");
+      if (dragState.moved) {
+        trayEl.classList.remove("is-dragging");
+        document.body.classList.remove("tray-dragging");
+        try { panel.releasePointerCapture(e.pointerId); } catch {}
+      }
       dragState = null;
     }
     window.addEventListener("pointerup", endDrag);
