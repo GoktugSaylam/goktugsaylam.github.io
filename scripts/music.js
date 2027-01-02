@@ -50,63 +50,74 @@
       return;
     }
 
-    const renderKey = `${np.track}|${np.artist}|${np.cover || ""}`;
+    const textKey = `${np.track}|${np.artist}`;
+    const renderKey = `${textKey}|${np.cover || ""}`;
     if (renderKey !== lastRenderedKey) {
+      const onlyCoverChanged = lastRenderedKey.startsWith(textKey + "|") && np.cover;
       lastRenderedKey = renderKey;
       const safeTrack = escHtml(np.track);
       const safeArtist = escHtml(np.artist);
       const safeCover = np.cover ? escHtml(np.cover) : "";
 
-      body.innerHTML = `
-        <div class="music-cover-wrap">${safeCover ? `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" referrerpolicy="no-referrer" />` : FALLBACK_ART_SVG}</div>
-        <div class="music-caption font-mono">
-          <div class="music-track-row" title="${safeTrack} — ${safeArtist}">
-            <span class="music-track">${safeTrack}</span>
+      if (onlyCoverChanged) {
+        const wrap = body.querySelector(".music-cover-wrap");
+        if (wrap) {
+          wrap.innerHTML = `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" referrerpolicy="no-referrer" />`;
+          const img = wrap.querySelector(".music-cover-img");
+          if (img) img.addEventListener("error", () => { wrap.innerHTML = FALLBACK_ART_SVG; });
+        }
+      } else {
+        body.innerHTML = `
+          <div class="music-cover-wrap">${safeCover ? `<img src="${safeCover}" alt="${safeTrack}" width="140" height="140" class="music-cover-img" referrerpolicy="no-referrer" />` : FALLBACK_ART_SVG}</div>
+          <div class="music-caption font-mono">
+            <div class="music-track-row" title="${safeTrack} — ${safeArtist}">
+              <span class="music-track">${safeTrack}</span>
+            </div>
+            <div class="music-artist-row" title="${safeArtist}">
+              <span class="music-artist">${safeArtist}</span>
+            </div>
           </div>
-          <div class="music-artist-row" title="${safeArtist}">
-            <span class="music-artist">${safeArtist}</span>
-          </div>
-        </div>
-      `;
-
-      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      function applyMarquee(rowSel, textClass, rawText) {
-        if (reducedMotion) return;
-        const row = body.querySelector(rowSel);
-        if (!row || row.classList.contains("is-marquee")) return;
-        const span = row.querySelector("." + textClass);
-        if (!span) return;
-        if (span.scrollWidth <= row.clientWidth + 1) return;
-        const distance = span.scrollWidth + 28;
-        const dur = Math.max(6, +(distance / 28).toFixed(2));
-        const safe = escHtml(rawText);
-        row.classList.add("is-marquee");
-        row.style.setProperty("--marquee-dur", `${dur}s`);
-        row.innerHTML = `
-          <span class="music-marquee-track">
-            <span class="${textClass} music-marquee-item">${safe}</span>
-            <span class="${textClass} music-marquee-item" aria-hidden="true">${safe}</span>
-          </span>
         `;
-      }
 
-      const runMarquee = () => {
-        applyMarquee(".music-track-row", "music-track", np.track);
-        applyMarquee(".music-artist-row", "music-artist", np.artist);
-      };
-      requestAnimationFrame(runMarquee);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          if (isOpen && body.isConnected) runMarquee();
-        });
-      }
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function applyMarquee(rowSel, textClass, rawText) {
+          if (reducedMotion) return;
+          const row = body.querySelector(rowSel);
+          if (!row || row.classList.contains("is-marquee")) return;
+          const span = row.querySelector("." + textClass);
+          if (!span) return;
+          if (span.scrollWidth <= row.clientWidth + 1) return;
+          const distance = span.scrollWidth + 28;
+          const dur = Math.max(6, +(distance / 28).toFixed(2));
+          const safe = escHtml(rawText);
+          row.classList.add("is-marquee");
+          row.style.setProperty("--marquee-dur", `${dur}s`);
+          row.innerHTML = `
+            <span class="music-marquee-track">
+              <span class="${textClass} music-marquee-item">${safe}</span>
+              <span class="${textClass} music-marquee-item" aria-hidden="true">${safe}</span>
+            </span>
+          `;
+        }
 
-      const img = body.querySelector(".music-cover-img");
-      if (img) {
-        img.addEventListener("error", () => {
-          const wrap = body.querySelector(".music-cover-wrap");
-          if (wrap) wrap.innerHTML = FALLBACK_ART_SVG;
-        });
+        const runMarquee = () => {
+          applyMarquee(".music-track-row", "music-track", np.track);
+          applyMarquee(".music-artist-row", "music-artist", np.artist);
+        };
+        requestAnimationFrame(runMarquee);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (isOpen && body.isConnected) runMarquee();
+          });
+        }
+
+        const img = body.querySelector(".music-cover-img");
+        if (img) {
+          img.addEventListener("error", () => {
+            const wrap = body.querySelector(".music-cover-wrap");
+            if (wrap) wrap.innerHTML = FALLBACK_ART_SVG;
+          });
+        }
       }
     }
 
@@ -116,10 +127,66 @@
     statusRow.innerHTML = `<span class="music-status-indicator${np.playing ? " live" : ""}" aria-hidden="true"></span><span>${label}</span>`;
   }
 
+  const coverCache = new Map();
+
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0400-\u04ff]+/g, " ").trim();
+  }
+
+  function artistMatches(a, b) {
+    const na = norm(a);
+    const nb = norm(b);
+    if (!na || !nb) return false;
+    return na === nb || na.includes(nb) || nb.includes(na);
+  }
+
+  function resolveCover(np) {
+    if (!np || !np.track) return Promise.resolve(null);
+    if (np.cover) return Promise.resolve(np.cover);
+    const key = `${norm(np.artist)}|${norm(np.album)}|${norm(np.track)}`;
+    if (coverCache.has(key)) return Promise.resolve(coverCache.get(key));
+
+    const q1 = np.album ? `${np.artist} ${np.album}` : `${np.artist} ${np.track}`;
+    const entity = np.album ? "album" : "song";
+    const pick = (data) => {
+      const results = (data && data.results) || [];
+      const m = results.find((r) => r.artworkUrl100 && artistMatches(r.artistName, np.artist))
+        || results.find((r) => r.artworkUrl100);
+      return m && m.artworkUrl100 ? m.artworkUrl100.replace(/\d+x\d+bb/, "300x300bb") : null;
+    };
+
+    return fetch(`https://itunes.apple.com/search?media=music&entity=${entity}&limit=5&term=${encodeURIComponent(q1)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d1) => {
+        const c1 = pick(d1);
+        if (c1 || !np.album) return c1;
+        return fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=5&term=${encodeURIComponent(`${np.artist} ${np.track}`)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then(pick);
+      })
+      .then((url) => {
+        coverCache.set(key, url || null);
+        if (url && window.__musicData && window.__musicData.track === np.track && window.__musicData.artist === np.artist) {
+          window.__musicData.cover = url;
+          try { sessionStorage.setItem("gs_music_cache", JSON.stringify(window.__musicData)); } catch {}
+        }
+        return url || null;
+      })
+      .catch(() => null);
+  }
+
   function fetchAndRender(force) {
     if (typeof window.refreshMusicData === "function") {
       window.refreshMusicData(force).then((data) => {
-        if (isOpen && data) renderPanelContent(data);
+        if (!isOpen || !data) return;
+        renderPanelContent(data);
+        if (!data.cover) {
+          resolveCover(data).then((url) => {
+            if (isOpen && url && window.__musicData && window.__musicData.track === data.track) {
+              renderPanelContent({ ...data, cover: url });
+            }
+          });
+        }
       });
     }
   }
@@ -239,6 +306,13 @@
     renderPanelContent(window.__musicData);
     trayEl.classList.add("open");
     trayEl.setAttribute("aria-hidden", "false");
+    if (window.__musicData && !window.__musicData.cover) {
+      resolveCover(window.__musicData).then((url) => {
+        if (isOpen && url && window.__musicData) {
+          renderPanelContent({ ...window.__musicData, cover: url });
+        }
+      });
+    }
     fetchAndRender(false);
     startPolling();
   }
