@@ -11,14 +11,15 @@ Personal website for Göktuğ Saylam — static, zero build dependencies, hosted
 ```text
 .
 ├── assets/
-│   ├── brand/        # Logo and light/dark adaptive SVG favicons
+│   ├── brand/        # Logo, Open Graph preview card, and adaptive SVG favicons
 │   ├── docs/         # Downloadable CV (PDF)
 │   └── gallery/      # Optimized WebP gallery frames
 ├── styles/
 │   └── main.css      # Monochrome editorial stylesheet
 ├── scripts/
 │   ├── app.js        # Content, EN/TR switch, clean URL router, lightbox
-│   └── d20.js        # Draggable 3D d20 easter egg & Nat 20 / Nat 1 states
+│   ├── d20.js        # Draggable 3D d20 easter egg & Nat 20 / Nat 1 states
+│   └── music.js      # Draggable live now-playing / last-played tray
 ├── community/
 │   └── index.html    # /community entry
 ├── projects/

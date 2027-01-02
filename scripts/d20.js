@@ -272,7 +272,7 @@
     if (btn) {
       btn.classList.toggle("is-nat20", activeEffect === "nat20");
       btn.classList.toggle("is-nat1", activeEffect === "nat1");
-      if (activeEffect === "nat20") btn.textContent = "Nat 20 ✦";
+      if (activeEffect === "nat20") btn.textContent = "Nat 20";
       else if (activeEffect === "nat1") btn.textContent = "Nat 1";
       else btn.textContent = "d20";
     }
@@ -569,6 +569,9 @@
       closeD20Modal();
       return;
     }
+    if (typeof window.closeMusicTray === "function") {
+      window.closeMusicTray(true);
+    }
     lastTriggerEl = document.activeElement;
     isOpen = true;
     const isTr = getLang() === "tr";
@@ -595,7 +598,7 @@
     }
   }
 
-  function closeD20Modal() {
+  function closeD20Modal(silent) {
     if (!isOpen || !modalEl) return;
     isOpen = false;
     rollAnim = null;
@@ -607,10 +610,10 @@
     }
     modalEl.classList.remove("open");
     modalEl.setAttribute("aria-hidden", "true");
-    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+    if (silent !== true && lastTriggerEl && typeof lastTriggerEl.focus === "function") {
       lastTriggerEl.focus({ preventScroll: true });
-      lastTriggerEl = null;
     }
+    lastTriggerEl = null;
   }
 
   window.openD20Modal = openD20Modal;

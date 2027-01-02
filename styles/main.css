@@ -920,6 +920,18 @@ ul { list-style: none; padding: 0; }
 .footer-lucky-btn.is-nat1 {
   color: #d4807a;
 }
+.footer-music-btn.is-idle {
+  color: #d4807a;
+}
+.footer-music-btn.is-idle:hover {
+  color: #e59a95;
+}
+.footer-music-btn.is-live {
+  color: #72c98e;
+}
+.footer-music-btn.is-live:hover {
+  color: #93dba9;
+}
 
 /* NAT 20 (GOLD EDITION) & NAT 1 (CRITICAL MISS) EASTER EGG STATES */
 body.d20-nat20 {
@@ -1076,6 +1088,183 @@ body.d20-nat1 #page-root {
     transform: translate(50%, 8px);
   }
   .d20-tray.open:not(.is-placed) {
+    transform: translate(50%, 0);
+  }
+}
+
+/* MUSIC EASTER EGG TRAY (EXACT TWIN OF D20 TRAY) */
+.music-tray {
+  position: fixed;
+  right: 16px;
+  bottom: 64px;
+  z-index: 109;
+  width: 184px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+.music-tray.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.music-tray.is-placed {
+  right: auto;
+  bottom: auto;
+}
+.music-tray.is-dragging {
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.music-panel {
+  position: relative;
+  width: 100%;
+  background-color: #16181c;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  border-radius: 10px;
+  padding: 44px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: grab;
+  touch-action: none;
+}
+.music-panel .d20-close {
+  top: 8px;
+  right: 12px;
+}
+.music-tray.is-dragging .music-panel {
+  cursor: grabbing;
+}
+.music-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.music-cover-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #0e1013;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.music-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.music-fallback-svg {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+.music-caption {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.music-track-row,
+.music-artist-row {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  display: block;
+}
+.music-track-row.is-marquee,
+.music-artist-row.is-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+}
+.music-marquee-track {
+  display: inline-flex;
+  width: max-content;
+  will-change: transform;
+  animation: musicMarquee var(--marquee-dur, 10s) linear 1s infinite;
+}
+.music-marquee-track:hover {
+  animation-play-state: paused;
+}
+.music-marquee-item {
+  padding-right: 28px;
+  white-space: nowrap;
+}
+@keyframes musicMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes musicPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.28; }
+}
+.music-track {
+  display: block;
+  max-width: 100%;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.music-artist {
+  display: block;
+  max-width: 100%;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.44);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.music-track-row.is-marquee .music-track,
+.music-artist-row.is-marquee .music-artist {
+  display: inline-block;
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+}
+.music-status-row {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.56);
+}
+.music-status-indicator {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 999px;
+  background-color: #d46a66;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+.music-status-indicator.live {
+  background-color: #5ec27e;
+  animation: musicPulse 2.2s ease-in-out infinite;
+}
+@media (max-width: 520px) {
+  .music-tray:not(.is-placed) {
+    right: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translate(50%, 8px);
+  }
+  .music-tray.open:not(.is-placed) {
     transform: translate(50%, 0);
   }
 }

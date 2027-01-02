@@ -91,6 +91,7 @@ const CONTENT = {
     nav: { home: "Ana Sayfa", orgs: "Topluluk", projects: "Projeler", gallery: "Galeri", socials: "Sosyal", langSwitch: "EN" },
     allLinks: "Tüm bağlantılar",
     luckyLabel: "d20",
+    musicLabel: "müzik",
     copyEmailLabel: "E-posta adresini kopyala",
     copiedPrefix: "Kopyalandı:",
     home: {
@@ -329,6 +330,7 @@ const CONTENT = {
     nav: { home: "Home", orgs: "Community", projects: "Projects", gallery: "Gallery", socials: "Socials", langSwitch: "TR" },
     allLinks: "All links",
     luckyLabel: "d20",
+    musicLabel: "music",
     copyEmailLabel: "Copy email address",
     copiedPrefix: "Copied:",
     home: {
@@ -627,6 +629,8 @@ function renderFooter(c) {
           <span class="font-mono">© ${new Date().getFullYear()}</span>
           <span class="footer-sep" aria-hidden="true">·</span>
           <button type="button" id="footer-lucky-btn" onclick="openD20Modal()" class="footer-lucky-btn font-mono" aria-label="Roll d20">${c.luckyLabel}</button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button type="button" id="footer-music-btn" onclick="openMusicTray()" class="footer-lucky-btn footer-music-btn font-mono${window.__musicStatus === "live" ? " is-live" : window.__musicStatus === "idle" ? " is-idle" : ""}" aria-label="Now playing">${c.musicLabel}</button>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="${SOCIALS_URL}" target="_blank" rel="noopener noreferrer" class="footer-all-links">${c.allLinks} <span aria-hidden="true">↗</span></a>
         </div>
@@ -1014,6 +1018,7 @@ function stepLightbox(delta) {
 (function initLazyD20() {
   let loading = false;
   function lazyOpenD20() {
+    if (typeof window.closeMusicTray === "function") window.closeMusicTray(true);
     if (loading) return;
     loading = true;
     const s = document.createElement("script");
@@ -1028,6 +1033,59 @@ function stepLightbox(delta) {
     document.body.appendChild(s);
   }
   window.openD20Modal = lazyOpenD20;
+})();
+
+// Lightweight live music status check (updates footer dot + warms cache for music tray)
+const MUSIC_API = "https://music-now.saylamgoktug.workers.dev";
+window.MUSIC_API = MUSIC_API;
+window.__musicStatus = null; // null | "live" | "idle"
+window.__musicData = null;
+window.__musicFetchedAt = 0;
+
+function applyFooterMusicStatus() {
+  const btn = document.getElementById("footer-music-btn");
+  if (!btn) return;
+  btn.classList.toggle("is-live", window.__musicStatus === "live");
+  btn.classList.toggle("is-idle", window.__musicStatus === "idle");
+}
+
+window.refreshMusicData = function refreshMusicData(force) {
+  const now = Date.now();
+  if (!force && window.__musicData && now - window.__musicFetchedAt < 25000) {
+    return Promise.resolve(window.__musicData);
+  }
+  return fetch(MUSIC_API, { method: "GET" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !data.track) return window.__musicData;
+      window.__musicData = data;
+      window.__musicFetchedAt = Date.now();
+      window.__musicStatus = data.playing ? "live" : "idle";
+      applyFooterMusicStatus();
+      return data;
+    })
+    .catch(() => window.__musicData);
+};
+
+// Lazy-load music.js only when user clicks music in the footer (0 KB on initial load)
+(function initLazyMusic() {
+  let loading = false;
+  function lazyOpenMusic() {
+    if (typeof window.closeD20Modal === "function") window.closeD20Modal(true);
+    if (loading) return;
+    loading = true;
+    const s = document.createElement("script");
+    s.src = "/scripts/music.js";
+    s.onload = () => {
+      loading = false;
+      if (typeof window.openMusicTray === "function" && window.openMusicTray !== lazyOpenMusic) {
+        window.openMusicTray();
+      }
+    };
+    s.onerror = () => { loading = false; };
+    document.body.appendChild(s);
+  }
+  window.openMusicTray = lazyOpenMusic;
 })();
 
 function closeMenu() {
@@ -1135,6 +1193,7 @@ function render() {
   else root.innerHTML = renderSubpage(c, c.projects);
 
   if (typeof window.syncD20EffectUI === "function") window.syncD20EffectUI();
+  if (typeof window.syncMusicUI === "function") window.syncMusicUI();
 }
 
 window.addEventListener("keydown", (e) => {
@@ -1153,3 +1212,4 @@ window.addEventListener("popstate", () => {
 });
 
 render();
+window.refreshMusicData(true);
