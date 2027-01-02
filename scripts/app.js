@@ -1041,6 +1041,7 @@ const LB_API = `https://api.listenbrainz.org/1/user/${LB_USER}`;
 window.__musicStatus = null; // null | "live" | "idle"
 window.__musicData = null;
 window.__musicFetchedAt = 0;
+const __coverCache = new Map();
 
 try {
   const cachedRaw = sessionStorage.getItem("gs_music_cache");
@@ -1049,6 +1050,11 @@ try {
     if (cached && cached.track && Date.now() - (cached.ts || 0) < 120000) {
       window.__musicData = cached;
       window.__musicStatus = cached.playing ? "live" : "idle";
+      if (cached.cover) {
+        const pre = new Image();
+        pre.referrerPolicy = "no-referrer";
+        pre.src = cached.cover;
+      }
     }
   }
 } catch {}
@@ -1066,9 +1072,71 @@ function lbFetchJson(url) {
     .catch(() => null);
 }
 
+function cleanMusicQuery(s) {
+  return (s || "")
+    .replace(/\s*[\(\[][^\)\]]*(mix|remaster|deluxe|edition|version|live|mono|stereo|bonus|feat\.?)[^\)\]]*[\)\]]/gi, "")
+    .trim();
+}
+
+function normMusicStr(s) {
+  return (s || "").toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0400-\u04ff]+/g, " ").trim();
+}
+
+function musicArtistMatches(a, b) {
+  const na = normMusicStr(a);
+  const nb = normMusicStr(b);
+  if (!na || !nb) return false;
+  return na === nb || na.includes(nb) || nb.includes(na);
+}
+
+window.resolveMusicCover = function resolveMusicCover(np) {
+  if (!np || !np.track) return Promise.resolve(null);
+  if (np.cover) return Promise.resolve(np.cover);
+  const key = `${normMusicStr(np.artist)}|${normMusicStr(np.album)}|${normMusicStr(np.track)}`;
+  if (__coverCache.has(key)) return Promise.resolve(__coverCache.get(key));
+
+  const cleanArtist = cleanMusicQuery(np.artist) || np.artist;
+  const cleanTrack = cleanMusicQuery(np.track) || np.track;
+  const cleanAlbum = cleanMusicQuery(np.album);
+
+  const pick = (data) => {
+    const results = (data && data.results) || [];
+    const m = results.find((r) => r.artworkUrl100 && musicArtistMatches(r.artistName, np.artist))
+      || results.find((r) => r.artworkUrl100);
+    return m && m.artworkUrl100 ? m.artworkUrl100.replace(/\d+x\d+bb/, "300x300bb") : null;
+  };
+
+  const queries = [
+    lbFetchJson(`https://itunes.apple.com/search?media=music&entity=song&limit=5&term=${encodeURIComponent(`${cleanArtist} ${cleanTrack}`)}`)
+  ];
+  if (cleanAlbum) {
+    queries.push(
+      lbFetchJson(`https://itunes.apple.com/search?media=music&entity=album&limit=5&term=${encodeURIComponent(`${cleanArtist} ${cleanAlbum}`)}`)
+    );
+  }
+
+  return Promise.all(queries)
+    .then(([songRes, albumRes]) => pick(albumRes) || pick(songRes) || null)
+    .then((url) => {
+      __coverCache.set(key, url);
+      if (url) {
+        const pre = new Image();
+        pre.referrerPolicy = "no-referrer";
+        pre.src = url;
+        if (window.__musicData && window.__musicData.track === np.track && window.__musicData.artist === np.artist) {
+          window.__musicData.cover = url;
+          try { sessionStorage.setItem("gs_music_cache", JSON.stringify(window.__musicData)); } catch {}
+          if (typeof window.syncMusicUI === "function") window.syncMusicUI();
+        }
+      }
+      return url;
+    })
+    .catch(() => null);
+};
+
 window.refreshMusicData = function refreshMusicData(force) {
   const now = Date.now();
-  if (!force && window.__musicData && now - window.__musicFetchedAt < 20000) {
+  if (!force && window.__musicData && now - window.__musicFetchedAt < 8000) {
     return Promise.resolve(window.__musicData);
   }
   return lbFetchJson(`${LB_API}/playing-now`)
@@ -1092,11 +1160,14 @@ window.refreshMusicData = function refreshMusicData(force) {
       const artist = (meta.artist_name || "").trim();
       const album = (meta.release_name || "").trim();
       const mbid = meta.mbid_mapping || null;
+      const coverKey = `${normMusicStr(artist)}|${normMusicStr(album)}|${normMusicStr(track)}`;
       let cover = null;
       if (mbid && mbid.caa_release_mbid && mbid.caa_id) {
         cover = `https://coverartarchive.org/release/${mbid.caa_release_mbid}/${mbid.caa_id}-250.jpg`;
       } else if (mbid && mbid.caa_release_mbid) {
         cover = `https://coverartarchive.org/release/${mbid.caa_release_mbid}/front-250`;
+      } else if (__coverCache.has(coverKey)) {
+        cover = __coverCache.get(coverKey);
       } else if (window.__musicData && window.__musicData.track === track && window.__musicData.artist === artist && window.__musicData.cover) {
         cover = window.__musicData.cover;
       }
@@ -1115,10 +1186,25 @@ window.refreshMusicData = function refreshMusicData(force) {
       window.__musicStatus = data.playing ? "live" : "idle";
       applyFooterMusicStatus();
       try { sessionStorage.setItem("gs_music_cache", JSON.stringify(data)); } catch {}
+      if (cover) {
+        const pre = new Image();
+        pre.referrerPolicy = "no-referrer";
+        pre.src = cover;
+      } else {
+        window.resolveMusicCover(data);
+      }
       return data;
     })
     .catch(() => window.__musicData);
 };
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - window.__musicFetchedAt > 10000) {
+    window.refreshMusicData(true).then(() => {
+      if (typeof window.syncMusicUI === "function") window.syncMusicUI();
+    });
+  }
+});
 
 // Lazy-load music.js only when user clicks music in the footer (0 KB on initial load)
 (function initLazyMusic() {

@@ -127,61 +127,13 @@
     statusRow.innerHTML = `<span class="music-status-indicator${np.playing ? " live" : ""}" aria-hidden="true"></span><span>${label}</span>`;
   }
 
-  const coverCache = new Map();
-
-  function norm(s) {
-    return (s || "").toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0400-\u04ff]+/g, " ").trim();
-  }
-
-  function artistMatches(a, b) {
-    const na = norm(a);
-    const nb = norm(b);
-    if (!na || !nb) return false;
-    return na === nb || na.includes(nb) || nb.includes(na);
-  }
-
-  function resolveCover(np) {
-    if (!np || !np.track) return Promise.resolve(null);
-    if (np.cover) return Promise.resolve(np.cover);
-    const key = `${norm(np.artist)}|${norm(np.album)}|${norm(np.track)}`;
-    if (coverCache.has(key)) return Promise.resolve(coverCache.get(key));
-
-    const q1 = np.album ? `${np.artist} ${np.album}` : `${np.artist} ${np.track}`;
-    const entity = np.album ? "album" : "song";
-    const pick = (data) => {
-      const results = (data && data.results) || [];
-      const m = results.find((r) => r.artworkUrl100 && artistMatches(r.artistName, np.artist))
-        || results.find((r) => r.artworkUrl100);
-      return m && m.artworkUrl100 ? m.artworkUrl100.replace(/\d+x\d+bb/, "300x300bb") : null;
-    };
-
-    return fetch(`https://itunes.apple.com/search?media=music&entity=${entity}&limit=5&term=${encodeURIComponent(q1)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d1) => {
-        const c1 = pick(d1);
-        if (c1 || !np.album) return c1;
-        return fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=5&term=${encodeURIComponent(`${np.artist} ${np.track}`)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then(pick);
-      })
-      .then((url) => {
-        coverCache.set(key, url || null);
-        if (url && window.__musicData && window.__musicData.track === np.track && window.__musicData.artist === np.artist) {
-          window.__musicData.cover = url;
-          try { sessionStorage.setItem("gs_music_cache", JSON.stringify(window.__musicData)); } catch {}
-        }
-        return url || null;
-      })
-      .catch(() => null);
-  }
-
   function fetchAndRender(force) {
     if (typeof window.refreshMusicData === "function") {
       window.refreshMusicData(force).then((data) => {
         if (!isOpen || !data) return;
         renderPanelContent(data);
-        if (!data.cover) {
-          resolveCover(data).then((url) => {
+        if (!data.cover && typeof window.resolveMusicCover === "function") {
+          window.resolveMusicCover(data).then((url) => {
             if (isOpen && url && window.__musicData && window.__musicData.track === data.track) {
               renderPanelContent({ ...data, cover: url });
             }
@@ -197,7 +149,7 @@
       if (isOpen && document.visibilityState === "visible") {
         fetchAndRender(true);
       }
-    }, 30000);
+    }, 10000);
   }
 
   function stopPolling() {
@@ -306,14 +258,7 @@
     renderPanelContent(window.__musicData);
     trayEl.classList.add("open");
     trayEl.setAttribute("aria-hidden", "false");
-    if (window.__musicData && !window.__musicData.cover) {
-      resolveCover(window.__musicData).then((url) => {
-        if (isOpen && url && window.__musicData) {
-          renderPanelContent({ ...window.__musicData, cover: url });
-        }
-      });
-    }
-    fetchAndRender(false);
+    fetchAndRender(true);
     startPolling();
   }
 
